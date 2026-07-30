@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -40,49 +42,43 @@ namespace sqlpp
 
     parameter_value_base() : _value{}, _is_null{true}
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     explicit parameter_value_base(const _cpp_value_type& val) : _value(val), _is_null(false)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     parameter_value_base& operator=(const _cpp_value_type& val)
     {
-      _value = val;
-      _is_null = false;
-      return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     parameter_value_base& operator=(const value_or_null_t<DataType>& val)
     {
-      if (val._is_null)
-      {
-        set_null();
-        return *this;
-      }
-      return operator=(val._value);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void set_null()
     {
-      _value = {};
-      _is_null = true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool is_null() const
     {
-      return _is_null;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     const _cpp_value_type& value() const
     {
-      return _value;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     operator _cpp_value_type() const
     {
-      return _value;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   protected:
     _cpp_storage_type _value;

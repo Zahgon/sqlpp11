@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -34,15 +36,11 @@ namespace sqlpp
   template <typename First, typename... Args>
   mysql::context_t& serialize(const concat_t<First, Args...>& t, mysql::context_t& ctx)
   {
-    ctx << "CONCAT(";
-    interpret_tuple(t._args, ',', ctx);
-    ctx << ')';
-    return ctx;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   inline mysql::context_t& serialize(const insert_default_values_data_t&, mysql::context_t& ctx)
   {
-    ctx << " () VALUES()";
-    return ctx;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }

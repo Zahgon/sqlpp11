@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -33,8 +35,8 @@ namespace sqlpp
   template <typename T>
   auto from_table(T t) -> T
   {
-    return t;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   struct from_table_impl
@@ -47,6 +49,6 @@ namespace sqlpp
   template <typename T>
   auto table_ref(T t) -> T
   {
-    return t;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

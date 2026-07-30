@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -47,8 +49,7 @@ namespace sqlpp
     template <typename T>
     std::chrono::microseconds time_of_day(T t)
     {
-      const auto dp = floor<days>(t);
-      return std::chrono::duration_cast<std::chrono::microseconds>(::date::make_time(t - dp).to_duration());
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   }  // namespace chrono
 }  // namespace sqlpp

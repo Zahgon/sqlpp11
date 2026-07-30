@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -47,49 +49,13 @@ namespace sqlpp
   {
     inline unsigned char unhex(unsigned char c)
     {
-      switch (c)
-      {
-        case '0':
-        case '1':
-        case '2':
-        case '3':
-        case '4':
-        case '5':
-        case '6':
-        case '7':
-        case '8':
-        case '9':
-          return c - '0';
-        case 'a':
-        case 'b':
-        case 'c':
-        case 'd':
-        case 'e':
-        case 'f':
-          return static_cast<unsigned char>(c + 10 - 'a');
-        case 'A':
-        case 'B':
-        case 'C':
-        case 'D':
-        case 'E':
-        case 'F':
-          return static_cast<unsigned char>(c + 10 - 'A');
-      }
-      throw sqlpp::exception{std::string{"Unexpected hex char: "} + static_cast<char>(c)};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     inline void hex_assign(std::vector<unsigned char>& value, const uint8_t* blob, size_t len)
     {
-      value.resize(len / 2 - 1); // unhex - leading chars
-      size_t val_index = 0;
-      size_t blob_index = 2;
-      while (blob_index < len)
-      {
-        value[val_index] = static_cast<unsigned char>(unhex(blob[blob_index]) << 4) + unhex(blob[blob_index + 1]);
-        ++val_index;
-        blob_index += 2;
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   }  // namespace detail
 
   template <typename NameType, bool CanBeNull>
@@ -105,16 +71,8 @@ namespace sqlpp
     template <typename Target>
     void _bind(Target& target, size_t index)
     {
-      target._bind_blob_result(index, &_blob, &len);
-      if (_blob)
-      {
-        detail::hex_assign(this->_value, _blob, len);
-        len = this->_value.size();
-      }
-      else
-        this->_value.clear();
-      this->_is_null = (_blob == nullptr);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   };
 }  // namespace sqlpp

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -213,7 +215,8 @@ namespace sqlpp
         : Policies::template _base_t<_policies_t>(typename Policies::template _impl_t<_policies_t>(
               detail::pick_arg<typename Policies::template _base_t<_policies_t>>(statement, term)))...
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     statement_t(const statement_t& r) = default;
     statement_t(statement_t&& r) = default;
@@ -228,8 +231,8 @@ namespace sqlpp
 
     size_t _get_no_of_parameters() const
     {
-      return _get_static_no_of_parameters();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static constexpr bool _can_be_used_as_table()
     {
@@ -239,28 +242,21 @@ namespace sqlpp
     template <typename Database>
     auto _run(Database& db) const -> decltype(std::declval<_result_methods_t<statement_t>>()._run(db))
     {
-      _run_check::verify();
-      return _result_methods_t<statement_t>::_run(db);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Database>
     auto _prepare(Database& db) const -> decltype(std::declval<_result_methods_t<statement_t>>()._prepare(db))
     {
-      _prepare_check::verify();
-      return _result_methods_t<statement_t>::_prepare(db);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <typename Context, typename Database, typename... Policies>
   Context& serialize(const statement_t<Database, Policies...>& t, Context& context)
   {
-    using P = detail::statement_policies_t<Database, Policies...>;
-
-    using swallow = int[];
-    (void)swallow{0, (serialize(static_cast<const typename Policies::template _base_t<P>&>(t)()._data, context), 0)...};
-
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename NameData, typename Tag = tag::is_noop>
   struct statement_name_t
@@ -279,7 +275,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -294,23 +291,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : statement_name{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> statement_name;
       _impl_t<Policies>& operator()()
       {
-        return statement_name;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return statement_name;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.statement_name)
       {
-        return t.statement_name;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = consistent_t;
     };

@@ -176,36 +176,7 @@
           ,cols                                                                  \
         )                                                                        \
       >                                                                          \
-    {                                                                            \
-      BOOST_PP_IF(                                                               \
-         BOOST_PP_LESS(BOOST_PP_TUPLE_SIZE(table), 2)                            \
-        ,BOOST_PP_TUPLE_EAT()                                                    \
-        ,SQLPP_DECLARE_TABLE_GEN_PROPS                                           \
-      )(BOOST_PP_EXPAND table)                                                   \
-                                                                                 \
-      struct _alias_t                                                            \
-      {                                                                          \
-        static constexpr const char _literal[] =                                 \
-          BOOST_PP_STRINGIZE(SQLPP_DECLARE_TABLE_GET_TABLE_NAME(table));         \
-        using _name_t = sqlpp::make_char_sequence<sizeof(_literal), _literal>;   \
-                                                                                 \
-        template <typename T>                                                    \
-        struct _member_t                                                         \
-        {                                                                        \
-          T SQLPP_DECLARE_TABLE_GET_TABLE_NAME(table);                           \
-                                                                                 \
-          T& operator()()                                                        \
-          {                                                                      \
-            return SQLPP_DECLARE_TABLE_GET_TABLE_NAME(table);                    \
-          }                                                                      \
-          const T& operator()() const                                            \
-          {                                                                      \
-            return SQLPP_DECLARE_TABLE_GET_TABLE_NAME(table);                    \
-          }                                                                      \
-                                                                                 \
-        }; /* struct _member_t */                                                \
-      }; /* struct _alias_t */                                                   \
-    }; /* struct SQLPP_DECLARE_TABLE_GET_TABLE_NAME(table) */                    \
+    { __builtin_trap() /* STUB: not implemented */; }; /* struct SQLPP_DECLARE_TABLE_GET_TABLE_NAME(table) */                    \
   }
 
 /***************************************************************************/

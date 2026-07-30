@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -59,50 +61,49 @@ namespace sqlpp
     template <typename T>
     auto join(T t) const -> decltype(::sqlpp::join(std::declval<Table>(), t))
     {
-      return ::sqlpp::join(*static_cast<const Table*>(this), t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto inner_join(T t) const -> decltype(::sqlpp::inner_join(std::declval<Table>(), t))
     {
-      return ::sqlpp::inner_join(*static_cast<const Table*>(this), t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto left_outer_join(T t) const -> decltype(::sqlpp::left_outer_join(std::declval<Table>(), t))
     {
-      return ::sqlpp::left_outer_join(*static_cast<const Table*>(this), t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto right_outer_join(T t) const -> decltype(::sqlpp::right_outer_join(std::declval<Table>(), t))
     {
-      return ::sqlpp::right_outer_join(*static_cast<const Table*>(this), t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto outer_join(T t) const -> decltype(::sqlpp::outer_join(std::declval<Table>(), t))
     {
-      return ::sqlpp::outer_join(*static_cast<const Table*>(this), t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename AliasProvider>
     _alias_t<AliasProvider> as(const AliasProvider& /*unused*/) const
     {
-      return {*static_cast<const Table*>(this)};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto cross_join(T t) const -> decltype(::sqlpp::cross_join(std::declval<Table>(), t))
     {
-      return ::sqlpp::cross_join(*static_cast<const Table*>(this), t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <typename Context, typename Table, typename... ColumnSpec>
   Context& serialize(const table_t<Table, ColumnSpec...>& /*unused*/, Context& context)
   {
-    context << name_of<Table>::template char_ptr<Context>();
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

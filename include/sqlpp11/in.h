@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -59,7 +61,8 @@ namespace sqlpp
 
     in_t(Operand operand, Args... args) : _operand(operand), _args(args...)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     in_t(const in_t&) = default;
     in_t(in_t&&) = default;
@@ -74,26 +77,14 @@ namespace sqlpp
   template <typename Context, typename Operand, typename Arg, typename... Args>
   Context& serialize(const in_t<Operand, Arg, Args...>& t, Context& context)
   {
-    serialize(t._operand, context);
-    context << " IN(";
-    if (sizeof...(Args) == 0)
-    {
-      serialize(std::get<0>(t._args), context);
-    }
-    else
-    {
-      interpret_tuple(t._args, ',', context);
-    }
-    context << ')';
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Context, typename Operand>
   Context& serialize(const in_t<Operand>&, Context& context)
   {
-    serialize(boolean_operand{false}, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Container>
   struct value_list_t;
@@ -101,18 +92,6 @@ namespace sqlpp
   template <typename Context, typename Operand, typename Container>
   Context& serialize(const in_t<Operand, value_list_t<Container>>& t, Context& context)
   {
-    const auto& value_list = std::get<0>(t._args);
-    if (value_list._container.empty())
-    {
-      serialize(boolean_operand{false}, context);
-    }
-    else
-    {
-      serialize(t._operand, context);
-      context << " IN(";
-      serialize(value_list, context);
-      context << ')';
-    }
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -45,7 +47,8 @@ namespace sqlpp
 
     verbatim_t(std::string verbatim) : _verbatim(std::move(verbatim))
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     verbatim_t(const verbatim_t&) = default;
     verbatim_t(verbatim_t&&) = default;
     verbatim_t& operator=(const verbatim_t&) = default;
@@ -58,18 +61,17 @@ namespace sqlpp
   template <typename Context, typename ValueType>
   Context& serialize(const verbatim_t<ValueType>& t, Context& context)
   {
-    context << t._verbatim;
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename ValueType, typename StringType>
   auto verbatim(StringType s) -> verbatim_t<ValueType>
   {
-    return {s};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   inline auto verbatim(std::string s) -> verbatim_t<no_value_t>
   {
-    return {std::move(s)};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

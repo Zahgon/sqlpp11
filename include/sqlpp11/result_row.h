@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -51,37 +53,37 @@ namespace sqlpp
 
       void _validate()
       {
-        _field::operator()()._validate();
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _invalidate()
       {
-        _field::operator()()._invalidate();
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Target>
       void _bind(Target& target)
       {
-        _field::operator()()._bind(target, index);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Target>
       void _post_bind(Target& target)
       {
-        _field::operator()()._post_bind(target, index);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Callable>
       void _apply(Callable& callable) const
       {
-        callable(_field::operator()());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Callable>
       void _apply(const Callable& callable) const
       {
-        callable(_field::operator()());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     template <typename Db, std::size_t... Is, typename... FieldSpecs>
@@ -92,43 +94,37 @@ namespace sqlpp
 
       void _validate()
       {
-        using swallow = int[];
-        (void)swallow{(result_field<Db, Is, FieldSpecs>::_validate(), 0)...};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _invalidate()
       {
-        using swallow = int[];
-        (void)swallow{(result_field<Db, Is, FieldSpecs>::_invalidate(), 0)...};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Target>
       void _bind(Target& target)
       {
-        using swallow = int[];
-        (void)swallow{(result_field<Db, Is, FieldSpecs>::_bind(target), 0)...};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Target>
       void _post_bind(Target& target)
       {
-        using swallow = int[];
-        (void)swallow{(result_field<Db, Is, FieldSpecs>::_post_bind(target), 0)...};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Callable>
       void _apply(Callable& callable) const
       {
-        using swallow = int[];
-        (void)swallow{(result_field<Db, Is, FieldSpecs>::_apply(callable), 0)...};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Callable>
       void _apply(const Callable& callable) const
       {
-        using swallow = int[];
-        (void)swallow{(result_field<Db, Is, FieldSpecs>::_apply(callable), 0)...};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   }  // namespace detail
 
@@ -141,11 +137,13 @@ namespace sqlpp
 
     result_row_t() : _impl()
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     result_row_t(const typename dynamic_select_column_list<void>::_names_t& /*unused*/) : _impl()
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     result_row_t(const result_row_t&) = delete;
     result_row_t(result_row_t&&) = default;
@@ -154,25 +152,23 @@ namespace sqlpp
 
     void _validate()
     {
-      _impl::_validate();
-      _is_valid = true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void _invalidate()
     {
-      _impl::_invalidate();
-      _is_valid = false;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool operator==(const result_row_t& rhs) const
     {
-      return _is_valid == rhs._is_valid;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     explicit operator bool() const
     {
-      return _is_valid;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static constexpr size_t static_size()
     {
@@ -182,26 +178,26 @@ namespace sqlpp
     template <typename Target>
     void _bind(Target& target)
     {
-      _impl::_bind(target);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Target>
     void _post_bind(Target& target)
     {
-      _impl::_post_bind(target);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Callable>
     void _apply(Callable& callable) const
     {
-      _impl::_apply(callable);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Callable>
     void _apply(const Callable& callable) const
     {
-      _impl::_apply(callable);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <typename Lhs, typename Rhs, typename Enable = void>
@@ -231,16 +227,14 @@ namespace sqlpp
 
     dynamic_result_row_t() : _impl()
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     dynamic_result_row_t(std::vector<std::string> dynamic_field_names)
         : _impl(), _dynamic_field_names(std::move(dynamic_field_names))
     {
-      for (auto field_name : _dynamic_field_names)
-      {
-        _dynamic_fields.insert({field_name, _field_type{}});
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     dynamic_result_row_t(const dynamic_result_row_t&) = delete;
     dynamic_result_row_t(dynamic_result_row_t&&) = default;
@@ -249,92 +243,52 @@ namespace sqlpp
 
     void _validate()
     {
-      _impl::_validate();
-      _is_valid = true;
-      for (auto& field : _dynamic_fields)
-      {
-        field.second._validate();
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void _invalidate()
     {
-      _impl::_invalidate();
-      _is_valid = false;
-      for (auto& field : _dynamic_fields)
-      {
-        field.second._invalidate();
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool operator==(const dynamic_result_row_t& rhs) const
     {
-      return _is_valid == rhs._is_valid;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     const _field_type& at(const std::string& field_name) const
     {
-      return _dynamic_fields.at(field_name);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     explicit operator bool() const
     {
-      return _is_valid;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Target>
     void _bind(Target& target)
     {
-      _impl::_bind(target);
-
-      std::size_t index = sizeof...(FieldSpecs);
-      for (const auto& field_name : _dynamic_field_names)
-      {
-        _dynamic_fields.at(field_name)._bind(target, index);
-        ++index;
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Target>
     void _post_bind(Target& target)
     {
-      _impl::_post_bind(target);
-
-      std::size_t index = sizeof...(FieldSpecs);
-      for (const auto& field_name : _dynamic_field_names)
-      {
-        _dynamic_fields.at(field_name)._post_bind(target, index);
-        ++index;
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Callable>
     void _apply(Callable& callable) const
     {
-      _impl::_apply(callable);
-
-      std::size_t index = sizeof...(FieldSpecs);
-      std::ignore = index; // silence warnings in case _dynamic_field_names is empty
-      for (const auto& field_name : _dynamic_field_names)
-      {
-        _dynamic_fields.at(field_name)._apply(callable);
-        ++index;
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Callable>
     void _apply(const Callable& callable) const
     {
-      _impl::_apply(callable);
-
-      std::size_t index = sizeof...(FieldSpecs);
-      std::ignore = index; // silence warnings in case _dynamic_field_names is empty
-      for (const auto& field_name : _dynamic_field_names)
-      {
-        _dynamic_fields.at(field_name)._apply(callable);
-        ++index;
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <typename T>
@@ -355,12 +309,12 @@ namespace sqlpp
   template <typename Row, typename Callable>
   void for_each_field(const Row& row, const Callable& callable)
   {
-    row._apply(callable);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Row, typename Callable>
   void for_each_field(const Row& row, Callable& callable)
   {
-    row._apply(callable);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

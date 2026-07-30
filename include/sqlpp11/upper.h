@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -44,12 +46,12 @@ namespace sqlpp
         T upper;
         T& operator()()
         {
-          return upper;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const T& operator()() const
         {
-          return upper;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
   };
@@ -66,7 +68,8 @@ namespace sqlpp
 
     upper_t(const Expr expr) : _expr(expr)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     upper_t(const upper_t&) = default;
     upper_t(upper_t&&) = default;
@@ -80,11 +83,8 @@ namespace sqlpp
   template <typename Context, typename Flag, typename Expr>
   Context& serialize(const upper_t<Flag, Expr>& t, Context& context)
   {
-    context << "UPPER(";
-    serialize_operand(t._expr, context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto upper(T t) -> upper_t<noop, wrap_operand_t<T>>

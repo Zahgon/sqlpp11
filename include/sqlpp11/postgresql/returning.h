@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /**
@@ -50,8 +52,8 @@ namespace sqlpp
 
     inline blank_returning_t<void> returning()
     {
-      return {};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     struct no_returning_t
     {
@@ -67,7 +69,8 @@ namespace sqlpp
         _impl_t() = default;
         _impl_t(const _data_t& data) : _data(data)
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _data_t _data;
       };
@@ -81,23 +84,24 @@ namespace sqlpp
         template <typename... Args>
         _base_t(Args&&... args) : no_returning{std::forward<Args>(args)...}
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _impl_t<Policies> no_returning;
         _impl_t<Policies>& operator()()
         {
-          return no_returning;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const _impl_t<Policies>& operator()() const
         {
-          return no_returning;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename T>
         static auto _get_member(T t) -> decltype(t.no_returning)
         {
-          return t.no_returning;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         using _database_t = typename Policies::_database_t;
 
@@ -123,50 +127,29 @@ namespace sqlpp
         auto returning(Columns... columns) const
             -> _new_statement_t<decltype(_check_args(columns...)), returning_column_list_t<_database_t, Columns...>>
         {
-          static_assert(sizeof...(Columns),
-                        "at least one returnable expression (e.g. a column) is required in returning");
-          static_assert(decltype(_check_args(columns...))::value,
-                        "at least one argument is not a returnable expression in returning()");
-          return {static_cast<const derived_statement_t<Policies>&>(*this),
-                  typename returning_column_list_t<_database_t, Columns...>::_data_t{columns...}};
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename... Columns>
         auto returning(std::tuple<Columns...> columns) const
             -> _new_statement_t<decltype(_check_args(columns)), returning_column_list_t<_database_t, Columns...>>
         {
-          static_assert(sizeof...(Columns),
-                        "at least one returnable expression (e.g. a column) is required in returning");
-          static_assert(decltype(_check_args(columns))::value,
-                        "at least one argument is not a returnable expression in returning()");
-          return {static_cast<const derived_statement_t<Policies>&>(*this),
-                  typename returning_column_list_t<_database_t, Columns...>::_data_t{columns}};
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename... Columns>
         auto dynamic_returning(Columns... columns) const
             -> _new_statement_t<void, returning_column_list_t<_database_t, Columns...>>
         {
-          static_assert(sizeof...(Columns),
-                        "at least one returnable expression (e.g. a column) is required in returning");
-          static_assert(decltype(_check_args(columns...))::value,
-                        "at least one argument is not a returnable expression in returning()");
-          return {static_cast<const derived_statement_t<Policies>&>(*this),
-                  typename returning_column_list_t<_database_t, Columns...>::_data_t{columns...}};
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename Database, typename... Columns>
         auto dynamic_returning(const Database&, Columns... columns)
             -> decltype(blank_returning_t<Database>().columns(columns...))
         {
-          static_assert(sizeof...(Columns),
-                        "at least one returnable expression (e.g. a column) is required in returning");
-          static_assert(decltype(_check_args(columns...))::value,
-                        "at least one argument is not a returnable expression in returning()");
-          static_assert(std::is_base_of<connection_base, Database>::value, "Invalid database parameter");
-          return {static_cast<const derived_statement_t<Policies>&>(*this),
-                  typename dynamic_returning_column_list<_database_t>::_data_t{columns...}};
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
   }  // namespace postgresql

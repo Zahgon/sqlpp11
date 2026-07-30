@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -41,13 +43,13 @@ namespace sqlpp
     template <typename Target>
     void _bind(Target& target, size_t index)
     {
-      target._bind_boolean_result(index, &this->_value, &this->_is_null);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Target>
     void _post_bind(Target& target, size_t index)
     {
-      target._post_bind_boolean_result(index, &this->_value, &this->_is_null);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 }  // namespace sqlpp

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -37,8 +39,8 @@ namespace sqlpp
 
       bool operator==(const char_result_row_t& rhs) const
       {
-        return data == rhs.data && len == rhs.len;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   }
 }

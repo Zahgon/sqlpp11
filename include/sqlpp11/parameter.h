@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -59,23 +61,19 @@ namespace sqlpp
   template <typename Context, typename ValueType, typename NameType>
   Context& serialize(const parameter_t<ValueType, NameType>&, Context& context)
   {
-    context << "?";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename NamedExpr>
   auto parameter(const NamedExpr & /*unused*/) -> parameter_t<value_type_of<NamedExpr>, NamedExpr>
   {
-    static_assert(is_selectable_t<NamedExpr>::value, "not a named expression");
-    return {};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename ValueType, typename AliasProvider>
   auto parameter(const ValueType& /*unused*/, const AliasProvider & /*unused*/)
       -> parameter_t<wrap_operand_t<ValueType>, AliasProvider>
   {
-    static_assert(is_value_type_t<ValueType>::value, "first argument is not a value type");
-    static_assert(is_alias_provider_t<AliasProvider>::value, "second argument is not an alias provider");
-    return {};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

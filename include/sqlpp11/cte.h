@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -48,7 +50,8 @@ namespace sqlpp
 
     cte_union_t(Lhs lhs, Rhs rhs) : _lhs(lhs), _rhs(rhs)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     cte_union_t(const cte_union_t&) = default;
     cte_union_t(cte_union_t&&) = default;
@@ -64,13 +67,8 @@ namespace sqlpp
   template <typename Context, typename Flag, typename Lhs, typename Rhs>
   Context& serialize(const cte_union_t<Flag, Lhs, Rhs>& t, Context& context)
   {
-    serialize(t._lhs, context);
-    context << " UNION ";
-    serialize(Flag{}, context);
-    context << " ";
-    serialize(t._rhs, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename AliasProvider, typename Statement, typename... FieldSpecs>
   struct cte_t;
@@ -81,8 +79,8 @@ namespace sqlpp
   template <typename AliasProvider, typename Statement, typename... FieldSpecs>
   auto from_table(cte_t<AliasProvider, Statement, FieldSpecs...> /*unused*/) -> cte_ref_t<AliasProvider>
   {
-    return cte_ref_t<AliasProvider>{};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename AliasProvider, typename Statement, typename... FieldSpecs>
   struct from_table_impl<cte_t<AliasProvider, Statement, FieldSpecs...>>
@@ -205,13 +203,14 @@ namespace sqlpp
     auto _union_impl(consistent_t /*unused*/, Rhs rhs) const
         -> cte_t<AliasProvider, cte_union_t<Flag, Statement, Rhs>, FieldSpecs...>
     {
-      return cte_union_t<Flag, Statement, Rhs>{_statement, rhs};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   public:
     cte_t(Statement statement) : _statement(statement)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     cte_t(const cte_t&) = default;
     cte_t(cte_t&&) = default;
     cte_t& operator=(const cte_t&) = default;
@@ -224,12 +223,8 @@ namespace sqlpp
   template <typename Context, typename AliasProvider, typename Statement, typename... ColumnSpecs>
   Context& serialize(const cte_t<AliasProvider, Statement, ColumnSpecs...>& t, Context& context)
   {
-    using T = cte_t<AliasProvider, Statement, ColumnSpecs...>;
-    context << name_of<T>::template char_ptr<Context>() << " AS (";
-    serialize(t._statement, context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // The cte_t is displayed as AliasProviderName except within the with:
   //    - the with needs the
@@ -248,28 +243,19 @@ namespace sqlpp
     template <typename Statement>
     auto as(Statement statement) -> make_cte_t<AliasProvider, Statement>
     {
-      static_assert(required_tables_of<Statement>::size::value == 0,
-                    "common table expression must not use unknown tables");
-      static_assert(not required_ctes_of<Statement>::template count<AliasProvider>(),
-                    "common table expression must not self-reference in the first part, use union_all/union_distinct "
-                    "for recursion");
-      static_assert(is_static_result_row_t<get_result_row_t<Statement>>::value,
-                    "ctes must not have dynamically added columns");
-
-      return {statement};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <typename Context, typename AliasProvider>
   Context& serialize(const cte_ref_t<AliasProvider>&, Context& context)
   {
-    context << name_of<cte_ref_t<AliasProvider>>::template char_ptr<Context>();
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename AliasProvider>
   auto cte(const AliasProvider & /*unused*/) -> cte_ref_t<AliasProvider>
   {
-    return {};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

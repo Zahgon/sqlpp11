@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -37,11 +39,7 @@ namespace sqlpp
     template <typename T, typename... Args>
     std::unique_ptr<T> make_unique(Args&&... args)
     {
-#if SQLPP_CXX_STD >= 201402L
-      return std::make_unique<T>(std::forward<Args>(args)...);
-#else
-      return std::unique_ptr<T>(new T(std::forward<Args>(args)...));
-#endif
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   }  // namespace compat
 }  // namespace sqlpp

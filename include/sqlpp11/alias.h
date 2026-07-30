@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -43,7 +45,8 @@ namespace sqlpp
 
     expression_alias_t(Expression expression) : _expression(expression)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     expression_alias_t(const expression_alias_t&) = default;
     expression_alias_t(expression_alias_t&&) = default;
@@ -57,9 +60,6 @@ namespace sqlpp
   template <typename Context, typename Expression, typename AliasProvider>
   Context& serialize(const expression_alias_t<Expression, AliasProvider>& t, Context& context)
   {
-    serialize_operand(t._expression, context);
-    context << " AS ";
-    context << name_of<expression_alias_t<Expression, AliasProvider>>::template char_ptr<Context>();
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -69,51 +71,13 @@ namespace sqlpp
       inline detail::prepared_statement_handle_t prepare_statement(std::unique_ptr<connection_handle>& handle,
                                                                    const std::string& statement)
       {
-        if (handle->config->debug)
-          std::cerr << "Sqlite3 debug: Preparing: '" << statement << "'" << std::endl;
-
-        detail::prepared_statement_handle_t result{nullptr, handle->config->debug};
-
-        // ignore trailing spaces
-        const auto end =
-            std::find_if(statement.rbegin(), statement.rend(), [](char ch) { return !std::isspace(ch); }).base();
-        const auto length = end - statement.begin();
-
-        const char* uncompiledTail = nullptr;
-        const auto rc = sqlite3_prepare_v2(handle->native_handle(), statement.c_str(),
-                                           static_cast<int>(length), &result.sqlite_statement, &uncompiledTail);
-
-        if (rc != SQLITE_OK)
-        {
-          throw sqlpp::exception{
-              "Sqlite3 error: Could not prepare statement: " + std::string(sqlite3_errmsg(handle->native_handle())) +
-              " ,statement was >>" + (rc == SQLITE_TOOBIG ? statement.substr(0, 128) + "..." : statement) + "<<\n"};
-        }
-
-        if (uncompiledTail != statement.c_str() + length)
-        {
-          throw sqlpp::exception{"Sqlite3 connector: Cannot execute multi-statements: >>" + statement + "<<\n"};
-        }
-
-        return result;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       inline void execute_statement(std::unique_ptr<connection_handle>& handle, detail::prepared_statement_handle_t& prepared)
       {
-        auto rc = sqlite3_step(prepared.sqlite_statement);
-        switch (rc)
-        {
-          case SQLITE_OK:
-          case SQLITE_ROW:  // might occur if execute is called with a select
-          case SQLITE_DONE:
-            return;
-          default:
-            if (handle->config->debug)
-              std::cerr << "Sqlite3 debug: sqlite3_step return code: " << rc << std::endl;
-            throw sqlpp::exception{"Sqlite3 error: Could not execute statement: " +
-                                   std::string(sqlite3_errmsg(handle->native_handle()))};
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     }  // namespace detail
 
     // Forward declaration
@@ -123,30 +87,31 @@ namespace sqlpp
     {
       context_t(const connection_base& db) : _db{db}, _count{1}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       std::ostream& operator<<(T t)
       {
-        return _os << t;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       std::string escape(const std::string& arg) const;
 
       std::string str() const
       {
-        return _os.str();
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       size_t count() const
       {
-        return _count;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void pop_count()
       {
-        ++_count;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       const connection_base& _db;
       sqlpp::detail::float_safe_ostringstream _os;
@@ -162,77 +127,54 @@ namespace sqlpp
       // direct execution
       bind_result_t select_impl(const std::string& statement)
       {
-        std::unique_ptr<detail::prepared_statement_handle_t> prepared{
-            new detail::prepared_statement_handle_t(prepare_statement(_handle, statement))};
-        if (!prepared)
-        {
-          throw sqlpp::exception{"Sqlite3 error: Could not store result set"};
-        }
-
-        return {std::move(prepared)};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       size_t insert_impl(const std::string& statement)
       {
-        auto prepared = prepare_statement(_handle, statement);
-        execute_statement(_handle, prepared);
-
-        return static_cast<size_t>(sqlite3_last_insert_rowid(native_handle()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       size_t update_impl(const std::string& statement)
       {
-        auto prepared = prepare_statement(_handle, statement);
-        execute_statement(_handle, prepared);
-        return static_cast<size_t>(sqlite3_changes(native_handle()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       size_t remove_impl(const std::string& statement)
       {
-        auto prepared = prepare_statement(_handle, statement);
-        execute_statement(_handle, prepared);
-        return static_cast<size_t>(sqlite3_changes(native_handle()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // prepared execution
       prepared_statement_t prepare_impl(const std::string& statement)
       {
-        return {std::unique_ptr<detail::prepared_statement_handle_t>{
-            new detail::prepared_statement_handle_t(prepare_statement(_handle, statement))}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       bind_result_t run_prepared_select_impl(prepared_statement_t& prepared_statement)
       {
-        return {prepared_statement._handle};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       size_t run_prepared_insert_impl(prepared_statement_t& prepared_statement)
       {
-        execute_statement(_handle, *prepared_statement._handle.get());
-
-        return static_cast<size_t>(sqlite3_last_insert_rowid(native_handle()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       size_t run_prepared_update_impl(prepared_statement_t& prepared_statement)
       {
-        execute_statement(_handle, *prepared_statement._handle.get());
-
-        return static_cast<size_t>(sqlite3_changes(native_handle()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       size_t run_prepared_remove_impl(prepared_statement_t& prepared_statement)
       {
-        execute_statement(_handle, *prepared_statement._handle.get());
-
-        return static_cast<size_t>(sqlite3_changes(native_handle()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       size_t run_prepared_execute_impl(prepared_statement_t& prepared_statement)
       {
-        execute_statement(_handle, *prepared_statement._handle.get());
-
-        return static_cast<size_t>(sqlite3_changes(native_handle()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     public:
       using _connection_base_t = connection_base;
@@ -254,123 +196,97 @@ namespace sqlpp
       template <typename T>
       static _context_t& _serialize_interpretable(const T& t, _context_t& context)
       {
-        return ::sqlpp::serialize(t, context);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static _context_t& _interpret_interpretable(const T& t, _context_t& context)
       {
-        return ::sqlpp::serialize(t, context);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! select returns a result (which can be iterated row by row)
       template <typename Select>
       bind_result_t select(const Select& s)
       {
-        _context_t context{*this};
-        serialize(s, context);
-        return select_impl(context.str());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Select>
       _prepared_statement_t prepare_select(Select& s)
       {
-        _context_t context{*this};
-        serialize(s, context);
-        return prepare_impl(context.str());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename PreparedSelect>
       bind_result_t run_prepared_select(const PreparedSelect& s)
       {
-        s._prepared_statement._reset();
-        s._bind_params();
-        return run_prepared_select_impl(s._prepared_statement);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! insert returns the last auto_incremented id (or zero, if there is none)
       template <typename Insert>
       size_t insert(const Insert& i)
       {
-        _context_t context{*this};
-        serialize(i, context);
-        return insert_impl(context.str());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Insert>
       _prepared_statement_t prepare_insert(Insert& i)
       {
-        _context_t context{*this};
-        serialize(i, context);
-        return prepare_impl(context.str());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename PreparedInsert>
       size_t run_prepared_insert(const PreparedInsert& i)
       {
-        i._prepared_statement._reset();
-        i._bind_params();
-        return run_prepared_insert_impl(i._prepared_statement);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! update returns the number of affected rows
       template <typename Update>
       size_t update(const Update& u)
       {
-        _context_t context{*this};
-        serialize(u, context);
-        return update_impl(context.str());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Update>
       _prepared_statement_t prepare_update(Update& u)
       {
-        _context_t context{*this};
-        serialize(u, context);
-        return prepare_impl(context.str());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename PreparedUpdate>
       size_t run_prepared_update(const PreparedUpdate& u)
       {
-        u._prepared_statement._reset();
-        u._bind_params();
-        return run_prepared_update_impl(u._prepared_statement);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! remove returns the number of removed rows
       template <typename Remove>
       size_t remove(const Remove& r)
       {
-        _context_t context{*this};
-        serialize(r, context);
-        return remove_impl(context.str());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Remove>
       _prepared_statement_t prepare_remove(Remove& r)
       {
-        _context_t context{*this};
-        serialize(r, context);
-        return prepare_impl(context.str());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename PreparedRemove>
       size_t run_prepared_remove(const PreparedRemove& r)
       {
-        r._prepared_statement._reset();
-        r._bind_params();
-        return run_prepared_remove_impl(r._prepared_statement);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! Execute a single arbitrary statement (e.g. create a table)
       //! Throws an exception if multiple statements are passed (e.g. separated by semicolon).
       size_t execute(const std::string& statement)
       {
-        auto prepared = prepare_statement(_handle, statement);
-        execute_statement(_handle, prepared);
-        return static_cast<size_t>(sqlite3_changes(native_handle()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <
           typename Execute,
@@ -441,15 +357,15 @@ namespace sqlpp
       template <typename T>
       auto operator()(const T& t) -> decltype(this->_run(t, sqlpp::run_check_t<_serializer_context_t, T>{}))
       {
-        return _run(t, sqlpp::run_check_t<_serializer_context_t, T>{});
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! call prepare on the argument
       template <typename T>
       auto _prepare(const T& t, const std::true_type&) -> decltype(t._prepare(*this))
       {
-        return t._prepare(*this);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       auto _prepare(const T& t, const std::false_type&) -> void;
@@ -458,107 +374,67 @@ namespace sqlpp
       auto prepare(const T& t)
           -> decltype(this->_prepare(t, typename sqlpp::prepare_check_t<_serializer_context_t, T>::type{}))
       {
-        (void) sqlpp::prepare_check_t<_serializer_context_t, T>{};
-        return _prepare(t, sqlpp::prepare_check_t<_serializer_context_t, T>{});
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! set the transaction isolation level for this connection
       void set_default_isolation_level(isolation_level level)
       {
-        if (level == sqlpp::isolation_level::read_uncommitted)
-        {
-          execute("pragma read_uncommitted = true");
-        }
-        else
-        {
-          execute("pragma read_uncommitted = false");
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! get the currently active transaction isolation level
       sqlpp::isolation_level get_default_isolation_level()
       {
-        auto stmt = prepare_statement(_handle, "pragma read_uncommitted");
-        execute_statement(_handle, stmt);
-
-        int level = sqlite3_column_int(stmt.sqlite_statement, 0);
-
-        return level == 0 ? sqlpp::isolation_level::serializable : sqlpp::isolation_level::read_uncommitted;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! start transaction
       void start_transaction()
       {
-        if (_transaction_active)
-        {
-          throw sqlpp::exception{"Sqlite3 error: Cannot have more than one open transaction per connection"};
-        }
-
-        auto prepared = prepare_statement(_handle, "BEGIN");
-        execute_statement(_handle, prepared);
-        _transaction_active = true;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! commit transaction (or throw if the transaction has been finished already)
       void commit_transaction()
       {
-        if (!_transaction_active)
-        {
-          throw sqlpp::exception{"Sqlite3 error: Cannot commit a finished or failed transaction"};
-        }
-        auto prepared = prepare_statement(_handle, "COMMIT");
-        execute_statement(_handle, prepared);
-        _transaction_active = false;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! rollback transaction with or without reporting the rollback (or throw if the transaction has been finished
       // already)
       void rollback_transaction(bool report)
       {
-        if (!_transaction_active)
-        {
-          throw sqlpp::exception{"Sqlite3 error: Cannot rollback a finished or failed transaction"};
-        }
-        if (report)
-        {
-          std::cerr << "Sqlite3 warning: Rolling back unfinished transaction" << std::endl;
-        }
-        auto prepared = prepare_statement(_handle, "ROLLBACK");
-        execute_statement(_handle, prepared);
-        _transaction_active = false;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! report a rollback failure (will be called by transactions in case of a rollback failure in the destructor)
       void report_rollback_failure(const std::string& message) noexcept
       {
-        std::cerr << "Sqlite3 message:" << message << std::endl;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! check if transaction is active
       bool is_transaction_active()
       {
-        return _transaction_active;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! get the last inserted id
       uint64_t last_insert_id() noexcept
       {
-        return static_cast<size_t>(sqlite3_last_insert_rowid(native_handle()));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       ::sqlite3* native_handle() const
       {
-        return _handle->native_handle();
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       schema_t attach(const connection_config& config, const std::string& name)
       {
-        auto prepared =
-            prepare_statement(_handle, "ATTACH '" + escape(config.path_to_database) + "' AS " + escape(name));
-        execute_statement(_handle, prepared);
-
-        return {name};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     protected:
       _handle_ptr_t _handle;
@@ -567,14 +443,15 @@ namespace sqlpp
       connection_base() = default;
       connection_base(_handle_ptr_t&& handle) : _handle{std::move(handle)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     // Method definition moved outside of class because it needs connection_base
     inline std::string context_t::escape(const std::string& arg) const
     {
-      return _db.escape(arg);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     using connection = sqlpp::normal_connection<connection_base>;
     using pooled_connection = sqlpp::pooled_connection<connection_base>;

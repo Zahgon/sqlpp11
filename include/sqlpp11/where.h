@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -44,7 +46,8 @@ namespace sqlpp
   {
     where_data_t(Expression expression) : _expression(expression)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     where_data_t(const where_data_t&) = default;
     where_data_t(where_data_t&&) = default;
@@ -80,29 +83,21 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Expr>
       void add(Expr expression)
       {
-        static_assert(_is_dynamic::value, "where::add() can only be called for dynamic_where");
-        static_assert(is_expression_t<Expr>::value, "invalid expression argument in where::add()");
-        static_assert(is_boolean_t<Expr>::value, "invalid expression argument in where::add()");
-        static_assert(Policies::template _no_unknown_tables<Expr>::value,
-                      "expression uses tables unknown to this statement in where::add()");
-        static_assert(not contains_aggregate_function_t<Expr>::value,
-                      "where expression must not contain aggregate functions");
-        using ok = logic::all_t<_is_dynamic::value, is_expression_t<Expr>::value>;
-
-        _add_impl(expression, ok());  // dispatch to prevent compile messages after the static_assert
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     private:
       template <typename Expr>
       void _add_impl(Expr expression, const std::true_type& /*unused*/)
       {
-        _data._dynamic_expressions.emplace_back(expression);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Expr>
       void _add_impl(Expr expression, const std::false_type&);
@@ -121,23 +116,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : where{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> where;
       _impl_t<Policies>& operator()()
       {
-        return where;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return where;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.where)
       {
-        return t.where;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = typename std::conditional<Policies::template _no_unknown_tables<where_t>::value,
                                                            consistent_t,
@@ -168,7 +164,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -183,23 +180,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : where{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> where;
       _impl_t<Policies>& operator()()
       {
-        return where;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return where;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.where)
       {
-        return t.where;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = consistent_t;
     };
@@ -274,7 +272,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -289,23 +288,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : no_where{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> no_where;
       _impl_t<Policies>& operator()()
       {
-        return no_where;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_where;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_where)
       {
-        return t.no_where;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -319,8 +319,8 @@ namespace sqlpp
 
       auto unconditionally() const -> _new_statement_t<consistent_t, where_t<void, unconditional_t>>
       {
-        return {static_cast<const derived_statement_t<Policies>&>(*this), where_data_t<void, unconditional_t>{}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Expression>
       auto where(Expression expression) const
@@ -353,9 +353,8 @@ namespace sqlpp
       auto _where_impl(consistent_t /*unused*/, Expression expression) const
           -> _new_statement_t<consistent_t, where_t<Database, Expression>>
       {
-        return {static_cast<const derived_statement_t<Policies>&>(*this),
-                where_data_t<Database, Expression>{expression}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
@@ -363,56 +362,43 @@ namespace sqlpp
   template <typename Context, typename Database, typename Expression>
   Context& serialize(const where_data_t<Database, Expression>& t, Context& context)
   {
-    context << " WHERE ";
-    serialize(t._expression, context);
-    if (not t._dynamic_expressions.empty())
-    {
-      context << " AND ";
-    }
-    interpret_list(t._dynamic_expressions, " AND ", context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Context, typename Database>
   Context& serialize(const where_data_t<Database, unconditional_t>& t, Context& context)
   {
-    if (t._dynamic_expressions.empty())
-    {
-      return context;
-    }
-    context << " WHERE ";
-    interpret_list(t._dynamic_expressions, " AND ", context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Context>
   Context& serialize(const where_data_t<void, unconditional_t>&, Context& context)
   {
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto where(T&& t) -> decltype(statement_t<void, no_where_t<false>>().where(std::forward<T>(t)))
   {
-    return statement_t<void, no_where_t<false>>().where(std::forward<T>(t));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database, typename T>
   auto dynamic_where(const Database& /*unused*/, T&& t)
       -> decltype(statement_t<Database, no_where_t<false>>().dynamic_where(std::forward<T>(t)))
   {
-    return statement_t<Database, no_where_t<false>>().dynamic_where(std::forward<T>(t));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database>
   auto dynamic_where(const Database & /*unused*/)
       -> decltype(statement_t<Database, no_where_t<false>>().dynamic_where())
   {
-    return statement_t<Database, no_where_t<false>>().dynamic_where();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   inline auto unconditionally() -> decltype(statement_t<void, no_where_t<false>>().unconditionally())
   {
-    return statement_t<void, no_where_t<false>>().unconditionally();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

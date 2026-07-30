@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -44,13 +46,13 @@ namespace sqlpp
   public:
     bool is_connected() const
     {
-      return ConnectionBase::_handle ? ConnectionBase::_handle->is_connected() : false;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool ping_server() const
     {
-      return ConnectionBase::_handle ? ConnectionBase::_handle->ping_server() : false;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   protected:
     using ConnectionBase::ConnectionBase;
@@ -69,12 +71,14 @@ namespace sqlpp
 
     normal_connection(const _config_t& config) : normal_connection{std::make_shared<_config_t>(config)}
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     normal_connection(const _config_ptr_t& config)
         : common_connection<ConnectionBase>(compat::make_unique<_handle_t>(config))
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     normal_connection(const normal_connection&) = delete;
     normal_connection(normal_connection&&) = default;
@@ -86,8 +90,8 @@ namespace sqlpp
     // creates a connection handle and connects to database
     void connectUsing(const _config_ptr_t& config) noexcept(false)
     {
-      ConnectionBase::_handle = compat::make_unique<_handle_t>(config);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     using _handle_t = typename ConnectionBase::_handle_t;
@@ -123,14 +127,8 @@ namespace sqlpp
 
     pooled_connection& operator=(pooled_connection&& other)
     {
-      if (this != &other)
-      {
-        conn_release();
-        static_cast<ConnectionBase&>(*this) = std::move(static_cast<ConnectionBase&>(other));
-        _pool_core = std::move(other._pool_core);
-      }
-      return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     _pool_core_ptr_t _pool_core;
@@ -139,20 +137,18 @@ namespace sqlpp
     pooled_connection(_handle_ptr_t&& handle, _pool_core_ptr_t pool_core)
         : common_connection<ConnectionBase>(std::move(handle)), _pool_core(pool_core)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     pooled_connection(const _config_ptr_t& config, _pool_core_ptr_t pool_core)
         : common_connection<ConnectionBase>(compat::make_unique<_handle_t>(config)), _pool_core(pool_core)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void conn_release()
     {
-      if (_pool_core)
-      {
-        _pool_core->put(ConnectionBase::_handle);
-        _pool_core = nullptr;
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 }  // namespace sqlpp

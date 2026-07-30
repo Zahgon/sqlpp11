@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -43,19 +45,18 @@ namespace sqlpp
     template <typename Expr>
     void emplace_back(Expr expr)
     {
-      _dynamic_expression_names.push_back(name_of<Expr>::template char_ptr<typename Db::_serializer_context_t>());
-      _dynamic_columns.emplace_back(expr);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool empty() const
     {
-      return _dynamic_columns.empty();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     auto size() -> size_t
     {
-      return _dynamic_columns.size();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <>
@@ -78,25 +79,12 @@ namespace sqlpp
   template <typename Context, typename Db>
   Context& serialize(const dynamic_select_column_list<Db>& t, Context& context)
   {
-    bool first = true;
-    for (const auto& column : t._dynamic_columns)
-    {
-      if (first)
-      {
-        first = false;
-      }
-      else
-      {
-        context << ',';
-      }
-      serialize(column, context);
-    }
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Context>
   Context& serialize(const dynamic_select_column_list<void>&, Context& context)
   {
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

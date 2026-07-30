@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -33,7 +35,7 @@ namespace sqlpp
   {
     over_t<Expr> over() const
     {
-      return {*static_cast<const Expr*>(this)};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 }  // namespace sqlpp

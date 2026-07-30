@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -33,17 +35,6 @@ namespace sqlpp
   template <typename T, typename Context>
   auto serialize_operand(const T& t, Context& context) -> Context&
   {
-    if (requires_parens_t<T>::value)
-    {
-      context << '(';
-      serialize(t, context);
-      context << ')';
-    }
-    else
-    {
-      serialize(t, context);
-    }
-
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

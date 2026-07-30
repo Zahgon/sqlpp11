@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -48,14 +50,15 @@ namespace sqlpp
 
     schema_qualified_table_t(schema_t schema, Table table) : _schema(std::move(schema)), _table(table)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename AliasProvider>
     typename Table::template _foreign_table_alias_t<AliasProvider, schema_qualified_table_t> as(
         const AliasProvider& /*unused*/) const
     {
-      return {*this};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     schema_t _schema;
     Table _table;
@@ -64,22 +67,12 @@ namespace sqlpp
   template <typename Context, typename Table>
   Context& serialize(const schema_qualified_table_t<Table>& t, Context& context)
   {
-    serialize(t._schema, context);
-    context << '.';
-    serialize(t._table, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Table>
   auto schema_qualified_table(schema_t schema, Table table) -> schema_qualified_table_t<Table>
   {
-    static_assert(required_tables_of<Table>::size::value == 0,
-                  "schema qualified tables must not depend on other tables");
-    static_assert(required_ctes_of<Table>::size::value == 0,
-                  "schema qualified tables must not depend on common table expressions");
-    static_assert(is_raw_table_t<Table>::value,
-                  "table must be a raw table, i.e. not an alias or common table expression");
-
-    return {schema, table};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

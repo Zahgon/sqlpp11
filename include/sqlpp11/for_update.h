@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -54,7 +56,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -69,23 +72,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : for_update{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> for_update;
       _impl_t<Policies>& operator()()
       {
-        return for_update;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return for_update;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.for_update)
       {
-        return t.for_update;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = consistent_t;
     };
@@ -107,7 +111,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -122,23 +127,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : no_for_update{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> no_for_update;
       _impl_t<Policies>& operator()()
       {
-        return no_for_update;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_for_update;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_for_update)
       {
-        return t.no_for_update;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -149,8 +155,8 @@ namespace sqlpp
 
       auto for_update() const -> _new_statement_t<consistent_t, for_update_t>
       {
-        return {static_cast<const derived_statement_t<Policies>&>(*this), for_update_data_t{}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
@@ -158,12 +164,11 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const for_update_data_t&, Context& context)
   {
-    context << " FOR UPDATE ";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   inline auto for_update() -> decltype(statement_t<void, no_for_update_t>().for_update())
   {
-    return statement_t<void, no_for_update_t>().for_update();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -40,7 +42,8 @@ namespace sqlpp
   {
     single_table_data_t(Table table) : _table(table)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     single_table_data_t(const single_table_data_t&) = default;
     single_table_data_t(single_table_data_t&&) = default;
@@ -75,7 +78,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -90,23 +94,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : from{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> from;
       _impl_t<Policies>& operator()()
       {
-        return from;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return from;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.from)
       {
-        return t.from;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = consistent_t;
     };
@@ -146,18 +151,18 @@ namespace sqlpp
       _impl_t<Policies> no_from;
       _impl_t<Policies>& operator()()
       {
-        return no_from;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_from;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_from)
       {
-        return t.no_from;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -180,11 +185,8 @@ namespace sqlpp
       auto _single_table_impl(consistent_t /*unused*/, Table table) const
           -> _new_statement_t<consistent_t, single_table_t<Database, Table>>
       {
-        static_assert(required_tables_of<single_table_t<Database, Table>>::size::value == 0,
-                      "argument depends on another table in single_table()");
-
-        return {static_cast<const derived_statement_t<Policies>&>(*this), single_table_data_t<Database, Table>{table}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
@@ -192,7 +194,6 @@ namespace sqlpp
   template <typename Context, typename Database, typename Table>
   Context& serialize(const single_table_data_t<Database, Table>& t, Context& context)
   {
-    serialize(t._table, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

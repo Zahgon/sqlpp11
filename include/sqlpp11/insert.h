@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -56,52 +58,50 @@ namespace sqlpp
 
       const _statement_t& _get_statement() const
       {
-        return static_cast<const _statement_t&>(*this);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // Execute
       template <typename Db, typename Composite>
       auto _run(Db& db, const Composite& composite) const -> decltype(db.insert(composite))
       {
-        return db.insert(composite);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Db>
       auto _run(Db& db) const -> decltype(db.insert(this->_get_statement()))
       {
-        return db.insert(_get_statement());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // Prepare
       template <typename Db, typename Composite>
       auto _prepare(Db& db, const Composite& composite) const -> prepared_insert_t<Db, Composite>
       {
-        return {{}, db.prepare_insert(composite)};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Db>
       auto _prepare(Db& db) const -> prepared_insert_t<Db, _statement_t>
       {
-        return {{}, db.prepare_insert(_get_statement())};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
   template <typename Context>
   Context& serialize(const insert_name_t&, Context& context)
   {
-    context << "INSERT";
-
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database>
   using blank_insert_t = statement_t<Database, insert_t, no_into_t, no_insert_value_list_t>;
 
   inline auto insert() -> blank_insert_t<void>
   {
-    return {};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Table>
   constexpr auto insert_into(Table table) -> decltype(blank_insert_t<void>().into(table))

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -41,11 +43,13 @@ namespace sqlpp
 
     floating_point_operand() : _t{}
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     floating_point_operand(_value_t t) : _t(t)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     floating_point_operand(const floating_point_operand&) = default;
     floating_point_operand(floating_point_operand&&) = default;
@@ -59,7 +63,6 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const floating_point_operand& t, Context& context)
   {
-    context << t._t;
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

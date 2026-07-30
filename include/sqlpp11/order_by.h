@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -42,7 +44,8 @@ namespace sqlpp
   {
     order_by_data_t(Expressions... expressions) : _expressions(expressions...)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     order_by_data_t(const order_by_data_t&) = default;
     order_by_data_t(order_by_data_t&&) = default;
@@ -78,26 +81,21 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Expression>
       void add(Expression expression)
       {
-        static_assert(_is_dynamic::value, "add() must not be called for static order_by");
-        static_assert(is_sort_order_t<Expression>::value, "invalid expression argument in order_by::add()");
-        static_assert(Policies::template _no_unknown_tables<Expression>::value,
-                      "expression uses tables unknown to this statement in order_by::add()");
-        using ok = logic::all_t<_is_dynamic::value, is_sort_order_t<Expression>::value>;
-
-        _add_impl(expression, ok());  // dispatch to prevent compile messages after the static_assert
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     private:
       template <typename Expression>
       void _add_impl(Expression expression, const std::true_type& /*unused*/)
       {
-        _data._dynamic_expressions.emplace_back(expression);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Expression>
       void _add_impl(Expression expression, const std::false_type&);
@@ -116,23 +114,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : order_by{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> order_by;
       _impl_t<Policies>& operator()()
       {
-        return order_by;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return order_by;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.order_by)
       {
-        return t.order_by;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = typename std::conditional<Policies::template _no_unknown_tables<order_by_t>::value,
                                                            consistent_t,
@@ -168,7 +167,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -183,23 +183,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : no_order_by{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> no_order_by;
       _impl_t<Policies>& operator()()
       {
-        return no_order_by;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_order_by;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_order_by)
       {
-        return t.no_order_by;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -235,12 +236,8 @@ namespace sqlpp
       auto _order_by_impl(consistent_t /*unused*/, Expressions... expressions) const
           -> _new_statement_t<consistent_t, order_by_t<Database, Expressions...>>
       {
-        static_assert(not detail::has_duplicates<Expressions...>::value,
-                      "at least one duplicate argument detected in order_by()");
-
-        return {static_cast<const derived_statement_t<Policies>&>(*this),
-                order_by_data_t<Database, Expressions...>{expressions...}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
@@ -248,30 +245,19 @@ namespace sqlpp
   template <typename Context, typename Database, typename... Expressions>
   Context& serialize(const order_by_data_t<Database, Expressions...>& t, Context& context)
   {
-    if (sizeof...(Expressions) == 0 and t._dynamic_expressions.empty())
-    {
-      return context;
-    }
-    context << " ORDER BY ";
-    interpret_tuple(t._expressions, ',', context);
-    if (sizeof...(Expressions) and not t._dynamic_expressions.empty())
-    {
-      context << ',';
-    }
-    interpret_list(t._dynamic_expressions, ',', context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename... T>
   auto order_by(T&&... t) -> decltype(statement_t<void, no_order_by_t>().order_by(std::forward<T>(t)...))
   {
-    return statement_t<void, no_order_by_t>().order_by(std::forward<T>(t)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database, typename... T>
   auto dynamic_order_by(const Database& /*unused*/, T&&... t)
       -> decltype(statement_t<Database, no_order_by_t>().dynamic_order_by(std::forward<T>(t)...))
   {
-    return statement_t<Database, no_order_by_t>().dynamic_order_by(std::forward<T>(t)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

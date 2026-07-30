@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -56,35 +58,8 @@ namespace sqlpp
           config{conf},
           sqlite{nullptr, sqlite3_close}
         {
-#ifdef SQLPP_DYNAMIC_LOADING
-          init_sqlite("");
-#endif
-
-          ::sqlite3* sqlite_ptr;
-          const auto rc = sqlite3_open_v2(conf->path_to_database.c_str(), &sqlite_ptr, conf->flags,
-                                    conf->vfs.empty() ? nullptr : conf->vfs.c_str());
-          if (rc != SQLITE_OK)
-          {
-            const std::string msg = sqlite3_errmsg(sqlite_ptr);
-            sqlite3_close(sqlite_ptr);
-            throw sqlpp::exception{"Sqlite3 error: Can't open database: " + msg};
-          }
-
-          sqlite.reset(sqlite_ptr);
-
-#ifdef SQLITE_HAS_CODEC
-          if (conf->password.size() > 0)
-          {
-            int ret = sqlite3_key(native_handle(), conf->password.data(), conf->password.size());
-            if (ret != SQLITE_OK)
-            {
-              const std::string msg = sqlite3_errmsg(native_handle());
-              sqlite3_close(native_handle());
-              throw sqlpp::exception{"Sqlite3 error: Can't set password to database: " + msg};
-            }
-          }
-#endif
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         connection_handle(const connection_handle&) = delete;
         connection_handle(connection_handle&&) = default;
@@ -93,26 +68,18 @@ namespace sqlpp
 
         ::sqlite3* native_handle() const
         {
-          return sqlite.get();
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         bool is_connected() const
         {
-          // The connection is established in the constructor and the SQLite3 client
-          // library doesn't seem to have a way to check passively if the connection
-          // is still valid
-          return true;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         bool ping_server() const
         {
-          // Loosely based on the implementation of PHP's pg_ping()
-          if (sqlite3_exec(native_handle(), "SELECT 1", nullptr, nullptr, nullptr) != SQLITE_OK)
-          {
-            return false;
-          }
-          return true;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     }  // namespace detail
   }  // namespace sqlite3

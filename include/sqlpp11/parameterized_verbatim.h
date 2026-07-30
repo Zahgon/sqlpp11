@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -45,7 +47,9 @@ namespace sqlpp
 
     parameterized_verbatim_t(
         const Expr expr, std::string verbatim_lhs, std::string verbatim_rhs)
-      : _expr(expr), _verbatim_lhs(std::move(verbatim_lhs)), _verbatim_rhs(std::move(verbatim_rhs)) { }
+      : _expr(expr), _verbatim_lhs(std::move(verbatim_lhs)), _verbatim_rhs(std::move(verbatim_rhs)) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     parameterized_verbatim_t(const parameterized_verbatim_t&) = default;
     parameterized_verbatim_t(parameterized_verbatim_t&&) = default;
@@ -60,18 +64,14 @@ namespace sqlpp
   template <typename Context, typename ValueType, typename Expr>
   Context& serialize(const parameterized_verbatim_t<ValueType, Expr>& t, Context& context)
   {
-    context << t._verbatim_lhs;
-    serialize(t._expr, context);
-    context << t._verbatim_rhs;
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename ValueType, typename Expr>
   auto parameterized_verbatim(std::string lhs, Expr expr, std::string rhs)
     -> parameterized_verbatim_t<ValueType, wrap_operand_t<Expr>>
   {
-    static_assert(is_expression_t<wrap_operand_t<Expr>>::value, "parameterized_verbatim() requires an expression as argument");
-    return {expr, lhs, rhs};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 }  // namespace sqlpp

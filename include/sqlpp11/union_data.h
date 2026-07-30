@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -33,7 +35,8 @@ namespace sqlpp
   {
     union_data_t(Lhs lhs, Rhs rhs) : _lhs(lhs), _rhs(rhs)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     union_data_t(const union_data_t&) = default;
     union_data_t(union_data_t&&) = default;
@@ -49,11 +52,6 @@ namespace sqlpp
   template <typename Context, typename Database, typename Flag, typename Lhs, typename Rhs>
   Context& serialize(const union_data_t<Database, Flag, Lhs, Rhs>& t, Context& context)
   {
-    serialize(t._lhs, context);
-    context << " UNION ";
-    serialize(Flag{}, context);
-    context << " ";
-    serialize(t._rhs, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

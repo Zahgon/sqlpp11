@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -31,6 +33,6 @@ namespace sqlpp
   template <typename Table>
   auto all_of(Table /*unused*/) -> typename Table::_column_tuple_t
   {
-    return {};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

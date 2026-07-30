@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -48,42 +50,42 @@ namespace sqlpp
 
       const _statement_t& _get_statement() const
       {
-        return static_cast<const _statement_t&>(*this);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // Execute
       template <typename Db, typename Composite>
       auto _run(Db& db, const Composite& composite) const -> size_t
       {
-        return db.execute(composite);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Db>
       auto _run(Db& db) const -> size_t
       {
-        return db.execute(_get_statement());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // Prepare
       template <typename Db, typename Composite>
       auto _prepare(Db& db, const Composite& composite) const -> prepared_execute_t<Db, Composite>
       {
-        return {{}, db.prepare_execute(composite)};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Db>
       auto _prepare(Db& db) const -> prepared_execute_t<Db, _statement_t>
       {
-        return {{}, db.prepare_execute(_get_statement())};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
   template <typename Context>
   Context& serialize(const noop&, Context& context)
   {
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   struct is_noop : std::is_same<T, noop>

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -46,39 +48,20 @@ namespace sqlpp
     template <typename Target>
     void _bind(Target& target, size_t index)
     {
-      target._bind_blob_result(index, &blob, &len);
-      if (blob)
-        this->_value.assign(blob, blob + len);
-      else
-        this->_value.clear();
-      this->_is_null = (blob == nullptr);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Target>
     void _post_bind(Target& target, size_t index)
     {
-      target._post_bind_blob_result(index, &blob, &len);
-      if (blob)
-        this->_value.assign(blob, blob + len);
-      else
-        this->_value.clear();
-      this->_is_null = (blob == nullptr);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <typename Db, typename NameType, bool CanBeNull>
   inline std::ostream& operator<<(
       std::ostream& os, const result_field_t<Db, field_spec_t<NameType, blob, CanBeNull>>& e)
   {
-    if (e.is_null())
-    {
-      return os << "NULL";
-    }
-    else
-    {
-      std::vector<uint8_t> value = e.value();
-      std::string value_str(value.begin(), value.end());
-      return os << value_str;
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -71,8 +73,8 @@ namespace sqlpp
     result_t(db_result_t&& result, const DynamicNames& dynamic_names)
         : _result(std::move(result)), _result_row(dynamic_names)
     {
-      _result.next(_result_row);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     result_t(const result_t&) = delete;
     result_t(result_t&&) = default;
@@ -99,46 +101,39 @@ namespace sqlpp
       iterator()
           : _result_ptr(nullptr), _result_row_ptr(nullptr)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       iterator(db_result_t& result, result_row_t& result_row)
           : _result_ptr(&result), _result_row_ptr(&result_row)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       reference operator*() const
       {
-        return *_result_row_ptr;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       pointer operator->() const
       {
-        return _result_row_ptr;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       bool operator==(const iterator& rhs) const
       {
-        if ((_result_row_ptr != nullptr) != (rhs._result_row_ptr != nullptr))
-        {
-          return false;
-        }
-        if (_result_row_ptr == nullptr)
-        {
-          return true;
-        }
-        return *_result_row_ptr == *rhs._result_row_ptr;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       bool operator!=(const iterator& rhs) const
       {
-        return not(operator==(rhs));
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       iterator& operator++()
       {
-        _result_ptr->next(*_result_row_ptr);
-        return *this;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // It is quite difficult to implement a postfix increment operator that returns the old iterator
       // because the underlying database results work in a stream fashion not allowing to return to
@@ -147,8 +142,8 @@ namespace sqlpp
       //
       void operator++(int)
       {
-        ++*this;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // Use T* instead of T& for default-constructibility
       db_result_t* _result_ptr;
@@ -157,34 +152,33 @@ namespace sqlpp
 
     iterator begin()
     {
-      return iterator(_result, _result_row);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     iterator end()
     {
-      return iterator(_end, _end_row);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     const result_row_t& front() const
     {
-      return _result_row;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool empty() const
     {
-      return _result_row == _end_row;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void pop_front()
     {
-      _result.next(_result_row);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<class Size = typename detail::result_size_type<DbResult>::type>
     Size size() const
     {
-      static_assert(detail::result_has_size<DbResult>::value, "Underlying connector does not support size()");
-      return _result.size();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 }  // namespace sqlpp

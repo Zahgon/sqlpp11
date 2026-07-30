@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -37,7 +39,8 @@ namespace sqlpp
     {
       connection_config() : path_to_database{}, flags{0}, vfs{}, debug{false}, password{}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       connection_config(const connection_config&) = default;
       connection_config(connection_config&&) = default;
       connection_config& operator=(const connection_config&) = default;
@@ -46,18 +49,18 @@ namespace sqlpp
       connection_config(std::string path, int fl = 0, std::string vf = "", bool dbg = false, std::string db_password="")
           : path_to_database{std::move(path)}, flags{fl}, vfs{std::move(vf)}, debug{dbg}, password{db_password}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       bool operator==(const connection_config& other) const
       {
-        return (other.path_to_database == path_to_database && other.flags == flags && other.vfs == vfs &&
-                other.debug == debug && other.password==password);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       bool operator!=(const connection_config& other) const
       {
-        return !operator==(other);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 
       std::string path_to_database;

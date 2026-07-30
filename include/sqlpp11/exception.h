@@ -1,3 +1,4 @@
+#include <cstdlib>
 #pragma once
 
 /*
@@ -35,9 +36,11 @@ namespace sqlpp
   public:
     exception(const std::string& what_arg) : std::runtime_error(what_arg)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     exception(const char* what_arg) : std::runtime_error(what_arg)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 }  // namespace sqlpp

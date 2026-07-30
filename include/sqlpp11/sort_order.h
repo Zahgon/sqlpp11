@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -51,16 +53,6 @@ namespace sqlpp
   template <typename Context, typename Expression>
   Context& serialize(const sort_order_t<Expression>& t, Context& context)
   {
-    serialize_operand(t._expression, context);
-    switch (t._sort_type)
-    {
-      case sort_type::asc:
-        context << " ASC";
-        break;
-      default:
-        context << " DESC";
-        break;
-    }
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

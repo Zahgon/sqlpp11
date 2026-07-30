@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /**
@@ -45,7 +47,8 @@ namespace sqlpp
     {
       on_conflict_data_t(ConflictTarget column) : _column(column)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       on_conflict_data_t(const on_conflict_data_t&) = default;
       on_conflict_data_t(on_conflict_data_t&&) = default;
@@ -115,7 +118,8 @@ namespace sqlpp
         _impl_t() = default;
         _impl_t(const _data_t& data) : _data(data)
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _data_t _data;
       };
@@ -129,23 +133,24 @@ namespace sqlpp
         template <typename... Args>
         _base_t(Args&&... args) : on_conflict{std::forward<Args>(args)...}
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _impl_t<Policies> on_conflict;
         _impl_t<Policies>& operator()()
         {
-          return on_conflict;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const _impl_t<Policies>& operator()() const
         {
-          return on_conflict;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename T>
         static auto _get_member(T t) -> decltype(t.on_conflict)
         {
-          return t.on_conflict;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename Check, typename T>
         using _new_statement_t = new_statement_t<Check, Policies, on_conflict_t, T>;
@@ -155,9 +160,8 @@ namespace sqlpp
         // DO NOTHING
         auto do_nothing() const -> _new_statement_t<consistent_t, on_conflict_do_nothing_t<ConflictTarget>>
         {
-          return {static_cast<const derived_statement_t<Policies>&>(*this),
-                  on_conflict_do_nothing_data_t<ConflictTarget>{on_conflict._data}};
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         // DO UPDATE
         template <typename... Assignments>
@@ -188,7 +192,8 @@ namespace sqlpp
         _impl_t() = default;
         _impl_t(const _data_t& data) : _data(data)
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _data_t _data;
       };
@@ -202,23 +207,24 @@ namespace sqlpp
         template <typename... Args>
         _base_t(Args&&... args) : no_on_conflict{std::forward<Args>(args)...}
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _impl_t<Policies> no_on_conflict;
         _impl_t<Policies>& operator()()
         {
-          return no_on_conflict;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const _impl_t<Policies>& operator()() const
         {
-          return no_on_conflict;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename T>
         static auto _get_member(T t) -> decltype(t.no_on_conflict)
         {
-          return t.no_on_conflict;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         using _database_t = typename Policies::_database_t;
 
@@ -229,16 +235,14 @@ namespace sqlpp
 
         auto on_conflict() const -> _new_statement_t<consistent_t, on_conflict_t<no_data_t>>
         {
-          return {static_cast<const derived_statement_t<Policies>&>(*this), on_conflict_data_t<no_data_t>{no_data_t{}}};
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename ConflictTarget>
         auto on_conflict(ConflictTarget column) const -> _new_statement_t<consistent_t, on_conflict_t<ConflictTarget>>
         {
-          static_assert(is_column_t<ConflictTarget>::value,
-                        "only a column is supported as conflict_target specification");
-          return {static_cast<const derived_statement_t<Policies>&>(*this), on_conflict_data_t<ConflictTarget>{column}};
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
 
@@ -246,16 +250,12 @@ namespace sqlpp
     postgresql::context_t& serialize(const postgresql::on_conflict_data_t<ConflictTarget>&,
                                      postgresql::context_t& context)
     {
-      context << " ON CONFLICT (";
-      context << name_of<ConflictTarget>::template char_ptr<postgresql::context_t>();
-      context << ") ";
-      return context;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     inline postgresql::context_t& serialize(const postgresql::on_conflict_data_t<no_data_t>&, postgresql::context_t& context)
     {
-      context << " ON CONFLICT ";
-      return context;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   }  // namespace postgresql
 }  // namespace sqlpp

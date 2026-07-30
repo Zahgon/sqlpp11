@@ -65,9 +65,7 @@ namespace sqlpp
 
       template <typename T>
       static constexpr bool count()
-      {
-        return std::is_base_of<_base<T>, _impl>::value;
-      }
+      { return {}; }
 
       template <typename T>
       struct insert

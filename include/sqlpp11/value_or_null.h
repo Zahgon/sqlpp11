@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -42,11 +44,13 @@ namespace sqlpp
 
     value_or_null_t(_cpp_value_type value) : _value(value), _is_null(false)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     value_or_null_t(const null_t& /*unused*/) : _value(), _is_null(true)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     typename ValueType::_cpp_value_type _value;
     bool _is_null;
@@ -55,31 +59,18 @@ namespace sqlpp
   template <typename Context, typename ValueType>
   Context& serialize(const value_or_null_t<ValueType>& t, Context& context)
   {
-    if (t._is_null)
-    {
-      context << "NULL";
-    }
-    else
-    {
-      serialize(wrap_operand_t<typename ValueType::_cpp_value_type>{t._value}, context);
-    }
-
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto value_or_null(T t) -> value_or_null_t<value_type_of<wrap_operand_t<T>>>
   {
-    static_assert(is_wrapped_value_t<wrap_operand_t<T>>::value,
-                  "value_or_null() is to be called with non-sql-type like int, or string or null");
-    return {t};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename ValueType>
   auto value_or_null(null_t t) -> value_or_null_t<ValueType>
   {
-    static_assert(is_value_type_t<ValueType>::value,
-                  "value_or_null() is to be called with non-sql-type like int, or string");
-    return {t};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

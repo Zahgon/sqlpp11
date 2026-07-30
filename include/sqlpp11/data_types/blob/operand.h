@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -44,16 +46,19 @@ namespace sqlpp
 
     blob_operand() : _t{}
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     blob_operand(_value_t t) : _t(t)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <std::size_t N>
     blob_operand(const std::array<uint8_t, N>& t) : _t(t.begin(), t.end())
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     blob_operand(const blob_operand&) = default;
     blob_operand(blob_operand&&) = default;
@@ -67,14 +72,6 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const blob_operand& t, Context& context)
   {
-    constexpr char hexChars[16] = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
-    context << "x'";
-    for (const auto c : t._t)
-    {
-      context << hexChars[c >> 4] << hexChars[c & 0x0F];
-    }
-    context << '\'';
-
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

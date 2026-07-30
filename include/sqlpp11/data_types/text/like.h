@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -54,18 +56,19 @@ namespace sqlpp
         T like;
         T& operator()()
         {
-          return like;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const T& operator()() const
         {
-          return like;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
 
     like_t(Operand operand, Pattern pattern) : _operand(operand), _pattern(pattern)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     like_t(const like_t&) = default;
     like_t(like_t&&) = default;
@@ -80,10 +83,6 @@ namespace sqlpp
   template <typename Context, typename Operand, typename Pattern>
   Context& serialize(const like_t<Operand, Pattern>& t, Context& context)
   {
-    serialize_operand(t._operand, context);
-    context << " LIKE(";
-    serialize(t._pattern, context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

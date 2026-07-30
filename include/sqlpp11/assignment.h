@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -47,7 +49,8 @@ namespace sqlpp
 
     assignment_t(_lhs_t lhs, _rhs_t rhs) : _lhs(lhs), _rhs(rhs)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     assignment_t(const assignment_t&) = default;
     assignment_t(assignment_t&&) = default;
@@ -62,9 +65,6 @@ namespace sqlpp
   template <typename Context, typename Lhs, typename Rhs>
   Context& serialize(const assignment_t<Lhs, Rhs>& t, Context& context)
   {
-    serialize(simple_column(t._lhs), context);
-    context << "=";
-    serialize_operand(t._rhs, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

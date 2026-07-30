@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /**
@@ -38,28 +40,26 @@ namespace sqlpp
 
     inline auto remove() -> blank_remove_t<void>
     {
-      return {};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Table>
     auto remove_from(Table table) -> decltype(blank_remove_t<void>().from(table))
     {
-      return {blank_remove_t<void>().from(table)};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Database>
     auto dynamic_remove(const Database& /*unused*/) -> decltype(blank_remove_t<Database>())
     {
-      static_assert(std::is_base_of<connection_base, Database>::value, "Invalid database parameter");
-      return {blank_remove_t<Database>()};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Database, typename Table>
     auto dynamic_remove_from(const Database& /*unused*/, Table table)
         -> decltype(blank_remove_t<Database>().from(table))
     {
-      static_assert(std::is_base_of<connection_base, Database>::value, "Invalid database parameter");
-      return {blank_remove_t<Database>().from(table)};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   }  // namespace postgresql
 }  // namespace sqlpp

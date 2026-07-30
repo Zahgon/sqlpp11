@@ -1,3 +1,4 @@
+#include <cstdlib>
 #pragma once
 
 /*
@@ -64,90 +65,61 @@ namespace sqlpp
     circular_buffer<T>::circular_buffer(std::size_t capacity)
         : _data(capacity), _capacity{capacity}, _size{0}, _back{0}, _front{0}
     {
-      if (capacity == 0) {
-        throw std::invalid_argument("circular_buffer capacity cannot be zero");
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     std::size_t circular_buffer<T>::capacity() const
     {
-      return _capacity;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     void circular_buffer<T>::set_capacity(std::size_t new_capacity)
     {
-      if (new_capacity == _capacity)
-      {
-        return;
-      }
-      // Reduce the number of cases by rotating `front()` to `_data.begin()`.
-      std::rotate(_data.begin(), _data.begin() + static_cast<ptrdiff_t>(_front), _data.end());
-
-      _front = 0;
-      _back = (new_capacity > _size) ? _size : 0;
-      _data.resize(new_capacity);
-      _capacity = new_capacity;
-      _size = std::min(_size, new_capacity);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     std::size_t circular_buffer<T>::size() const
     {
-      return _size;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     bool circular_buffer<T>::empty() const
     {
-      return _size == 0;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     bool circular_buffer<T>::full() const
     {
-      return _size == _capacity;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     T& circular_buffer<T>::front()
     {
-      if (empty())
-      {
-        throw std::runtime_error{"circular_buffer::front() called on empty buffer"};
-      }
-      return _data[_front];
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     void circular_buffer<T>::pop_front()
     {
-      if (empty())
-      {
-        throw std::runtime_error{"circular_buffer::pop_front() called on empty buffer"};
-      }
-      _data[_front] = {};
-      increment(_front);
-      --_size;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     void circular_buffer<T>::push_back(T&& t)
     {
-      if (full())
-      {
-        throw std::runtime_error{"circular_buffer::push_back() called on full buffer"};
-      }
-      _data[_back] = std::move(t);
-      increment(_back);
-      ++_size;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     void circular_buffer<T>::increment(std::size_t& pos)
     {
-      pos = (pos + 1) % _capacity;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   }  // namespace detail
 }  // namespace sqlpp

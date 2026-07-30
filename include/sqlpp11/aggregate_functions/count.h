@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -47,12 +49,12 @@ namespace sqlpp
         T count;
         T& operator()()
         {
-          return count;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const T& operator()() const
         {
-          return count;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
   };
@@ -75,7 +77,8 @@ namespace sqlpp
 
     count_t(const Expr expr) : _expr(expr)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     count_t(const count_t&) = default;
     count_t(count_t&&) = default;
@@ -89,32 +92,18 @@ namespace sqlpp
   template <typename Context, typename Flag, typename Expr>
   Context& serialize(const count_t<Flag, Expr>& t, Context& context)
   {
-    context << "COUNT(";
-    if (std::is_same<distinct_t, Flag>::value)
-    {
-      serialize(Flag(), context);
-      context << ' ';
-    }
-    serialize_operand(t._expr, context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto count(T t) -> count_t<noop, wrap_operand_t<T>>
   {
-    static_assert(not contains_aggregate_function_t<wrap_operand_t<T>>::value,
-                  "count() cannot be used on an aggregate function");
-    static_assert(is_expression_t<wrap_operand_t<T>>::value, "count() requires an expression as argument");
-    return {t};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto count(const distinct_t& /*unused*/, T t) -> count_t<distinct_t, wrap_operand_t<T>>
   {
-    static_assert(not contains_aggregate_function_t<wrap_operand_t<T>>::value,
-                  "count() cannot be used on an aggregate function");
-    static_assert(is_expression_t<wrap_operand_t<T>>::value, "count() requires an expression as argument");
-    return {t};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

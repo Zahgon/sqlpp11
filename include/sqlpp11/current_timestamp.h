@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -46,9 +48,8 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const current_timestamp_t&, Context& context)
   {
-    context << "CURRENT_TIMESTAMP";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   constexpr current_timestamp_t current_timestamp{};
 }  // namespace sqlpp

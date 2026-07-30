@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -33,7 +35,8 @@ namespace sqlpp
   {
     hidden_t(Clause clause) : Clause(clause)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     hidden_t(const hidden_t&) = default;
     hidden_t(hidden_t&&) = default;
@@ -45,12 +48,12 @@ namespace sqlpp
   template <typename Context, typename Clause>
   Context& serialize(const hidden_t<Clause>&, Context& context)
   {
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Clause>
   auto hidden(Clause part) -> hidden_t<Clause>
   {
-    return {part};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

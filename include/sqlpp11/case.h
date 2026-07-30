@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -69,7 +71,8 @@ namespace sqlpp
 
     case_t(When when, Then then, Else else_) : _when(when), _then(then), _else(else_)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     case_t(const case_t&) = default;
     case_t(case_t&&) = default;
@@ -88,8 +91,8 @@ namespace sqlpp
     template <typename Else>
     auto _else_impl(consistent_t /*unused*/, Else else_) -> case_t<When, Then, wrap_operand_t<Else>>
     {
-      return {_when, _then, else_};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Check, typename Else>
     auto _else_impl(Check, Else else_) -> inconsistent<Check>;
@@ -97,7 +100,8 @@ namespace sqlpp
   public:
     case_then_t(When when, Then then) : _when(when), _then(then)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     case_then_t(const case_then_t&) = default;
     case_then_t(case_then_t&&) = default;
@@ -108,8 +112,8 @@ namespace sqlpp
     template <typename Else>
     auto else_(Else else_) -> decltype(this->_else_impl(check_case_else_t<Then, Else>{}, else_))
     {
-      return _else_impl(check_case_else_t<Then, Else>{}, else_);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     When _when;
@@ -122,8 +126,8 @@ namespace sqlpp
     template <typename Then>
     auto _then_impl(consistent_t /*unused*/, Then t) -> case_then_t<When, wrap_operand_t<Then>>
     {
-      return {_when, t};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Check, typename Then>
     auto _then_impl(Check, Then t) -> inconsistent<Check>;
@@ -131,7 +135,8 @@ namespace sqlpp
   public:
     case_when_t(When when) : _when(when)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     case_when_t(const case_when_t&) = default;
     case_when_t(case_when_t&&) = default;
@@ -142,8 +147,8 @@ namespace sqlpp
     template <typename Then>
     auto then(Then t) -> decltype(this->_then_impl(check_case_then_t<Then>{}, t))
     {
-      return _then_impl(check_case_then_t<Then>{}, t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     When _when;
@@ -152,23 +157,16 @@ namespace sqlpp
   template <typename Context, typename When, typename Then, typename Else>
   Context& serialize(const case_t<When, Then, Else>& t, Context& context)
   {
-    context << "(CASE WHEN ";
-    serialize(t._when, context);
-    context << " THEN ";
-    serialize(t._then, context);
-    context << " ELSE ";
-    serialize(t._else, context);
-    context << " END)";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   namespace detail
   {
     template <typename When>
     auto case_when_impl(consistent_t /*unused*/, When when) -> case_when_t<wrap_operand_t<When>>
     {
-      return {when};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Check, typename When>
     auto case_when_impl(Check, When when) -> inconsistent<Check>;
@@ -177,6 +175,6 @@ namespace sqlpp
   template <typename When>
   auto case_when(When when) -> decltype(detail::case_when_impl(check_case_when_t<When>{}, when))
   {
-    return detail::case_when_impl(check_case_when_t<When>{}, when);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

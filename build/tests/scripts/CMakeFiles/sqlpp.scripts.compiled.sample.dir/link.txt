@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/sqlpp.scripts.compiled.sample.dir/sample.cpp.o -o sqlpp.scripts.compiled.sample 

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -47,13 +49,13 @@ namespace sqlpp
 
     auto _run(Database& db) const -> result_t<decltype(db.run_prepared_select(*this)), _result_row_t>
     {
-      return {db.run_prepared_select(*this), _dynamic_names};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void _bind_params() const
     {
-      params._bind(_prepared_statement);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     _parameter_list_t params;
     _dynamic_names_t _dynamic_names;

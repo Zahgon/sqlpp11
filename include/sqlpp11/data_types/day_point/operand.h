@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -47,7 +49,8 @@ namespace sqlpp
 
     day_point_operand(_value_t t) : _t(t)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     day_point_operand(const day_point_operand&) = default;
     day_point_operand(day_point_operand&&) = default;
@@ -61,8 +64,6 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const day_point_operand& t, Context& context)
   {
-    const auto ymd = ::date::year_month_day{t._t};
-    context << "DATE '" << ymd << "'";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

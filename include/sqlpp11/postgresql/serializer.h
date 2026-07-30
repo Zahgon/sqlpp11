@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /**
@@ -37,38 +39,23 @@ namespace sqlpp
   template <typename ValueType, typename NameType>
   postgresql::context_t& serialize(const parameter_t<ValueType, NameType>&, postgresql::context_t& context)
   {
-      context << "$" << context.count();
-      context.pop_count();
-      return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   inline postgresql::context_t& serialize(const blob_operand& t, postgresql::context_t& context)
   {
-    constexpr char hex_chars[16] = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
-    context << "'\\x";
-    for (const auto c : t._t)
-    {
-      context << hex_chars[c >> 4] << hex_chars[c & 0x0F];
-    }
-    context << '\'';
-
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Period>
   postgresql::context_t& serialize(const time_point_operand<Period>& t, postgresql::context_t& context)
   {
-    const auto dp = ::sqlpp::chrono::floor<::date::days>(t._t);
-    const auto time = ::date::make_time(t._t - dp);
-    const auto ymd = ::date::year_month_day{dp};
-    context << "TIMESTAMP WITH TIME ZONE '" << ymd << ' ' << time << "+00'";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Period>
   postgresql::context_t& serialize(const time_of_day_operand<Period>& t, postgresql::context_t& context)
   {
-    context << "TIME WITH TIME ZONE '" << ::date::make_time(t._t) << "+00'";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }

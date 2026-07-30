@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -42,7 +44,8 @@ namespace sqlpp
   {
     select_flag_list_data_t(Flags... flgs) : _flags(flgs...)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     select_flag_list_data_t(const select_flag_list_data_t&) = default;
     select_flag_list_data_t(select_flag_list_data_t&&) = default;
@@ -74,26 +77,21 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Flag>
       void add(Flag flag)
       {
-        static_assert(_is_dynamic::value, "select_flags::add() must not be called for static select flags");
-        static_assert(is_select_flag_t<Flag>::value, "invalid select flag argument in select_flags::add()");
-        static_assert(Policies::template _no_unknown_tables<Flag>::value,
-                      "flag uses tables unknown to this statement in select_flags::add()");
-        using ok = logic::all_t<_is_dynamic::value, is_select_flag_t<Flag>::value>;
-
-        _add_impl(flag, ok());  // dispatch to prevent compile messages after the static_assert
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     private:
       template <typename Flag>
       void _add_impl(Flag flag, const std::true_type& /*unused*/)
       {
-        _data._dynamic_flags.emplace_back(flag);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Flag>
       void _add_impl(Flag flag, const std::false_type&);
@@ -112,23 +110,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : select_flags{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> select_flags;
       _impl_t<Policies>& operator()()
       {
-        return select_flags;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return select_flags;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.select_flags)
       {
-        return t.select_flags;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = consistent_t;
     };
@@ -160,7 +159,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -175,23 +175,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : no_select_flags{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> no_select_flags;
       _impl_t<Policies>& operator()()
       {
-        return no_select_flags;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_select_flags;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_select_flags)
       {
-        return t.no_select_flags;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -225,12 +226,8 @@ namespace sqlpp
       auto _flags_impl(consistent_t /*unused*/, Flags... flgs) const
           -> _new_statement_t<consistent_t, select_flag_list_t<Database, Flags...>>
       {
-        static_assert(not detail::has_duplicates<Flags...>::value,
-                      "at least one duplicate argument detected in select flag list");
-
-        return {static_cast<const derived_statement_t<Policies>&>(*this),
-                select_flag_list_data_t<Database, Flags...>{flgs...}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
@@ -238,29 +235,19 @@ namespace sqlpp
   template <typename Context, typename Database, typename... Flags>
   Context& serialize(const select_flag_list_data_t<Database, Flags...>& t, Context& context)
   {
-    interpret_tuple(t._flags, ' ', context);
-    if (sizeof...(Flags) != 0u)
-    {
-      context << ' ';
-    }
-    interpret_list(t._dynamic_flags, ',', context);
-    if (not t._dynamic_flags.empty())
-    {
-      context << ' ';
-    }
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto select_flags(T&& t) -> decltype(statement_t<void, no_select_flag_list_t>().flags(std::forward<T>(t)))
   {
-    return statement_t<void, no_select_flag_list_t>().flags(std::forward<T>(t));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database, typename T>
   auto dynamic_select_flags(const Database& /*unused*/, T&& t)
       -> decltype(statement_t<Database, no_select_flag_list_t>().dynamic_flags(std::forward<T>(t)))
   {
-    return statement_t<Database, no_select_flag_list_t>().dynamic_flags(std::forward<T>(t));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

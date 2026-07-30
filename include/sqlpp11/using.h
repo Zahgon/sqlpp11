@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -40,7 +42,8 @@ namespace sqlpp
   {
     using_data_t(Tables... tables) : _tables(tables...)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     using_data_t(const using_data_t&) = default;
     using_data_t(using_data_t&&) = default;
@@ -72,24 +75,21 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Table>
       void add(Table table)
       {
-        static_assert(_is_dynamic::value, "add must not be called for static using()");
-        static_assert(is_table_t<Table>::value, "invalid table argument in add()");
-        using ok = logic::all_t<_is_dynamic::value, is_table_t<Table>::value>;
-
-        _add_impl(table, ok());  // dispatch to prevent compile messages after the static_assert
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     private:
       template <typename Table>
       void _add_impl(Table table, const std::true_type& /*unused*/)
       {
-        _data._dynamic_tables.emplace_back(table);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Table>
       void _add_impl(Table table, const std::false_type&);
@@ -108,23 +108,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : using_{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> using_;
       _impl_t<Policies>& operator()()
       {
-        return using_;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return using_;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.using_)
       {
-        return t.using_;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // FIXME: Maybe check for unused tables, similar to from
       using _consistency_check = consistent_t;
@@ -158,7 +159,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -173,23 +175,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : no_using{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> no_using;
       _impl_t<Policies>& operator()()
       {
-        return no_using;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_using;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_using)
       {
-        return t.no_using;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -226,11 +229,8 @@ namespace sqlpp
       auto _using_impl(consistent_t /*unused*/, Tables... tables) const
           -> _new_statement_t<consistent_t, using_t<_database_t, Tables...>>
       {
-        static_assert(not detail::has_duplicates<Tables...>::value,
-                      "at least one duplicate argument detected in using()");
-
-        return {static_cast<const derived_statement_t<Policies>&>(*this), using_data_t<Database, Tables...>{tables...}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
@@ -238,17 +238,6 @@ namespace sqlpp
   template <typename Context, typename Database, typename... Tables>
   Context& serialize(const using_data_t<Database, Tables...>& t, Context& context)
   {
-    if (sizeof...(Tables) == 0 and t._dynamic_tables.empty())
-    {
-      return context;
-    }
-    context << " USING ";
-    interpret_tuple(t._tables, ',', context);
-    if (sizeof...(Tables) and not t._dynamic_tables.empty())
-    {
-      context << ',';
-    }
-    interpret_list(t._dynamic_tables, ',', context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

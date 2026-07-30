@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -50,16 +52,15 @@ namespace sqlpp
     template <typename Target>
     void _bind(Target& target) const
     {
-      _bind_impl(target, detail::make_index_sequence<size::value>{});
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     template <typename Target, size_t... Is>
     void _bind_impl(Target& target, const detail::index_sequence<Is...>& /*unused*/) const
     {
-      using swallow = int[];  // see interpret_tuple.h
-      (void)swallow{0, (std::tuple_element<Is, _member_tuple_t>::type::operator()()._bind(target, Is), 0)...};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <typename Exp>

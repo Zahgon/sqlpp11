@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -52,52 +54,38 @@ namespace sqlpp
 
     result_field_base() : _is_valid{false}, _is_null{true}, _value{}
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool operator==(const _cpp_value_type& rhs) const
     {
-      return value() == rhs;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool operator!=(const _cpp_value_type& rhs) const
     {
-      return not operator==(rhs);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void _validate()
     {
-      _is_valid = true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void _invalidate()
     {
-      _is_valid = false;
-      _is_null = true;
-      _value = {};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool is_null() const
     {
-      if (not _is_valid)
-      {
-        throw exception("accessing is_null in non-existing row");
-      }
-      return _is_null;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     _cpp_value_type value() const
     {
-      if (not _is_valid)
-      {
-        throw exception("accessing value in non-existing row");
-      }
-
-      if (_is_null)
-      {
-          return {};
-      }
-      return _value;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     operator _cpp_value_type() const
     {

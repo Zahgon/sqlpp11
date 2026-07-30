@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -62,7 +64,8 @@ namespace sqlpp
 
     concat_t(Args... args) : _args(args...)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     concat_t(const concat_t&) = default;
     concat_t(concat_t&&) = default;
@@ -76,19 +79,12 @@ namespace sqlpp
   template <typename Context, typename... Args>
   Context& serialize(const concat_t<Args...>& t, Context& context)
   {
-    context << "(";
-    interpret_tuple(t._args, "||", context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename... Args>
   auto concat(Args... args) -> concat_t<Args...>
   {
-    static_assert(sizeof...(Args) >= 2, "concat requires two arguments at least");
-    static_assert(logic::all_t<is_text_t<wrap_operand_t<Args>>::value...>::value,
-                  "at least one non-text argument detected in concat()");
-
-    return {args...};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

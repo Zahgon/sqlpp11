@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -50,23 +52,19 @@ namespace sqlpp
     template <typename Target>
     void _bind(Target& target, size_t index) const
     {
-      target._bind_text_parameter(index, &_value, _is_null);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if SQLPP_CXX_STD >= 201703L
     parameter_value_base& operator=(const std::string_view& val)
     {
-      _value = val;
-      _is_null = false;
-      return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     parameter_value_base& operator=(const char* val)
     {
-      _value = val;
-      _is_null = false;
-      return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
   };
 }  // namespace sqlpp

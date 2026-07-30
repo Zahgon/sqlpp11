@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -82,7 +84,8 @@ namespace sqlpp
 
     select_pseudo_table_t(Select select) : _select(select)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     select_pseudo_table_t(const select_pseudo_table_t& rhs) = default;
     select_pseudo_table_t(select_pseudo_table_t&& rhs) = default;
@@ -96,7 +99,6 @@ namespace sqlpp
   template <typename Context, typename Select, typename... NamedExpr>
   Context& serialize(const select_pseudo_table_t<Select, NamedExpr...>& t, Context& context)
   {
-    serialize(t._select, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

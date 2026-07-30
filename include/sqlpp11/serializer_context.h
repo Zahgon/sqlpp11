@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -33,32 +35,19 @@ namespace sqlpp
   {
     serializer_context_t(std::ostream& os) : _os(os)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     std::ostream& operator<<(T t)
     {
-      return _os << t;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static std::string escape(std::string arg)
     {
-      if (arg.find('\'') != std::string::npos)
-      {
-        std::string retVal;
-        for (const auto c : arg)
-        {
-          if (c == '\'')
-          {
-            retVal.push_back(c);
-          }
-          retVal.push_back(c);
-        }
-        return retVal;
-      }
-
-      return arg;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     std::ostream& _os;
   };

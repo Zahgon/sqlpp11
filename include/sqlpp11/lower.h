@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -44,12 +46,12 @@ namespace sqlpp
         T lower;
         T& operator()()
         {
-          return lower;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const T& operator()() const
         {
-          return lower;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
   };
@@ -66,7 +68,8 @@ namespace sqlpp
 
     lower_t(const Expr expr) : _expr(expr)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     lower_t(const lower_t&) = default;
     lower_t(lower_t&&) = default;
@@ -80,11 +83,8 @@ namespace sqlpp
   template <typename Context, typename Flag, typename Expr>
   Context& serialize(const lower_t<Flag, Expr>& t, Context& context)
   {
-    context << "LOWER(";
-    serialize_operand(t._expr, context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto lower(T t) -> lower_t<noop, wrap_operand_t<T>>

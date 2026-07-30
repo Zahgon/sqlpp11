@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -43,9 +45,8 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const union_all_t&, Context& context)
   {
-    context << "ALL";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   struct union_distinct_t
   {
@@ -56,6 +57,6 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const union_distinct_t&, Context& context)
   {
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -50,7 +52,8 @@ namespace sqlpp
 
         prepared_statement_handle_t(sqlite3_stmt* statement, bool debug_) : sqlite_statement{statement}, debug{debug_}
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         prepared_statement_handle_t(const prepared_statement_handle_t&) = delete;
         prepared_statement_handle_t(prepared_statement_handle_t&& rhs) :
@@ -62,15 +65,8 @@ namespace sqlpp
         prepared_statement_handle_t& operator=(const prepared_statement_handle_t&) = delete;
         prepared_statement_handle_t& operator=(prepared_statement_handle_t&& rhs)
         {
-          if (sqlite_statement != rhs.sqlite_statement)
-          {
-            sqlite_statement = rhs.sqlite_statement;
-            rhs.sqlite_statement = nullptr;
-          }
-          debug = rhs.debug;
-
-          return *this;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         ~prepared_statement_handle_t()
         {
@@ -82,8 +78,8 @@ namespace sqlpp
 
         bool operator!() const
         {
-          return !sqlite_statement;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     }
   }  // namespace sqlite3

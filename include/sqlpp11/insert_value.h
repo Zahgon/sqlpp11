@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -65,22 +67,26 @@ namespace sqlpp
     insert_value_t(_wrapped_value_t rhs)
         : _is_null(false), _is_default(false), _value(rhs._t)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     insert_value_t(const null_t& /*unused*/)
         : _is_null(true), _is_default(false), _value{}
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     insert_value_t(const default_value_t& /*unused*/)
         : _is_null(false), _is_default(true), _value{}
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     insert_value_t(const _value_or_null_t& rhs)
         : _is_null(rhs._is_null), _is_default(false), _value{rhs._value}
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     insert_value_t(const insert_value_t&) = default;
     insert_value_t(insert_value_t&&) = default;
@@ -96,18 +102,6 @@ namespace sqlpp
   template <typename Context, typename ValueType>
   Context& serialize(const insert_value_t<ValueType>& t, Context& context)
   {
-    if (t._is_null)
-    {
-      context << "NULL";
-    }
-    else if (t._is_default)
-    {
-      context << "DEFAULT";
-    }
-    else
-    {
-      serialize_operand(t._value, context);
-    }
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

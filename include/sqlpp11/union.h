@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -81,7 +83,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -96,33 +99,34 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : union_{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> union_;
       _impl_t<Policies>& operator()()
       {
-        return union_;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return union_;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _selected_columns_t = typename std::decay<decltype(union_._data._lhs.get_selected_columns())>::type;
       _selected_columns_t& get_selected_columns()
       {
-        return union_._data._lhs.get_selected_columns();
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _selected_columns_t& get_selected_columns() const
       {
-        return union_._data._lhs.get_selected_columns();
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.union_)
       {
-        return t.union_;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = detail::get_first_if<is_inconsistent_t,
                                                       consistent_t,
@@ -161,7 +165,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -176,23 +181,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : no_union{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> no_union;
       _impl_t<Policies>& operator()()
       {
-        return no_union;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_union;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_union)
       {
-        return t.no_union;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -246,9 +252,8 @@ namespace sqlpp
       auto _union_impl(consistent_t /*unused*/, Rhs rhs) const
           -> _new_statement_t<consistent_t, union_t<Database, Flag, derived_statement_t<Policies>, Rhs>>
       {
-        return {blank_union_t{}, union_data_t<Database, Flag, derived_statement_t<Policies>, Rhs>{
-                                     static_cast<const derived_statement_t<Policies>&>(*this), rhs}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 

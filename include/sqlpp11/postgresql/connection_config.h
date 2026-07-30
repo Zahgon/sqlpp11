@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /**
@@ -74,20 +76,12 @@ namespace sqlpp
 
       bool operator==(const connection_config& other)
       {
-        return (other.host == host && other.hostaddr == hostaddr && other.port == port && other.dbname == dbname &&
-                other.user == user && other.password == password && other.connect_timeout == connect_timeout &&
-                other.client_encoding == client_encoding && other.options == options &&
-                other.application_name == application_name && other.keepalives == keepalives &&
-                other.keepalives_idle == keepalives_idle && other.keepalives_interval == keepalives_interval &&
-                other.keepalives_count == keepalives_count && other.sslmode == sslmode &&
-                other.sslcompression == sslcompression && other.sslcert == sslcert && other.sslkey == sslkey &&
-                other.sslrootcert == sslrootcert && other.sslcrl == sslcrl && other.requirepeer == requirepeer &&
-                other.krbsrvname == krbsrvname && other.service == service && other.debug == debug);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       bool operator!=(const connection_config& other)
       {
-        return !operator==(other);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   }
 }

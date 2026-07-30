@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -55,70 +57,66 @@ namespace sqlpp
 
       const _statement_t& _get_statement() const
       {
-        return static_cast<const _statement_t&>(*this);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // Execute
       template <typename Db, typename Composite>
       auto _run(Db& db, const Composite& composite) const -> decltype(db.remove(composite))
       {
-        return db.remove(composite);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Db>
       auto _run(Db& db) const -> decltype(db.remove(this->_get_statement()))
       {
-        return db.remove(_get_statement());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // Prepare
       template <typename Db, typename Composite>
       auto _prepare(Db& db, const Composite& composite) const -> prepared_remove_t<Db, Composite>
       {
-        return {{}, db.prepare_remove(composite)};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Db>
       auto _prepare(Db& db) const -> prepared_remove_t<Db, _statement_t>
       {
-        return {{}, db.prepare_remove(_get_statement())};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
   template <typename Context>
   Context& serialize(const remove_name_t&, Context& context)
   {
-    context << "DELETE";
-
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database>
   using blank_remove_t = statement_t<Database, remove_t, no_from_t, no_using_t, no_where_t<true>>;
 
   inline auto remove() -> blank_remove_t<void>
   {
-    return {};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Table>
   auto remove_from(Table table) -> decltype(blank_remove_t<void>().from(table))
   {
-    return {blank_remove_t<void>().from(table)};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database>
   auto dynamic_remove(const Database & /*unused*/) -> decltype(blank_remove_t<Database>())
   {
-    static_assert(std::is_base_of<connection, Database>::value, "Invalid database parameter");
-    return {blank_remove_t<Database>()};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database, typename Table>
   auto dynamic_remove_from(const Database& /*unused*/, Table table) -> decltype(blank_remove_t<Database>().from(table))
   {
-    static_assert(std::is_base_of<connection, Database>::value, "Invalid database parameter");
-    return {blank_remove_t<Database>().from(table)};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

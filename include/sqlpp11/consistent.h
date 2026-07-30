@@ -34,8 +34,6 @@ namespace sqlpp
   {
     template <typename... T>
     static constexpr int verify(T&&...)
-    {
-      return 0;
-    }
+    { return {}; }
   };
 }  // namespace sqlpp

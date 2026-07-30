@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /**
@@ -64,7 +66,8 @@ namespace sqlpp
         // ctor
         statement_handle_t(connection_handle& _connection) : connection(_connection)
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         statement_handle_t(const statement_handle_t&) = delete;
         statement_handle_t(statement_handle_t&&) = delete;
@@ -78,21 +81,18 @@ namespace sqlpp
 
         bool operator!() const
         {
-          return !valid;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         void clear_result()
         {
-          if (result)
-          {
-            result.clear();
-          }
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         bool debug() const
         {
-          return connection.config->debug;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
 
       struct prepared_statement_handle_t : public statement_handle_t
@@ -111,9 +111,8 @@ namespace sqlpp
           null_values(param_count), // ()-init for correct constructor
           param_values(param_count) // ()-init for correct constructor
         {
-          generate_name();
-          prepare(std::move(stmt));
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         prepared_statement_handle_t(const prepared_statement_handle_t&) = delete;
         prepared_statement_handle_t(prepared_statement_handle_t&&) = delete;
@@ -130,50 +129,24 @@ namespace sqlpp
 
         void execute()
         {
-          const size_t size = param_values.size();
-
-          std::vector<const char*> values;
-          for (size_t i = 0u; i < size; i++)
-            values.push_back(null_values[i] ? nullptr : const_cast<char*>(param_values[i].c_str()));
-
-          // Execute prepared statement with the parameters.
-          clear_result();
-          valid = false;
-          count = 0;
-          total_count = 0;
-          result = PQexecPrepared(connection.native_handle(), _name.data(), static_cast<int>(size), values.data(), nullptr, nullptr, 0);
-                  /// @todo validate result? is it really valid
-          valid = true;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         std::string name() const
         {
-          return _name;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       private:
         void generate_name()
         {
-          // Generate a random name for the prepared statement
-          while (connection.prepared_statement_names.find(_name) != connection.prepared_statement_names.end())
-          {
-            std::generate_n(_name.begin(), 6, []() {
-              constexpr static auto charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-                                              "abcdefghijklmnopqrstuvwxyz";
-              constexpr size_t max = (sizeof(charset) - 1);
-              std::random_device rd;
-              return charset[rd() % max];
-            });
-          }
-          connection.prepared_statement_names.insert(_name);
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         void prepare(const std::string& stmt)
         {
-          // Create the prepared statement
-          result = PQprepare(connection.native_handle(), _name.c_str(), stmt.c_str(), 0, nullptr);
-          valid = true;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     }
   }

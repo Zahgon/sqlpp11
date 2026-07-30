@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/sqlpp11_max_of_max.dir/max_of_max.cpp.o -o sqlpp11_max_of_max 

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -37,19 +39,8 @@ namespace sqlpp
   static void interpret_tuple_element(
       const Element& element, const Separator& separator, Context& context, const UseBraces& /*unused*/, size_t index)
   {
-    if (index)
-    {
-      context << separator;
-    }
-    if (UseBraces::value)
-    {
-      serialize_operand(element, context);
-    }
-    else
-    {
-      serialize(element, context);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Tuple, typename Separator, typename Context, typename UseBraces, size_t... Is>
   auto interpret_tuple_impl(const Tuple& t,
@@ -59,29 +50,18 @@ namespace sqlpp
                             const detail::index_sequence<Is...> &
                             /*unused*/) -> Context&
   {
-    // Note: A braced-init-list does guarantee the order of evaluation according to 12.6.1 [class.explicit.init]
-    // paragraph 2 and 8.5.4 [dcl.init.list] paragraph 4.
-    // See for example: "http://en.cppreference.com/w/cpp/utility/integer_sequence"
-    // See also: "http://stackoverflow.com/questions/6245735/pretty-print-stdtuple/6245777#6245777"
-    // Beware of gcc-bug: "http://gcc.gnu.org/bugzilla/show_bug.cgi?id=51253", otherwise an empty swallow struct could
-    // be used
-    using swallow = int[];
-    (void)swallow{0,  // workaround against -Wpedantic GCC warning "zero-size array 'int [0]'"
-                  (interpret_tuple_element(std::get<Is>(t), separator, context, useBraces, Is), 0)...};
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Tuple, typename Separator, typename Context>
   auto interpret_tuple(const Tuple& t, const Separator& separator, Context& context) -> Context&
   {
-    return interpret_tuple_impl(t, separator, context, std::true_type{},
-                                detail::make_index_sequence<std::tuple_size<Tuple>::value>{});
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Tuple, typename Separator, typename Context>
   auto interpret_tuple_without_braces(const Tuple& t, const Separator& separator, Context& context) -> Context&
   {
-    return interpret_tuple_impl(t, separator, context, std::false_type{},
-                                detail::make_index_sequence<std::tuple_size<Tuple>::value>{});
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

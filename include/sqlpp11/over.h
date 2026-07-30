@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -44,7 +46,8 @@ namespace sqlpp
     over_t(AggregateExpr aggregate_expression)
       : _aggregate_expression(aggregate_expression)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     over_t(const over_t&) = default;
     over_t(over_t&&) = default;
@@ -58,8 +61,6 @@ namespace sqlpp
   template <typename Context, typename AggregateExpr>
   Context& serialize(const over_t<AggregateExpr>& t, Context& context)
   {
-    serialize_operand(t._aggregate_expression, context);
-    context << " OVER()";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

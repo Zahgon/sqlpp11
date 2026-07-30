@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -37,24 +39,23 @@ namespace sqlpp
 
     without_table_check_t(Expression expression) : Expression(expression)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    const Expression& expr() const { return *this; }
+    const Expression& expr() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <typename Context, typename Expression>
   Context& serialize(const without_table_check_t<Expression>& t, Context& context)
   {
-    serialize(t.expr(), context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Expression>
   auto without_table_check(Expression expr) -> without_table_check_t<Expression>
   {
-    static_assert(is_expression_t<Expression>::value or is_alias_t<Expression>::value,
-                  "invalid argument (expression or alias expression expected)");
-
-    return {expr};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

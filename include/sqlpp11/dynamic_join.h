@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -50,8 +52,6 @@ namespace sqlpp
   template <typename Context, typename PreJoin, typename On>
   Context& serialize(const dynamic_join_t<PreJoin, On>& t, Context& context)
   {
-    serialize(t._pre_join, context);
-    serialize(t._on, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

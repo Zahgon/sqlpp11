@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -45,11 +47,13 @@ namespace sqlpp
 
     time_of_day_operand() : _t{}
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     time_of_day_operand(_value_t t) : _t(t)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     time_of_day_operand(const time_of_day_operand&) = default;
     time_of_day_operand(time_of_day_operand&&) = default;
@@ -63,7 +67,6 @@ namespace sqlpp
   template <typename Context, typename Period>
   Context& serialize(const time_of_day_operand<Period>& t, Context& context)
   {
-    context << '\'' << ::date::make_time(t._t) << '\'';
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

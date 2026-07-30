@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -38,7 +40,6 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const schema_t& t, Context& context)
   {
-    context << t._name;
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

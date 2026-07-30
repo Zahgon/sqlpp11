@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -40,7 +42,8 @@ namespace sqlpp
     template <typename T>
     interpretable_t(T t) : _requires_parens(requires_parens_t<T>::value), _impl(std::make_shared<_impl_t<T>>(t))
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     interpretable_t(const interpretable_t&) = default;
     interpretable_t(interpretable_t&&) = default;
@@ -50,8 +53,8 @@ namespace sqlpp
 
     _serializer_context_t& interpret(_serializer_context_t& context) const
     {
-      return _impl->interpret(context);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool _requires_parens;
 
@@ -68,13 +71,13 @@ namespace sqlpp
       static_assert(not make_parameter_list_t<T>::size::value, "parameters not supported in dynamic statement parts");
       _impl_t(T t) : _t(t)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _serializer_context_t& interpret(_serializer_context_t& context) const
       {
-        serialize(_t, context);
-        return context;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       T _t;
     };
@@ -85,17 +88,6 @@ namespace sqlpp
   template <typename Context, typename Database>
   Context& serialize(const interpretable_t<Database>& t, Context& context)
   {
-    if (t._requires_parens)
-    {
-      context << '(';
-      t.interpret(context);
-      context << ')';
-    }
-    else
-    {
-      t.interpret(context);
-    }
-
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

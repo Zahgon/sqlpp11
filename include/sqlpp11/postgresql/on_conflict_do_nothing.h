@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /**
@@ -46,7 +48,8 @@ namespace sqlpp
     {
       on_conflict_do_nothing_data_t(on_conflict_data_t<ConflictTarget> column) : _column(column)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       on_conflict_do_nothing_data_t(const on_conflict_do_nothing_data_t&) = default;
       on_conflict_do_nothing_data_t(on_conflict_do_nothing_data_t&&) = default;
@@ -74,7 +77,8 @@ namespace sqlpp
         _impl_t() = default;
         _impl_t(const _data_t& data) : _data(data)
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _data_t _data;
       };
@@ -89,23 +93,24 @@ namespace sqlpp
         template <typename... Args>
         _base_t(Args&&... args) : column{std::forward<Args>(args)...}
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _impl_t<Policies> column;
         _impl_t<Policies>& operator()()
         {
-          return column;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const _impl_t<Policies>& operator()() const
         {
-          return column;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename T>
         static auto _get_member(T t) -> decltype(t.column)
         {
-          return t.column;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         // No consistency check needed, do nothing is just do nothing.
         using _consistency_check = consistent_t;
@@ -116,9 +121,7 @@ namespace sqlpp
     postgresql::context_t& serialize(const postgresql::on_conflict_do_nothing_data_t<ConflictTarget>& o,
                                      postgresql::context_t& context)
     {
-      serialize(o._column, context);
-      context << "DO NOTHING";
-      return context;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   }  // namespace postgresql
 }  // namespace sqlpp

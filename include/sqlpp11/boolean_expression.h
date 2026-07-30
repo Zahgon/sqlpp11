@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -40,9 +42,8 @@ namespace sqlpp
     template <typename Expr>
     boolean_expression_t(Expr expr) : _expr(expr)
     {
-      static_assert(is_expression_t<Expr>::value, "boolean_expression requires a boolean expression argument");
-      static_assert(is_boolean_t<Expr>::value, "boolean_expression requires a boolean expression argument");
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     boolean_expression_t(const boolean_expression_t&) = default;
     boolean_expression_t(boolean_expression_t&&) = default;
@@ -56,19 +57,18 @@ namespace sqlpp
   template <typename Database, typename T>
   boolean_expression_t<Database> boolean_expression(T t)
   {
-    using Expr = wrap_operand_t<T>;
-    return {Expr{t}};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database, typename T>
   boolean_expression_t<Database> boolean_expression(const Database& /*unused*/, T t)
   {
-    return boolean_expression<Database>(t);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Context, typename Database>
   Context& serialize(const boolean_expression_t<Database>& t, Context& context)
   {
-    return serialize(t._expr, context);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

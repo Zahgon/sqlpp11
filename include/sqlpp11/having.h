@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -42,7 +44,8 @@ namespace sqlpp
   {
     having_data_t(Expression expression) : _expression(expression)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     having_data_t(const having_data_t&) = default;
     having_data_t(having_data_t&&) = default;
@@ -81,26 +84,21 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Expr>
       void add(Expr expression)
       {
-        static_assert(_is_dynamic::value, "having::add() can only be called for dynamic_having");
-        static_assert(is_expression_t<Expr>::value, "invalid expression argument in having::add()");
-        static_assert(Policies::template _no_unknown_tables<Expr>::value,
-                      "expression uses tables unknown to this statement in having::add()");
-        using ok = logic::all_t<_is_dynamic::value, is_expression_t<Expr>::value>;
-
-        _add_impl(expression, ok());  // dispatch to prevent compile messages after the static_assert
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     private:
       template <typename Expr>
       void _add_impl(Expr expression, const std::true_type& /*unused*/)
       {
-        _data._dynamic_expressions.emplace_back(expression);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Expr>
       void _add_impl(Expr expression, const std::false_type&);
@@ -119,23 +117,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : having{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> having;
       _impl_t<Policies>& operator()()
       {
-        return having;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return having;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.having)
       {
-        return t.having;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _table_check = typename std::conditional<Policies::template _no_unknown_tables<having_t>::value,
                                                      consistent_t,
@@ -200,7 +199,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -215,23 +215,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : no_having{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> no_having;
       _impl_t<Policies>& operator()()
       {
-        return no_having;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_having;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_having)
       {
-        return t.no_having;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -280,9 +281,8 @@ namespace sqlpp
       auto _having_impl(consistent_t /*unused*/, Expression expression) const
           -> _new_statement_t<consistent_t, having_t<Database, Expression>>
       {
-        return {static_cast<const derived_statement_t<Policies>&>(*this),
-                having_data_t<Database, Expression>{expression}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
@@ -290,26 +290,19 @@ namespace sqlpp
   template <typename Context, typename Database, typename Expression>
   Context& serialize(const having_data_t<Database, Expression>& t, Context& context)
   {
-    context << " HAVING ";
-    serialize(t._expression, context);
-    if (not t._dynamic_expressions.empty())
-    {
-      context << " AND ";
-    }
-    interpret_list(t._dynamic_expressions, " AND ", context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto having(T&& t) -> decltype(statement_t<void, no_having_t>().having(std::forward<T>(t)))
   {
-    return statement_t<void, no_having_t>().having(std::forward<T>(t));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database, typename T>
   auto dynamic_having(const Database& /*unused*/, T&& t)
       -> decltype(statement_t<Database, no_having_t>().dynamic_having(std::forward<T>(t)))
   {
-    return statement_t<Database, no_having_t>().dynamic_having(std::forward<T>(t));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

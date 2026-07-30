@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -46,7 +48,8 @@ namespace sqlpp
 
     binary_expression_t(Lhs lhs, Rhs rhs) : _lhs(lhs), _rhs(rhs)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     binary_expression_t(const binary_expression_t&) = default;
     binary_expression_t(binary_expression_t&&) = default;
@@ -61,13 +64,8 @@ namespace sqlpp
   template <typename Context, typename Lhs, typename Rhs>
   Context& serialize(const binary_expression_t<Lhs, op::equal_to, Rhs>& t, Context& context)
   {
-    context << "(";
-    serialize_operand(t._lhs, context);
-    context << "=";
-    serialize_operand(t._rhs, context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Lhs, typename Rhs>
   struct binary_expression_t<Lhs, op::not_equal_to, Rhs>
@@ -81,7 +79,8 @@ namespace sqlpp
 
     binary_expression_t(Lhs lhs, Rhs rhs) : _lhs(lhs), _rhs(rhs)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     binary_expression_t(const binary_expression_t&) = default;
     binary_expression_t(binary_expression_t&&) = default;
@@ -96,13 +95,8 @@ namespace sqlpp
   template <typename Context, typename Lhs, typename Rhs>
   Context& serialize(const binary_expression_t<Lhs, op::not_equal_to, Rhs>& t, Context& context)
   {
-    context << "(";
-    serialize_operand(t._lhs, context);
-    context << "<>";
-    serialize_operand(t._rhs, context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Rhs>
   struct unary_expression_t<op::logical_not, Rhs>
@@ -114,7 +108,8 @@ namespace sqlpp
 
     unary_expression_t(Rhs rhs) : _rhs(rhs)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     unary_expression_t(const unary_expression_t&) = default;
     unary_expression_t(unary_expression_t&&) = default;
@@ -128,13 +123,8 @@ namespace sqlpp
   template <typename Context, typename Rhs>
   Context& serialize(const unary_expression_t<op::logical_not, Rhs>& t, Context& context)
   {
-    context << "(";
-    context << "NOT ";
-    serialize_operand(t._rhs, context);
-    context << ")";
-
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Lhs, typename O, typename Rhs>
   struct binary_expression_t : public expression_operators<binary_expression_t<Lhs, O, Rhs>, value_type_of<O>>,
@@ -145,7 +135,8 @@ namespace sqlpp
 
     binary_expression_t(Lhs lhs, Rhs rhs) : _lhs(lhs), _rhs(rhs)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     binary_expression_t(const binary_expression_t&) = default;
     binary_expression_t(binary_expression_t&&) = default;
@@ -160,13 +151,8 @@ namespace sqlpp
   template <typename Context, typename Lhs, typename O, typename Rhs>
   Context& serialize(const binary_expression_t<Lhs, O, Rhs>& t, Context& context)
   {
-    context << "(";
-    serialize_operand(t._lhs, context);
-    context << O::_name;
-    serialize_operand(t._rhs, context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename O, typename Rhs>
   struct unary_expression_t : public expression_operators<unary_expression_t<O, Rhs>, value_type_of<O>>,
@@ -177,7 +163,8 @@ namespace sqlpp
 
     unary_expression_t(Rhs rhs) : _rhs(rhs)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     unary_expression_t(const unary_expression_t&) = default;
     unary_expression_t(unary_expression_t&&) = default;
@@ -191,10 +178,6 @@ namespace sqlpp
   template <typename Context, typename O, typename Rhs>
   Context& serialize(const unary_expression_t<O, Rhs>& t, Context& context)
   {
-    context << "(";
-    context << O::_name;
-    serialize_operand(t._rhs, context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

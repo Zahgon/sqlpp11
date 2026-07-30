@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -38,7 +40,8 @@ namespace sqlpp
   {
     limit_data_t(Limit value) : _value(value)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     limit_data_t(const limit_data_t&) = default;
     limit_data_t(limit_data_t&&) = default;
@@ -67,7 +70,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -82,23 +86,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : limit{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> limit;
       _impl_t<Policies>& operator()()
       {
-        return limit;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return limit;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.limit)
       {
-        return t.limit;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = consistent_t;
     };
@@ -110,12 +115,14 @@ namespace sqlpp
   {
     dynamic_limit_data_t() : _value(noop())
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Limit>
     dynamic_limit_data_t(Limit value) : _initialized(true), _value(wrap_operand_t<Limit>(value))
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     dynamic_limit_data_t(const dynamic_limit_data_t&) = default;
     dynamic_limit_data_t(dynamic_limit_data_t&&) = default;
@@ -145,18 +152,14 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Limit>
       void set(Limit value)
       {
-        // FIXME: Make sure that Limit does not require external tables? Need to read up on SQL
-        using arg_t = wrap_operand_t<Limit>;
-        static_assert(is_unsigned_integral_t<arg_t>::value,
-                      "limit requires an unsigned integral value or unsigned integral parameter");
-        _data._value = arg_t{value};
-        _data._initialized = true;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     public:
       _data_t _data;
@@ -172,23 +175,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : limit{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> limit;
       _impl_t<Policies>& operator()()
       {
-        return limit;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return limit;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.limit)
       {
-        return t.limit;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = consistent_t;
     };
@@ -221,7 +225,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -236,23 +241,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : no_limit{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> no_limit;
       _impl_t<Policies>& operator()()
       {
-        return no_limit;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_limit;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_limit)
       {
-        return t.no_limit;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -279,8 +285,8 @@ namespace sqlpp
       template <typename Arg>
       auto _limit_impl(consistent_t /*unused*/, Arg arg) const -> _new_statement_t<consistent_t, limit_t<Arg>>
       {
-        return {static_cast<const derived_statement_t<Policies>&>(*this), limit_data_t<Arg>{arg}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
@@ -288,31 +294,24 @@ namespace sqlpp
   template <typename Context, typename Database>
   Context& serialize(const dynamic_limit_data_t<Database>& t, Context& context)
   {
-    if (t._initialized)
-    {
-      context << " LIMIT ";
-      serialize(t._value, context);
-    }
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Context, typename Limit>
   Context& serialize(const limit_data_t<Limit>& t, Context& context)
   {
-    context << " LIMIT ";
-    serialize_operand(t._value, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto limit(T&& t) -> decltype(statement_t<void, no_limit_t>().limit(std::forward<T>(t)))
   {
-    return statement_t<void, no_limit_t>().limit(std::forward<T>(t));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database>
   auto dynamic_limit(const Database & /*unused*/) -> decltype(statement_t<Database, no_limit_t>().dynamic_limit())
   {
-    return statement_t<Database, no_limit_t>().dynamic_limit();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

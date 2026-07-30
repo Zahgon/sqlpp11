@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -37,19 +39,19 @@ namespace sqlpp
     template <typename T>
     std::tuple<auto_alias_t<T>> as_column_tuple(T t)
     {
-      return std::tuple<auto_alias_t<T>>(auto_alias_t<T>{t});
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename... Args>
     std::tuple<auto_alias_t<Args>...> as_column_tuple(std::tuple<Args...> t)
     {
-      return t;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename... Columns>
     auto column_tuple_merge(Columns... columns) -> decltype(std::tuple_cat(as_column_tuple(columns)...))
     {
-      return std::tuple_cat(as_column_tuple(columns)...);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   }
 }  // namespace sqlpp

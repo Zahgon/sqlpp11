@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -104,8 +106,8 @@ namespace sqlpp
 
     auto unconditionally() -> join_t<pre_join_t, on_t<unconditional_t>>
     {
-      return {*this, {}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Expr>
     auto on(Expr expr) const -> typename std::conditional<check_join_on_t<pre_join_t, Expr>::value,
@@ -124,8 +126,8 @@ namespace sqlpp
     template <typename Expr>
     auto on_impl(consistent_t /*unused*/, const Expr& expr) const -> join_t<pre_join_t, on_t<Expr>>
     {
-      return {*this, {expr}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   public:
     Lhs _lhs;
@@ -135,12 +137,8 @@ namespace sqlpp
   template <typename Context, typename JoinType, typename Lhs, typename Rhs>
   Context& serialize(const pre_join_t<JoinType, Lhs, Rhs>& t, Context& context)
   {
-    serialize(t._lhs, context);
-    context << JoinType::_name;
-    context << " JOIN ";
-    serialize(t._rhs, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   namespace detail
   {
@@ -157,34 +155,32 @@ namespace sqlpp
   template <typename Lhs, typename Rhs>
   auto join(Lhs lhs, Rhs rhs) -> decltype(detail::join_impl<inner_join_t>(lhs, rhs))
   {
-    return {from_table(lhs), from_table(rhs)};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Lhs, typename Rhs>
   auto inner_join(Lhs lhs, Rhs rhs) -> decltype(detail::join_impl<inner_join_t>(lhs, rhs))
   {
-    return {from_table(lhs), from_table(rhs)};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Lhs, typename Rhs>
   auto left_outer_join(Lhs lhs, Rhs rhs) -> decltype(detail::join_impl<left_outer_join_t>(lhs, rhs))
   {
-    return {from_table(lhs), from_table(rhs)};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Lhs, typename Rhs>
   auto right_outer_join(Lhs lhs, Rhs rhs) -> decltype(detail::join_impl<right_outer_join_t>(lhs, rhs))
   {
-    check_pre_join_t<Lhs, Rhs>::verify();
-
-    return {from_table(lhs), from_table(rhs)};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Lhs, typename Rhs>
   auto outer_join(Lhs lhs, Rhs rhs) -> decltype(detail::join_impl<outer_join_t>(lhs, rhs))
   {
-    return {from_table(lhs), from_table(rhs)};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   namespace detail
   {
@@ -203,6 +199,6 @@ namespace sqlpp
   template <typename Lhs, typename Rhs>
   auto cross_join(Lhs lhs, Rhs rhs) -> decltype(detail::cross_join_impl(lhs, rhs))
   {
-    return {pre_join_t<cross_join_t, from_table_t<Lhs>, from_table_t<Rhs>>{from_table(lhs), from_table(rhs)}, {}};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

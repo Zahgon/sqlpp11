@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -43,12 +45,12 @@ namespace sqlpp
         T max;
         T& operator()()
         {
-          return max;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const T& operator()() const
         {
-          return max;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
   };
@@ -67,7 +69,8 @@ namespace sqlpp
 
     max_t(Expr expr) : _expr(expr)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     max_t(const max_t&) = default;
     max_t(max_t&&) = default;
@@ -81,16 +84,8 @@ namespace sqlpp
   template <typename Context, typename Flag, typename Expr>
   Context& serialize(const max_t<Flag, Expr>& t, Context& context)
   {
-    context << "MAX(";
-    if (std::is_same<distinct_t, Flag>::value)
-    {
-      serialize(Flag(), context);
-      context << ' ';
-    }
-    serialize_operand(t._expr, context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto max(T t) -> max_t<noop, wrap_operand_t<T>>

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -76,44 +78,35 @@ namespace sqlpp
     template <typename T = _table>
     auto table() const -> _table
     {
-      static_assert(is_table_t<T>::value, "cannot call get_table for columns of a sub-selects or cte");
-      return _table{};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename alias_provider>
     expression_alias_t<column_t, alias_provider> as(const alias_provider& /*unused*/) const
     {
-      return {*this};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto operator=(T t) const -> assignment_t<column_t, wrap_operand_t<T>>
     {
-      using rhs = wrap_operand_t<T>;
-      static_assert(_is_valid_assignment_operand<rhs>::value, "invalid rhs assignment operand");
-
-      return {*this, {rhs{t}}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     auto operator=(null_t /*unused*/) const -> assignment_t<column_t, null_t>
     {
-      static_assert(can_be_null_t<column_t>::value, "column cannot be null");
-      return {*this, null_t{}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     auto operator=(default_value_t /*unused*/) const -> assignment_t<column_t, default_value_t>
     {
-      return {*this, default_value_t{}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <typename Context, typename Table, typename ColumnSpec>
   Context& serialize(const column_t<Table, ColumnSpec>&, Context& context)
   {
-    using T = column_t<Table, ColumnSpec>;
-
-    context << name_of<typename T::_table>::template char_ptr<Context>() << '.'
-            << name_of<T>::template char_ptr<Context>();
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

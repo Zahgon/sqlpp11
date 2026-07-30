@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -43,7 +45,8 @@ namespace sqlpp
   {
     from_data_t(Table table) : _table(table)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     from_data_t(const from_data_t&) = default;
     from_data_t(from_data_t&&) = default;
@@ -111,7 +114,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename DynamicJoin>
       auto add(DynamicJoin dynamicJoin) -> typename std::
@@ -145,23 +149,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : from{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> from;
       _impl_t<Policies>& operator()()
       {
-        return from;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return from;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.from)
       {
-        return t.from;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // FIXME: We might want to check if we have too many tables define in the FROM
       using _consistency_check = consistent_t;
@@ -217,7 +222,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -232,23 +238,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : no_from{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> no_from;
       _impl_t<Policies>& operator()()
       {
-        return no_from;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_from;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_from)
       {
-        return t.no_from;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -280,9 +287,8 @@ namespace sqlpp
       auto _from_impl(consistent_t /*unused*/, Table table) const
           -> _new_statement_t<consistent_t, from_t<Database, from_table_t<Table>>>
       {
-        return {static_cast<const derived_statement_t<Policies>&>(*this),
-                from_data_t<Database, from_table_t<Table>>{from_table(table)}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
@@ -290,25 +296,19 @@ namespace sqlpp
   template <typename Context, typename Database, typename Table>
   Context& serialize(const from_data_t<Database, Table>& t, Context& context)
   {
-    context << " FROM ";
-    serialize(t._table, context);
-    if (not t._dynamic_tables.empty())
-    {
-      interpret_list(t._dynamic_tables, "", context);
-    }
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto from(T&& t) -> decltype(statement_t<void, no_from_t>().from(std::forward<T>(t)))
   {
-    return statement_t<void, no_from_t>().from(std::forward<T>(t));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database, typename T>
   auto dynamic_from(const Database& /*unused*/, T&& t)
       -> decltype(statement_t<Database, no_from_t>().dynamic_from(std::forward<T>(t)))
   {
-    return statement_t<Database, no_from_t>().dynamic_from(std::forward<T>(t));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

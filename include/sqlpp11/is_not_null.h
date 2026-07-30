@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -58,7 +60,8 @@ namespace sqlpp
 
     is_not_null_t(Operand operand) : _operand(operand)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     is_not_null_t(const is_not_null_t&) = default;
     is_not_null_t(is_not_null_t&&) = default;
@@ -72,8 +75,6 @@ namespace sqlpp
   template <typename Context, typename Operand>
   Context& serialize(const is_not_null_t<Operand>& t, Context& context)
   {
-    serialize_operand(t._operand, context);
-    context << " IS NOT NULL";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

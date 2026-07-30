@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -38,20 +40,24 @@ namespace sqlpp
     template <typename Target>
     void _bind(Target& /*unused*/, size_t /*unused*/)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Target>
     void _post_bind(Target& /*unused*/, size_t /*unused*/)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void _validate() const
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void _invalidate() const
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     constexpr bool is_null() const
     {
@@ -64,7 +70,6 @@ namespace sqlpp
       std::ostream& os,
       const result_field_t<Db, field_spec_t<NameType, no_value_t, CanBeNull>>& /*unused*/)
   {
-    os << "NULL";
-    return os;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

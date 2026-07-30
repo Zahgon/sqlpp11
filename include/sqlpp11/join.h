@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -44,38 +46,38 @@ namespace sqlpp
     template <typename T>
     auto join(T t) const -> decltype(::sqlpp::join(*this, t))
     {
-      return ::sqlpp::join(*this, t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto inner_join(T t) const -> decltype(::sqlpp::inner_join(*this, t))
     {
-      return ::sqlpp::inner_join(*this, t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto left_outer_join(T t) const -> decltype(::sqlpp::left_outer_join(*this, t))
     {
-      return ::sqlpp::left_outer_join(*this, t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto right_outer_join(T t) const -> decltype(::sqlpp::right_outer_join(*this, t))
     {
-      return ::sqlpp::right_outer_join(*this, t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto outer_join(T t) const -> decltype(::sqlpp::outer_join(*this, t))
     {
-      return ::sqlpp::outer_join(*this, t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto cross_join(T t) const -> decltype(::sqlpp::cross_join(*this, t))
     {
-      return ::sqlpp::cross_join(*this, t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     PreJoin _pre_join;
     On _on;
@@ -84,8 +86,6 @@ namespace sqlpp
   template <typename Context, typename PreJoin, typename On>
   Context& serialize(const join_t<PreJoin, On>& t, Context& context)
   {
-    serialize(t._pre_join, context);
-    serialize(t._on, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

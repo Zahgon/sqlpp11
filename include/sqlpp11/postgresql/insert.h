@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /**
@@ -40,8 +42,8 @@ namespace sqlpp
 
     inline auto insert() -> blank_insert_t<void>
     {
-      return {blank_insert_t<void>()};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Table>
     constexpr auto insert_into(Table table) -> decltype(blank_insert_t<void>().into(table))

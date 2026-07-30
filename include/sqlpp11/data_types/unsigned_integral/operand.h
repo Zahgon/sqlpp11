@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -43,11 +45,13 @@ namespace sqlpp
 
     unsigned_integral_operand() : _t{}
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     unsigned_integral_operand(_value_t t) : _t(t)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     unsigned_integral_operand(const unsigned_integral_operand&) = default;
     unsigned_integral_operand(unsigned_integral_operand&&) = default;
@@ -61,7 +65,6 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const unsigned_integral_operand& t, Context& context)
   {
-    context << t._t;
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

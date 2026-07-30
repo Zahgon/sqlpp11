@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -125,192 +127,158 @@ namespace sqlpp
     template <typename T>
     auto operator==(T t) const -> _new_binary_expression_t<equal_to_t, T>
     {
-      using rhs = wrap_operand_t<T>;
-      check_comparison_t<Expr, rhs>::verify();
-
-      return {*static_cast<const Expr*>(this), rhs{t}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto operator!=(T t) const -> _new_binary_expression_t<not_equal_to_t, T>
     {
-      using rhs = wrap_operand_t<T>;
-      check_comparison_t<Expr, rhs>::verify();
-
-      return {*static_cast<const Expr*>(this), rhs{t}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto operator<(T t) const -> _new_binary_expression_t<less_than_t, T>
     {
-      using rhs = wrap_operand_t<T>;
-      check_comparison_t<Expr, rhs>::verify();
-
-      return {*static_cast<const Expr*>(this), rhs{t}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto operator<=(T t) const -> _new_binary_expression_t<less_equal_t, T>
     {
-      using rhs = wrap_operand_t<T>;
-      check_comparison_t<Expr, rhs>::verify();
-
-      return {*static_cast<const Expr*>(this), rhs{t}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto operator>(T t) const -> _new_binary_expression_t<greater_than_t, T>
     {
-      using rhs = wrap_operand_t<T>;
-      check_comparison_t<Expr, rhs>::verify();
-
-      return {*static_cast<const Expr*>(this), rhs{t}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto operator>=(T t) const -> _new_binary_expression_t<greater_equal_t, T>
     {
-      using rhs = wrap_operand_t<T>;
-      check_comparison_t<Expr, rhs>::verify();
-
-      return {*static_cast<const Expr*>(this), rhs{t}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     auto is_null() const -> is_null_t<Expr>
     {
-      return {*static_cast<const Expr*>(this)};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     auto is_not_null() const -> is_not_null_t<Expr>
     {
-      return {*static_cast<const Expr*>(this)};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     auto asc() const -> sort_order_t<Expr>
     {
-      return {*static_cast<const Expr*>(this), sort_type::asc};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     auto desc() const -> sort_order_t<Expr>
     {
-      return {*static_cast<const Expr*>(this), sort_type::desc};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     auto order(sort_type s) const -> sort_order_t<Expr>
     {
-      return {*static_cast<const Expr*>(this), s};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename... T>
     auto in(T... t) const -> typename _new_nary_expression<in_t, T...>::type
     {
-      check_in_t<Expr, wrap_operand_t<T>...>::verify();
-      return {*static_cast<const Expr*>(this), typename wrap_operand<T>::type{t}...};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename... T>
     auto not_in(T... t) const -> typename _new_nary_expression<not_in_t, T...>::type
     {
-      check_in_t<Expr, wrap_operand_t<T>...>::verify();
-      return {*static_cast<const Expr*>(this), typename wrap_operand<T>::type{t}...};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Defer = void>
     auto operator not() const -> return_type_not_t<Expr, Defer>
     {
-      return_type_not<Expr, Defer>::check::verify();
-      return {*static_cast<const Expr*>(this)};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename R>
     auto operator and(const R& r) const -> return_type_and_t<Expr, R>
     {
-      return_type_and<Expr, R>::check::verify();
-      return {*static_cast<const Expr*>(this), wrap_operand_t<R>{r}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename R>
     auto operator&(const R& r) const -> return_type_bitwise_and_t<Expr, R>
     {
-      return_type_bitwise_and<Expr, R>::check::verify();
-      return {*static_cast<const Expr*>(this), wrap_operand_t<R>{r}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename R>
     auto operator|(const R& r) const -> return_type_bitwise_or_t<Expr, R>
     {
-      return_type_bitwise_or<Expr, R>::check::verify();
-      return {*static_cast<const Expr*>(this), wrap_operand_t<R>{r}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename R>
     auto operator or(const R& r) const -> return_type_or_t<Expr, R>
     {
-      return_type_or<Expr, R>::check::verify();
-      return {*static_cast<const Expr*>(this), wrap_operand_t<R>{r}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename R>
     auto operator+(const R& r) const -> return_type_plus_t<Expr, R>
     {
-      return_type_plus<Expr, R>::check::verify();
-      return {*static_cast<const Expr*>(this), wrap_operand_t<R>{r}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename R>
     auto operator-(const R& r) const -> return_type_minus_t<Expr, R>
     {
-      return_type_minus<Expr, R>::check::verify();
-      return {*static_cast<const Expr*>(this), wrap_operand_t<R>{r}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename R>
     auto operator*(const R& r) const -> return_type_multiplies_t<Expr, R>
     {
-      return_type_multiplies<Expr, R>::check::verify();
-      return {*static_cast<const Expr*>(this), wrap_operand_t<R>{r}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename R>
     auto operator/(const R& r) const -> return_type_divides_t<Expr, R>
     {
-      return_type_divides<Expr, R>::check::verify();
-      return {*static_cast<const Expr*>(this), wrap_operand_t<R>{r}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename R>
     auto operator%(const R& r) const -> return_type_modulus_t<Expr, R>
     {
-      return_type_modulus<Expr, R>::check::verify();
-      return {*static_cast<const Expr*>(this), wrap_operand_t<R>{r}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Defer = void>
     auto operator+() const -> return_type_unary_plus_t<Expr, Defer>
     {
-      return_type_unary_plus<Expr, Defer>::check::verify();
-      return {*static_cast<const Expr*>(this)};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Defer = void>
     auto operator-() const -> return_type_unary_minus_t<Expr, Defer>
     {
-      return_type_unary_minus<Expr, Defer>::check::verify();
-      return {*static_cast<const Expr*>(this)};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename R>
     auto operator<<(const R& r) const -> return_type_shift_left_t<Expr, R>
     {
-      return_type_shift_left<Expr, R>::check::verify();
-      return {*static_cast<const Expr*>(this), wrap_operand_t<R>{r}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename R>
     auto operator>>(const R& r) const -> return_type_shift_right_t<Expr, R>
     {
-      return_type_shift_right<Expr, R>::check::verify();
-      return {*static_cast<const Expr*>(this), wrap_operand_t<R>{r}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 }  // namespace sqlpp

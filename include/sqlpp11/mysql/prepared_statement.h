@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -50,9 +52,8 @@ namespace sqlpp
       prepared_statement_t() = delete;
       prepared_statement_t(std::shared_ptr<detail::prepared_statement_handle_t>&& handle) : _handle{std::move(handle)}
       {
-        if (_handle and _handle->debug)
-          std::cerr << "MySQL debug: Constructing prepared_statement, using handle at " << _handle.get() << std::endl;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       prepared_statement_t(const prepared_statement_t&) = delete;
       prepared_statement_t(prepared_statement_t&& rhs) = default;
@@ -62,191 +63,50 @@ namespace sqlpp
 
       bool operator==(const prepared_statement_t& rhs) const
       {
-        return _handle == rhs._handle;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _pre_bind();
 
       void _bind_boolean_parameter(size_t index, const signed char* value, bool is_null)
       {
-        if (_handle->debug)
-          std::cerr << "MySQL debug: binding boolean parameter " << (*value ? "true" : "false")
-                    << " at index: " << index << ", being " << (is_null ? "" : "not ") << "null" << std::endl;
-        _handle->stmt_param_is_null[index] = is_null;
-        MYSQL_BIND& param{_handle->stmt_params[index]};
-        param.buffer_type = MYSQL_TYPE_TINY;
-        param.buffer = const_cast<signed char*>(value);
-        param.buffer_length = sizeof(*value);
-        param.length = &param.buffer_length;
-        param.is_null = &_handle->stmt_param_is_null[index].value;
-        param.is_unsigned = false;
-        param.error = nullptr;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _bind_integral_parameter(size_t index, const int64_t* value, bool is_null)
       {
-        if (_handle->debug)
-          std::cerr << "MySQL debug: binding integral parameter " << *value << " at index: " << index << ", being "
-                    << (is_null ? "" : "not ") << "null" << std::endl;
-        _handle->stmt_param_is_null[index] = is_null;
-        MYSQL_BIND& param{_handle->stmt_params[index]};
-        param.buffer_type = MYSQL_TYPE_LONGLONG;
-        param.buffer = const_cast<int64_t*>(value);
-        param.buffer_length = sizeof(*value);
-        param.length = &param.buffer_length;
-        param.is_null = &_handle->stmt_param_is_null[index].value;
-        param.is_unsigned = false;
-        param.error = nullptr;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _bind_unsigned_integral_parameter(size_t index, const uint64_t* value, bool is_null)
       {
-        if (_handle->debug)
-          std::cerr << "MySQL debug: binding unsigned integral parameter " << *value << " at index: " << index
-                    << ", being " << (is_null ? "" : "not ") << "null" << std::endl;
-        _handle->stmt_param_is_null[index] = is_null;
-        MYSQL_BIND& param{_handle->stmt_params[index]};
-        param.buffer_type = MYSQL_TYPE_LONGLONG;
-        param.buffer = const_cast<uint64_t*>(value);
-        param.buffer_length = sizeof(*value);
-        param.length = &param.buffer_length;
-        param.is_null = &_handle->stmt_param_is_null[index].value;
-        param.is_unsigned = true;
-        param.error = nullptr;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _bind_floating_point_parameter(size_t index, const double* value, bool is_null)
       {
-        if (_handle->debug)
-          std::cerr << "MySQL debug: binding floating_point parameter " << *value << " at index: " << index
-                    << ", being " << (is_null ? "" : "not ") << "null" << std::endl;
-        _handle->stmt_param_is_null[index] = is_null;
-        MYSQL_BIND& param{_handle->stmt_params[index]};
-        param.buffer_type = MYSQL_TYPE_DOUBLE;
-        param.buffer = const_cast<double*>(value);
-        param.buffer_length = sizeof(*value);
-        param.length = &param.buffer_length;
-        param.is_null = &_handle->stmt_param_is_null[index].value;
-        param.is_unsigned = false;
-        param.error = nullptr;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _bind_text_parameter(size_t index, const std::string* value, bool is_null)
       {
-        if (_handle->debug)
-          std::cerr << "MySQL debug: binding text parameter " << *value << " at index: " << index << ", being "
-                    << (is_null ? "" : "not ") << "null" << std::endl;
-        _handle->stmt_param_is_null[index] = is_null;
-        MYSQL_BIND& param{_handle->stmt_params[index]};
-        param.buffer_type = MYSQL_TYPE_STRING;
-        param.buffer = const_cast<char*>(value->data());
-        param.buffer_length = value->size();
-        param.length = &param.buffer_length;
-        param.is_null = &_handle->stmt_param_is_null[index].value;
-        param.is_unsigned = false;
-        param.error = nullptr;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _bind_date_parameter(size_t index, const ::sqlpp::chrono::day_point* value, bool is_null)
       {
-        if (_handle->debug)
-          std::cerr << "MySQL debug: binding date parameter "
-                    << " at index: " << index << ", being " << (is_null ? "" : "not ") << "null" << std::endl;
-
-        auto& bound_time = _handle->stmt_date_time_param_buffer[index];
-        if (not is_null)
-        {
-          const auto ymd = ::date::year_month_day{*value};
-          bound_time.year = static_cast<unsigned>(std::abs(static_cast<int>(ymd.year())));
-          bound_time.month = static_cast<unsigned>(ymd.month());
-          bound_time.day = static_cast<unsigned>(ymd.day());
-          bound_time.hour = 0u;
-          bound_time.minute = 0u;
-          bound_time.second = 0u;
-          bound_time.second_part = 0u;
-          if (_handle->debug)
-            std::cerr << "bound values: " << bound_time.year << '-' << bound_time.month << '-' << bound_time.day << 'T'
-                      << bound_time.hour << ':' << bound_time.minute << ':' << bound_time.second << std::endl;
-        }
-
-        _handle->stmt_param_is_null[index] = is_null;
-        MYSQL_BIND& param{_handle->stmt_params[index]};
-        param.buffer_type = MYSQL_TYPE_DATE;
-        param.buffer = &bound_time;
-        param.buffer_length = sizeof(MYSQL_TIME);
-        param.length = &param.buffer_length;
-        param.is_null = &_handle->stmt_param_is_null[index].value;
-        param.is_unsigned = false;
-        param.error = nullptr;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _bind_date_time_parameter(size_t index, const ::sqlpp::chrono::microsecond_point* value, bool is_null)
       {
-        if (_handle->debug)
-          std::cerr << "MySQL debug: binding date_time parameter "
-                    << " at index: " << index << ", being " << (is_null ? "" : "not ") << "null" << std::endl;
-
-        auto& bound_time = _handle->stmt_date_time_param_buffer[index];
-        if (not is_null)
-        {
-          const auto dp = ::sqlpp::chrono::floor<::date::days>(*value);
-          const auto time = ::date::make_time(*value - dp);
-          const auto ymd = ::date::year_month_day{dp};
-          bound_time.year = static_cast<unsigned>(std::abs(static_cast<int>(ymd.year())));
-          bound_time.month = static_cast<unsigned>(ymd.month());
-          bound_time.day = static_cast<unsigned>(ymd.day());
-          bound_time.hour = static_cast<unsigned>(time.hours().count());
-          bound_time.minute = static_cast<unsigned>(time.minutes().count());
-          bound_time.second = static_cast<unsigned>(time.seconds().count());
-          bound_time.second_part = static_cast<unsigned long>(time.subseconds().count());
-          if (_handle->debug)
-            std::cerr << "bound values: " << bound_time.year << '-' << bound_time.month << '-' << bound_time.day << 'T'
-                      << bound_time.hour << ':' << bound_time.minute << ':' << bound_time.second << std::endl;
-        }
-
-        _handle->stmt_param_is_null[index] = is_null;
-        MYSQL_BIND& param{_handle->stmt_params[index]};
-        param.buffer_type = MYSQL_TYPE_DATETIME;
-        param.buffer = &bound_time;
-        param.buffer_length = sizeof(MYSQL_TIME);
-        param.length = &param.buffer_length;
-        param.is_null = &_handle->stmt_param_is_null[index].value;
-        param.is_unsigned = false;
-        param.error = nullptr;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _bind_time_of_day_parameter(size_t index, const ::std::chrono::microseconds* value, bool is_null)
       {
-        if (_handle->debug)
-          std::cerr << "MySQL debug: binding time_of_day parameter "
-                    << " at index: " << index << ", being " << (is_null ? "" : "not ") << "null" << std::endl;
-
-        auto& bound_time = _handle->stmt_date_time_param_buffer[index];
-        if (not is_null)
-        {
-          const auto time = ::date::make_time(*value);
-          bound_time.year = 0u;
-          bound_time.month = 0u;
-          bound_time.day = 0u;
-          bound_time.hour = static_cast<unsigned>(time.hours().count());
-          bound_time.minute = static_cast<unsigned>(time.minutes().count());
-          bound_time.second = static_cast<unsigned>(time.seconds().count());
-          bound_time.second_part = static_cast<unsigned long>(time.subseconds().count());
-          if (_handle->debug)
-            std::cerr << "bound values: " << bound_time.hour << ':' << bound_time.minute << ':' << bound_time.second
-                      << '.' << bound_time.second_part << std::endl;
-        }
-
-        _handle->stmt_param_is_null[index] = is_null;
-        MYSQL_BIND& param{_handle->stmt_params[index]};
-        param.buffer_type = MYSQL_TYPE_TIME;
-        param.buffer = &bound_time;
-        param.buffer_length = sizeof(MYSQL_TIME);
-        param.length = &param.buffer_length;
-        param.is_null = &_handle->stmt_param_is_null[index].value;
-        param.is_unsigned = false;
-        param.error = nullptr;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   }  // namespace mysql
 }  // namespace sqlpp

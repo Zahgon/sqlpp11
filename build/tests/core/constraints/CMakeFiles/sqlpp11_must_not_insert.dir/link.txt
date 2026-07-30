@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/sqlpp11_must_not_insert.dir/must_not_insert.cpp.o -o sqlpp11_must_not_insert 

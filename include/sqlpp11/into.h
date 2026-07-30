@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -41,7 +43,8 @@ namespace sqlpp
   {
     into_data_t(Table table) : _table(table)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     into_data_t(const into_data_t&) = default;
     into_data_t(into_data_t&&) = default;
@@ -73,7 +76,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -88,23 +92,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : into{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> into;
       _impl_t<Policies>& operator()()
       {
-        return into;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return into;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.into)
       {
-        return t.into;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = consistent_t;
     };
@@ -146,18 +151,18 @@ namespace sqlpp
       _impl_t<Policies> no_into;
       _impl_t<Policies>& operator()()
       {
-        return no_into;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_into;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_into)
       {
-        return t.no_into;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -180,11 +185,8 @@ namespace sqlpp
       auto _into_impl(consistent_t /*unused*/, Table table) const
           -> _new_statement_t<consistent_t, into_t<Database, Table>>
       {
-        static_assert(required_tables_of<into_t<Database, Table>>::size::value == 0,
-                      "argument depends on another table in into()");
-
-        return {static_cast<const derived_statement_t<Policies>&>(*this), into_data_t<Database, Table>{table}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
@@ -192,14 +194,12 @@ namespace sqlpp
   template <typename Context, typename Database, typename Table>
   Context& serialize(const into_data_t<Database, Table>& t, Context& context)
   {
-    context << " INTO ";
-    serialize(t._table, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto into(T&& t) -> decltype(statement_t<void, no_into_t>().into(std::forward<T>(t)))
   {
-    return statement_t<void, no_into_t>().into(std::forward<T>(t));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

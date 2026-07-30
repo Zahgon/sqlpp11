@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /**
@@ -61,52 +63,16 @@ namespace sqlpp
 
       bool next_impl()
       {
-        if (_handle->debug())
-        {
-          std::cerr << "PostgreSQL debug: accessing next row of handle at " << _handle.get() << std::endl;
-        }
-
-        // Fetch total amount
-        if (_handle->total_count == 0U)
-        {
-          _handle->total_count = _handle->result.records_size();
-          if (_handle->total_count == 0U)
-            return false;
-        }
-        else
-        {
-          // Next row
-          if (_handle->count < (_handle->total_count - 1))
-          {
-            _handle->count++;
-          }
-          else
-          {
-            return false;
-          }
-        }
-
-        // Really needed?
-        if (_handle->fields == 0U)
-        {
-          _handle->fields = _handle->result.field_count();
-        }
-
-        return true;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     public:
       bind_result_t() = default;
 
       bind_result_t(const std::shared_ptr<detail::statement_handle_t>& handle) : _handle(handle)
       {
-        if (this->_handle && this->_handle->debug())
-        {
-          // cerr
-          std::cerr << "PostgreSQL debug: constructing bind result, using handle at: " << this->_handle.get()
-                    << std::endl;
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       bind_result_t(const bind_result_t&) = delete;
       bind_result_t(bind_result_t&&) = default;
@@ -116,102 +82,39 @@ namespace sqlpp
 
       bool operator==(const bind_result_t& rhs) const
       {
-        return (this->_handle == rhs._handle);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename ResultRow>
       void next(ResultRow& result_row)
       {
-        if (!this->_handle)
-        {
-          result_row._invalidate();
-          return;
-        }
-
-        if (this->next_impl())
-        {
-          if (!result_row)
-          {
-            result_row._validate();
-          }
-          result_row._bind(*this);
-        }
-        else
-        {
-          if (result_row)
-          {
-            result_row._invalidate();
-          }
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _bind_boolean_result(size_t _index, signed char* value, bool* is_null)
       {
-        auto index = static_cast<int>(_index);
-        if (_handle->debug())
-        {
-          std::cerr << "PostgreSQL debug: binding boolean result at index: " << index << std::endl;
-        }
-
-        *is_null = _handle->result.is_null(_handle->count, index);
-        *value = _handle->result.get_bool_value(_handle->count, index);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _bind_floating_point_result(size_t _index, double* value, bool* is_null)
       {
-        auto index = static_cast<int>(_index);
-        if (_handle->debug())
-        {
-          std::cerr << "PostgreSQL debug: binding floating_point result at index: " << index << std::endl;
-        }
-
-        *is_null = _handle->result.is_null(_handle->count, index);
-        *value = _handle->result.get_double_value(_handle->count, index);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _bind_integral_result(size_t _index, int64_t* value, bool* is_null)
       {
-        auto index = static_cast<int>(_index);
-        if (_handle->debug())
-        {
-          std::cerr << "PostgreSQL debug: binding integral result at index: " << index << std::endl;
-        }
-
-        *is_null = _handle->result.is_null(_handle->count, index);
-        *value = _handle->result.get_int64_value(_handle->count, index);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _bind_unsigned_integral_result(size_t _index, uint64_t* value, bool* is_null)
       {
-        auto index = static_cast<int>(_index);
-        if (_handle->debug())
-        {
-          std::cerr << "PostgreSQL debug: binding unsigned integral result at index: " << index << std::endl;
-        }
-
-        *is_null = _handle->result.is_null(_handle->count, index);
-        *value = _handle->result.get_uint64_value(_handle->count, index);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _bind_text_result(size_t _index, const char** value, size_t* len)
       {
-        auto index = static_cast<int>(_index);
-        if (_handle->debug())
-        {
-          std::cerr << "PostgreSQL debug: binding text result at index: " << index << std::endl;
-        }
-
-        if (_handle->result.is_null(_handle->count, index))
-        {
-          *value = nullptr;
-          *len = 0;
-        }
-        else
-        {
-          *value = _handle->result.get_char_ptr_value(_handle->count, index);
-          *len = static_cast<size_t>(_handle->result.length(_handle->count, index));
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // PostgreSQL will return one of those (using the default ISO client):
       //
@@ -223,119 +126,30 @@ namespace sqlpp
       // we do not support time-only values !
       void _bind_date_result(size_t _index, ::sqlpp::chrono::day_point* value, bool* is_null)
       {
-        auto index = static_cast<int>(_index);
-
-        if (_handle->debug())
-        {
-          std::cerr << "PostgreSQL debug: binding date result at index: " << index << std::endl;
-        }
-
-        *value = {};
-        *is_null = _handle->result.is_null(_handle->count, index);
-        if (*is_null)
-        {
-          return;
-        }
-
-        const auto date_string = _handle->result.get_char_ptr_value(_handle->count, index);
-        if (_handle->debug())
-        {
-          std::cerr << "PostgreSQL debug: date string: " << date_string << std::endl;
-        }
-        if (::sqlpp::detail::parse_date(*value, date_string) == false)
-        {
-          if (_handle->debug())
-          {
-            std::cerr << "PostgreSQL debug: got invalid date '" << date_string << "'" << std::endl;
-          }
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // always returns UTC time for timestamp with time zone
       void _bind_date_time_result(size_t _index, ::sqlpp::chrono::microsecond_point* value, bool* is_null)
       {
-        auto index = static_cast<int>(_index);
-        if (_handle->debug())
-        {
-          std::cerr << "PostgreSQL debug: binding date_time result at index: " << index << std::endl;
-        }
-
-        *value = {};
-        *is_null = _handle->result.is_null(_handle->count, index);
-        if (*is_null)
-        {
-          return;
-        }
-
-        const auto date_string = _handle->result.get_char_ptr_value(_handle->count, index);
-        if (_handle->debug())
-        {
-          std::cerr << "PostgreSQL debug: got date_time string: " << date_string << std::endl;
-        }
-        if (::sqlpp::detail::parse_timestamp(*value, date_string) == false)
-        {
-          if (_handle->debug())
-          {
-            std::cerr << "PostgreSQL debug: got invalid date_time '" << date_string << "'" << std::endl;
-          }
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // always returns UTC time for time with time zone
       void _bind_time_of_day_result(size_t _index, ::std::chrono::microseconds* value, bool* is_null)
       {
-        auto index = static_cast<int>(_index);
-        if (_handle->debug())
-        {
-          std::cerr << "PostgreSQL debug: binding time result at index: " << index << std::endl;
-        }
-
-        *value = {};
-        *is_null = _handle->result.is_null(_handle->count, index);
-        if (*is_null)
-        {
-          return;
-        }
-
-        const auto time_string = _handle->result.get_char_ptr_value(_handle->count, index);
-
-        if (_handle->debug())
-        {
-          std::cerr << "PostgreSQL debug: got time string: " << time_string << std::endl;
-        }
-
-        if (::sqlpp::detail::parse_time_of_day(*value, time_string) == false)
-        {
-          if (_handle->debug()) {
-            std::cerr << "PostgreSQL debug: got invalid time '" << time_string << "'" << std::endl;
-          }
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       void _bind_blob_result(size_t _index, const uint8_t** value, size_t* len)
       {
-        auto index = static_cast<int>(_index);
-        if (_handle->debug())
-        {
-          std::cerr << "PostgreSQL debug: binding blob result at index: " << index << std::endl;
-        }
-
-        if (_handle->result.is_null(_handle->count, index))
-        {
-          *value = nullptr;
-          *len = 0;
-        }
-        else
-        {
-          *value = _handle->result.get_blob_value(_handle->count, index);
-          *len   = static_cast<size_t>(_handle->result.length(_handle->count, index));
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       int size() const
       {
-        return _handle->result.records_size();
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   }  // namespace postgresql
 }  // namespace sqlpp

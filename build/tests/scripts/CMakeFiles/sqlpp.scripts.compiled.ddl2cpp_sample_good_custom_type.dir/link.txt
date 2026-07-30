@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/sqlpp.scripts.compiled.ddl2cpp_sample_good_custom_type.dir/ddl2cpp_sample_good_custom_type.cpp.o -o sqlpp.scripts.compiled.ddl2cpp_sample_good_custom_type 

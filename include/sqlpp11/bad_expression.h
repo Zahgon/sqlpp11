@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -39,7 +41,8 @@ namespace sqlpp
     template <typename... T>
     bad_expression(T&&... /*unused*/)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     using _traits = make_traits<ValueType, tag::is_expression>;
     using _nodes = detail::type_vector<>;
   };

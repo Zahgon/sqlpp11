@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -56,43 +58,42 @@ namespace sqlpp
 
       const _statement_t& _get_statement() const
       {
-        return static_cast<const _statement_t&>(*this);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // Execute
       template <typename Db, typename Composite>
       auto _run(Db& db, const Composite& composite) const -> decltype(db.update(composite))
       {
-        return db.update(composite);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Db>
       auto _run(Db& db) const -> decltype(db.update(this->_get_statement()))
       {
-        return db.update(_get_statement());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // Prepare
       template <typename Db, typename Composite>
       auto _prepare(Db& db, const Composite& composite) const -> prepared_update_t<Db, Composite>
       {
-        return {{}, db.prepare_update(composite)};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Db>
       auto _prepare(Db& db) const -> prepared_update_t<Db, _statement_t>
       {
-        return {{}, db.prepare_update(_get_statement())};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
   template <typename Context>
   Context& serialize(const update_name_t&, Context& context)
   {
-    context << "UPDATE ";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database>
   using blank_update_t = statement_t<Database, update_t, no_single_table_t, no_update_list_t, no_where_t<true>>;

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -39,7 +41,8 @@ namespace sqlpp
   {
     update_list_data_t(std::tuple<Assignments...> assignments) : _assignments(assignments)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     update_list_data_t(const update_list_data_t&) = default;
     update_list_data_t(update_list_data_t&&) = default;
@@ -74,30 +77,21 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Assignment>
       void add(Assignment assignment)
       {
-        static_assert(_is_dynamic::value, "add must not be called for static from()");
-        static_assert(is_assignment_t<Assignment>::value, "invalid assignment argument in add()");
-        using _assigned_columns = detail::make_type_set_t<lhs_t<Assignments>...>;
-        static_assert(not _assigned_columns::template count<lhs_t<Assignment>>(),
-                      "Must not assign value to column twice");
-        static_assert(logic::not_t<must_not_update_t, lhs_t<Assignment>>::value, "add() argument must not be updated");
-        static_assert(Policies::template _no_unknown_tables<Assignment>::value,
-                      "assignment uses tables unknown to this statement in add()");
-        using ok = logic::all_t<_is_dynamic::value, is_assignment_t<Assignment>::value>;
-
-        _add_impl(assignment, ok());  // dispatch to prevent compile messages after the static_assert
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     private:
       template <typename Assignment>
       void _add_impl(Assignment assignment, const std::true_type& /*unused*/)
       {
-        _data._dynamic_assignments.emplace_back(assignment);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Assignment>
       void _add_impl(Assignment assignment, const std::false_type&);
@@ -116,23 +110,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : assignments{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> assignments;
       _impl_t<Policies>& operator()()
       {
-        return assignments;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return assignments;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.assignments)
       {
-        return t.assignments;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = typename std::conditional<Policies::template _no_unknown_tables<update_list_t>::value,
                                                            consistent_t,
@@ -209,7 +204,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -224,23 +220,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : no_assignments{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> no_assignments;
       _impl_t<Policies>& operator()()
       {
-        return no_assignments;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_assignments;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_assignments)
       {
-        return t.no_assignments;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -282,9 +279,8 @@ namespace sqlpp
       auto _set_impl(consistent_t /*unused*/, std::tuple<Assignments...> assignments) const
           -> _new_statement_t<consistent_t, update_list_t<Database, Assignments...>>
       {
-        return {static_cast<const derived_statement_t<Policies>&>(*this),
-                update_list_data_t<Database, Assignments...>{assignments}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
@@ -292,13 +288,6 @@ namespace sqlpp
   template <typename Context, typename Database, typename... Assignments>
   Context& serialize(const update_list_data_t<Database, Assignments...>& t, Context& context)
   {
-    context << " SET ";
-    interpret_tuple(t._assignments, ",", context);
-    if (sizeof...(Assignments) and not t._dynamic_assignments.empty())
-    {
-      context << ',';
-    }
-    interpret_list(t._dynamic_assignments, ',', context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

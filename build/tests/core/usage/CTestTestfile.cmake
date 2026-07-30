@@ -1,0 +1,38 @@
+# CMake generated Testfile for 
+# Source directory: /Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage
+# Build directory: /Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage
+# 
+# This file includes the relevant testing commands required for 
+# testing this directory and lists subdirectories to be tested as well.
+add_test(sqlpp11.core.usage.BooleanExpression "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "BooleanExpression")
+set_tests_properties(sqlpp11.core.usage.BooleanExpression PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.CustomQuery "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "CustomQuery")
+set_tests_properties(sqlpp11.core.usage.CustomQuery PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.DateTime "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "DateTime")
+set_tests_properties(sqlpp11.core.usage.DateTime PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.DateTimeParser "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "DateTimeParser")
+set_tests_properties(sqlpp11.core.usage.DateTimeParser PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.Interpret "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "Interpret")
+set_tests_properties(sqlpp11.core.usage.Interpret PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.Insert "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "Insert")
+set_tests_properties(sqlpp11.core.usage.Insert PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.Remove "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "Remove")
+set_tests_properties(sqlpp11.core.usage.Remove PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.Update "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "Update")
+set_tests_properties(sqlpp11.core.usage.Update PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.Select "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "Select")
+set_tests_properties(sqlpp11.core.usage.Select PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.SelectType "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "SelectType")
+set_tests_properties(sqlpp11.core.usage.SelectType PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.Function "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "Function")
+set_tests_properties(sqlpp11.core.usage.Function PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.Prepared "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "Prepared")
+set_tests_properties(sqlpp11.core.usage.Prepared PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.Minimalistic "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "Minimalistic")
+set_tests_properties(sqlpp11.core.usage.Minimalistic PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.Result "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "Result")
+set_tests_properties(sqlpp11.core.usage.Result PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.Union "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "Union")
+set_tests_properties(sqlpp11.core.usage.Union PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")
+add_test(sqlpp11.core.usage.With "/Prakhar/kaiju-harness/repos_staging/sqlpp11/build/tests/core/usage/sqlpp11_core_tests" "With")
+set_tests_properties(sqlpp11.core.usage.With PROPERTIES  _BACKTRACE_TRIPLES "/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;72;add_test;/Prakhar/kaiju-harness/repos_staging/sqlpp11/tests/core/usage/CMakeLists.txt;0;")

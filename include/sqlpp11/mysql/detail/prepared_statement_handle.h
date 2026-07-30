@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -56,10 +58,12 @@ namespace sqlpp
 
           wrapped_bool() : value{false}
           {
-          }
+    __builtin_trap() /* STUB: not implemented */;
+}
           wrapped_bool(bool v) : value{v}
           {
-          }
+    __builtin_trap() /* STUB: not implemented */;
+}
           wrapped_bool(const wrapped_bool&) = default;
           wrapped_bool(wrapped_bool&&) = default;
           wrapped_bool& operator=(const wrapped_bool&) = default;
@@ -84,7 +88,8 @@ namespace sqlpp
               result_param_meta_data(no_of_columns, result_meta_data_t{}),  // ()-init for correct constructor
               debug{debug_}
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         prepared_statement_handle_t(const prepared_statement_handle_t&) = delete;
         prepared_statement_handle_t(prepared_statement_handle_t&&) = default;
@@ -99,8 +104,8 @@ namespace sqlpp
 
         bool operator!() const
         {
-          return !mysql_stmt;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     }  // namespace detail
   }  // namespace mysql

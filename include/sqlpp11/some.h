@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -40,7 +42,8 @@ namespace sqlpp
 
     some_t(Select select) : _select(select)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     some_t(const some_t&) = default;
     some_t(some_t&&) = default;
@@ -54,18 +57,12 @@ namespace sqlpp
   template <typename Context, typename Select>
   Context& serialize(const some_t<Select>& t, Context& context)
   {
-    context << "SOME";
-    serialize_operand(t._select, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto some(T t) -> some_t<wrap_operand_t<T>>
   {
-    static_assert(is_select_t<wrap_operand_t<T>>::value,
-                  "some() requires a single column select expression as argument");
-    static_assert(is_expression_t<wrap_operand_t<T>>::value,
-                  "some() requires a single column select expression as argument");
-    return {t};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

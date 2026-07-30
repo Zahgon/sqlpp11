@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -43,12 +45,12 @@ namespace sqlpp
         T sum;
         T& operator()()
         {
-          return sum;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const T& operator()() const
         {
-          return sum;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
   };
@@ -71,7 +73,8 @@ namespace sqlpp
 
     sum_t(Expr expr) : _expr(expr)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     sum_t(const sum_t&) = default;
     sum_t(sum_t&&) = default;
@@ -85,16 +88,8 @@ namespace sqlpp
   template <typename Context, typename Flag, typename Expr>
   Context& serialize(const sum_t<Flag, Expr>& t, Context& context)
   {
-    context << "SUM(";
-    if (std::is_same<distinct_t, Flag>::value)
-    {
-      serialize(Flag(), context);
-      context << ' ';
-    }
-    serialize_operand(t._expr, context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto sum(T t) -> sum_t<noop, wrap_operand_t<T>>

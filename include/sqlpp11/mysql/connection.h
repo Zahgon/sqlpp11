@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -51,12 +53,8 @@ namespace sqlpp
       {
         mysql_thread_initializer()
         {
-          if (!mysql_thread_safe())
-          {
-            throw sqlpp::exception{"MySQL error: Operating on a non-threadsafe client"};
-          }
-          mysql_thread_init();
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         ~mysql_thread_initializer()
         {
@@ -66,69 +64,26 @@ namespace sqlpp
 
       inline void thread_init()
       {
-        thread_local mysql_thread_initializer thread_initializer;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       inline void execute_statement(std::unique_ptr<connection_handle>& handle, const std::string& statement)
       {
-        thread_init();
-
-        if (handle->config->debug)
-          std::cerr << "MySQL debug: Executing: '" << statement << "'" << std::endl;
-
-        if (mysql_query(handle->native_handle(), statement.c_str()))
-        {
-          throw sqlpp::exception{
-              "MySQL error: Could not execute MySQL-statement: " + std::string{mysql_error(handle->native_handle())} +
-              " (statement was >>" + statement + "<<\n"};
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       inline void execute_prepared_statement(detail::prepared_statement_handle_t& prepared_statement)
       {
-        thread_init();
-
-        if (prepared_statement.debug)
-          std::cerr << "MySQL debug: Executing prepared_statement" << std::endl;
-
-        if (mysql_stmt_bind_param(prepared_statement.mysql_stmt, prepared_statement.stmt_params.data()))
-        {
-          throw sqlpp::exception{std::string{"MySQL error: Could not bind parameters to statement "} +
-                                 mysql_stmt_error(prepared_statement.mysql_stmt)};
-        }
-
-        if (mysql_stmt_execute(prepared_statement.mysql_stmt))
-        {
-          throw sqlpp::exception{std::string{"MySQL error: Could not execute prepared statement: "} +
-                                 mysql_stmt_error(prepared_statement.mysql_stmt)};
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       inline std::shared_ptr<detail::prepared_statement_handle_t> prepare_statement(std::unique_ptr<connection_handle>& handle,
                                                                              const std::string& statement,
                                                                              size_t no_of_parameters,
                                                                              size_t no_of_columns)
       {
-        thread_init();
-
-        if (handle->config->debug)
-          std::cerr << "MySQL debug: Preparing: '" << statement << "'" << std::endl;
-
-        auto prepared_statement = std::make_shared<detail::prepared_statement_handle_t>(
-            mysql_stmt_init(handle->native_handle()), no_of_parameters, no_of_columns, handle->config->debug);
-        if (not prepared_statement)
-        {
-          throw sqlpp::exception{"MySQL error: Could not allocate prepared statement\n"};
-        }
-        if (mysql_stmt_prepare(prepared_statement->mysql_stmt, statement.data(), statement.size()))
-        {
-          throw sqlpp::exception{
-              "MySQL error: Could not prepare statement: " + std::string{mysql_error(handle->native_handle())} +
-              " (statement was >>" + statement + "<<\n"};
-        }
-
-        return prepared_statement;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     }  // namespace detail
 
@@ -136,8 +91,8 @@ namespace sqlpp
     {
       scoped_library_initializer_t(int argc = 0, char** argv = nullptr, char** groups = nullptr)
       {
-        mysql_library_init(argc, argv, groups);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       ~scoped_library_initializer_t()
       {
@@ -148,8 +103,8 @@ namespace sqlpp
     // This will also cleanup when the program shuts down
     inline void global_library_init(int argc = 0, char** argv = nullptr, char** groups = nullptr)
     {
-      static const auto global_init_and_end = scoped_library_initializer_t(argc, argv, groups);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // Forward declaration
     class connection_base;
@@ -158,21 +113,22 @@ namespace sqlpp
     {
       context_t(const connection_base& db) : _db{db}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       context_t(connection_base&&) = delete;
 
       template <typename T>
       std::ostream& operator<<(T t)
       {
-        return _os << t;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       std::string escape(const std::string& arg) const;
 
       std::string str() const
       {
-        return _os.str();
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       const connection_base& _db;
       sqlpp::detail::float_safe_ostringstream _os;
@@ -190,66 +146,49 @@ namespace sqlpp
       // direct execution
       char_result_t select_impl(const std::string& statement)
       {
-        execute_statement(_handle, statement);
-        std::unique_ptr<detail::result_handle> result_handle(
-            new detail::result_handle(mysql_store_result(_handle->native_handle()), _handle->config->debug));
-        if (!*result_handle)
-        {
-          throw sqlpp::exception{"MySQL error: Could not store result set: " +
-                                 std::string{mysql_error(_handle->native_handle())}};
-        }
-
-        return {std::move(result_handle)};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       uint64_t insert_impl(const std::string& statement)
       {
-        execute_statement(_handle, statement);
-
-        return mysql_insert_id(_handle->native_handle());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       uint64_t update_impl(const std::string& statement)
       {
-        execute_statement(_handle, statement);
-        return mysql_affected_rows(_handle->native_handle());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       uint64_t remove_impl(const std::string& statement)
       {
-        execute_statement(_handle, statement);
-        return mysql_affected_rows(_handle->native_handle());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // prepared execution
       prepared_statement_t prepare_impl(const std::string& statement, size_t no_of_parameters, size_t no_of_columns)
       {
-        return prepare_statement(_handle, statement, no_of_parameters, no_of_columns);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       bind_result_t run_prepared_select_impl(prepared_statement_t& prepared_statement)
       {
-        execute_prepared_statement(*prepared_statement._handle);
-        return prepared_statement._handle;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       uint64_t run_prepared_insert_impl(prepared_statement_t& prepared_statement)
       {
-        execute_prepared_statement(*prepared_statement._handle);
-        return mysql_stmt_insert_id(prepared_statement._handle->mysql_stmt);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       uint64_t run_prepared_update_impl(prepared_statement_t& prepared_statement)
       {
-        execute_prepared_statement(*prepared_statement._handle);
-        return mysql_stmt_affected_rows(prepared_statement._handle->mysql_stmt);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       uint64_t run_prepared_remove_impl(prepared_statement_t& prepared_statement)
       {
-        execute_prepared_statement(*prepared_statement._handle);
-        return mysql_stmt_affected_rows(prepared_statement._handle->mysql_stmt);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     public:
       using _connection_base_t = connection_base;
@@ -271,122 +210,102 @@ namespace sqlpp
       template <typename T>
       static _context_t& _serialize_interpretable(const T& t, _context_t& context)
       {
-        return serialize(t, context);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static _context_t& _interpret_interpretable(const T& t, _context_t& context)
       {
-        return serialize(t, context);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if SQLPP_CXX_STD >= 201402L
       [[deprecated("Use ping_server() instead")]]
 #endif
       bool is_valid() const
       {
-        return _handle->ping_server();
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       const std::shared_ptr<const connection_config>& get_config()
       {
-        return _handle->config;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Select>
       char_result_t select(const Select& s)
       {
-        _context_t context{*this};
-        serialize(s, context);
-        return select_impl(context.str());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Select>
       _prepared_statement_t prepare_select(Select& s)
       {
-        _context_t context{*this};
-        serialize(s, context);
-        return prepare_impl(context.str(), s._get_no_of_parameters(), s.get_no_of_result_columns());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename PreparedSelect>
       bind_result_t run_prepared_select(const PreparedSelect& s)
       {
-        s._bind_params();
-        return run_prepared_select_impl(s._prepared_statement);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! insert returns the last auto_incremented id (or zero, if there is none)
       template <typename Insert>
       size_t insert(const Insert& i)
       {
-        _context_t context{*this};
-        serialize(i, context);
-        return insert_impl(context.str());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Insert>
       _prepared_statement_t prepare_insert(Insert& i)
       {
-        _context_t context{*this};
-        serialize(i, context);
-        return prepare_impl(context.str(), i._get_no_of_parameters(), 0);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename PreparedInsert>
       size_t run_prepared_insert(const PreparedInsert& i)
       {
-        i._bind_params();
-        return run_prepared_insert_impl(i._prepared_statement);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! update returns the number of affected rows
       template <typename Update>
       size_t update(const Update& u)
       {
-        _context_t context{*this};
-        serialize(u, context);
-        return update_impl(context.str());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Update>
       _prepared_statement_t prepare_update(Update& u)
       {
-        _context_t context{*this};
-        serialize(u, context);
-        return prepare_impl(context.str(), u._get_no_of_parameters(), 0);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename PreparedUpdate>
       size_t run_prepared_update(const PreparedUpdate& u)
       {
-        u._bind_params();
-        return run_prepared_update_impl(u._prepared_statement);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! remove returns the number of removed rows
       template <typename Remove>
       size_t remove(const Remove& r)
       {
-        _context_t context{*this};
-        serialize(r, context);
-        return remove_impl(context.str());
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Remove>
       _prepared_statement_t prepare_remove(Remove& r)
       {
-        _context_t context{*this};
-        serialize(r, context);
-        return prepare_impl(context.str(), r._get_no_of_parameters(), 0);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename PreparedRemove>
       size_t run_prepared_remove(const PreparedRemove& r)
       {
-        r._bind_params();
-        return run_prepared_remove_impl(r._prepared_statement);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! Execute arbitrary statement (e.g. create a table).
       //! Essentially this calls mysql_query, see https://dev.mysql.com/doc/c-api/8.0/en/mysql-query.html
@@ -396,9 +315,8 @@ namespace sqlpp
       //!    the next statement on the same connection.
       size_t execute(const std::string& statement)
       {
-        execute_statement(_handle, statement);
-        return 0;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <
           typename Execute,
@@ -452,15 +370,15 @@ namespace sqlpp
       template <typename T>
       auto operator()(const T& t) -> decltype(this->_run(t, sqlpp::run_check_t<_serializer_context_t, T>{}))
       {
-        return _run(t, sqlpp::run_check_t<_serializer_context_t, T>{});
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! call prepare on the argument
       template <typename T>
       auto _prepare(const T& t, ::sqlpp::consistent_t) -> decltype(t._prepare(*this))
       {
-        return t._prepare(*this);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Check, typename T>
       auto _prepare(const T& t, Check) -> Check;
@@ -468,68 +386,49 @@ namespace sqlpp
       template <typename T>
       auto prepare(const T& t) -> decltype(this->_prepare(t, sqlpp::prepare_check_t<_serializer_context_t, T>{}))
       {
-        return _prepare(t, sqlpp::prepare_check_t<_serializer_context_t, T>{});
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! start transaction
       void start_transaction()
       {
-        if (_transaction_active)
-        {
-          throw sqlpp::exception{"MySQL: Cannot have more than one open transaction per connection"};
-        }
-        execute_statement(_handle, "START TRANSACTION");
-        _transaction_active = true;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! commit transaction (or throw if the transaction has been finished already)
       void commit_transaction()
       {
-        if (not _transaction_active)
-        {
-          throw sqlpp::exception{"MySQL: Cannot commit a finished or failed transaction"};
-        }
-        execute_statement(_handle, "COMMIT");
-        _transaction_active = false;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! rollback transaction (or throw if the transaction has been finished already)
       void rollback_transaction(bool report)
       {
-        if (not _transaction_active)
-        {
-          throw sqlpp::exception{"MySQL: Cannot rollback a finished or failed transaction"};
-        }
-        if (report)
-        {
-          std::cerr << "MySQL warning: Rolling back unfinished transaction" << std::endl;
-        }
-        execute_statement(_handle, "ROLLBACK");
-        _transaction_active = false;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! report a rollback failure (will be called by transactions in case of a rollback failure in the destructor)
       void report_rollback_failure(const std::string& message) noexcept
       {
-        std::cerr << "MySQL message:" << message << std::endl;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       //! check if transaction is active
       bool is_transaction_active()
       {
-        return _transaction_active;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       MYSQL* native_handle()
       {
-        return _handle->native_handle();
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       // Kept for compatibility with old code
       MYSQL* get_handle()
       {
-        return native_handle();
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     protected:
       _handle_ptr_t _handle;
@@ -538,14 +437,15 @@ namespace sqlpp
       connection_base() = default;
       connection_base(_handle_ptr_t&& handle) : _handle{std::move(handle)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     // Method definition moved outside of class because it needs connection_base
     inline std::string context_t::escape(const std::string& arg) const
     {
-      return _db.escape(arg);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     using connection = sqlpp::normal_connection<connection_base>;
     using pooled_connection = sqlpp::pooled_connection<connection_base>;

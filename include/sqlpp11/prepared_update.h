@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -45,13 +47,13 @@ namespace sqlpp
 
     auto _run(Db& db) const -> size_t
     {
-      return db.run_prepared_insert(*this);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void _bind_params() const
     {
-      params._bind(_prepared_statement);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     _parameter_list_t params;
     mutable _prepared_statement_t _prepared_statement;

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -52,12 +54,12 @@ namespace sqlpp
             typename std::enable_if<not std::is_convertible<Expr, std::string>::value, int>::type = 0>
   auto eval(Db& db, Expr expr) -> typename eval_t<typename Db::_connection_base_t, Expr>::type
   {
-    return db(select(expr.as(alias::a))).front().a;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename ValueType, typename Db>
   auto eval(Db& db, std::string sql_code) -> decltype(eval(db, verbatim<ValueType>(sql_code)))
   {
-    return eval(db, verbatim<ValueType>(sql_code));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

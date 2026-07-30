@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -38,7 +40,8 @@ namespace sqlpp
   {
     offset_data_t(Offset value) : _value(value)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     offset_data_t(const offset_data_t&) = default;
     offset_data_t(offset_data_t&&) = default;
@@ -67,7 +70,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -82,23 +86,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : offset{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> offset;
       _impl_t<Policies>& operator()()
       {
-        return offset;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return offset;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.offset)
       {
-        return t.offset;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = consistent_t;
     };
@@ -110,12 +115,14 @@ namespace sqlpp
   {
     dynamic_offset_data_t() : _value(noop())
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Offset>
     dynamic_offset_data_t(Offset value) : _initialized(true), _value(wrap_operand_t<Offset>(value))
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     dynamic_offset_data_t(const dynamic_offset_data_t&) = default;
     dynamic_offset_data_t(dynamic_offset_data_t&&) = default;
@@ -145,18 +152,14 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Offset>
       void set(Offset value)
       {
-        // FIXME: Make sure that Offset does not require external tables? Need to read up on SQL
-        using arg_t = wrap_operand_t<Offset>;
-        static_assert(is_unsigned_integral_t<arg_t>::value,
-                      "offset requires an unsigned integral value or unsigned integral parameter");
-        _data._value = arg_t{value};
-        _data._initialized = true;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     public:
       _data_t _data;
@@ -172,34 +175,32 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : offset{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> offset;
       _impl_t<Policies>& operator()()
       {
-        return offset;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return offset;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.offset)
       {
-        return t.offset;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = consistent_t;
 
       template <typename Offset>
       void set_offset(Offset value)
       {
-        // FIXME: Make sure that Offset does not require external tables? Need to read up on SQL
-        using arg_t = wrap_operand_t<Offset>;
-        static_cast<derived_statement_t<Policies>*>(this)->_offset()._value = arg_t{value};
-        static_cast<derived_statement_t<Policies>*>(this)->_offset()._initialized = true;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     bool _initialized = false;
@@ -233,7 +234,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -248,23 +250,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : no_offset{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> no_offset;
       _impl_t<Policies>& operator()()
       {
-        return no_offset;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_offset;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_offset)
       {
-        return t.no_offset;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -293,8 +296,8 @@ namespace sqlpp
       template <typename Arg>
       auto _offset_impl(consistent_t /*unused*/, Arg arg) const -> _new_statement_t<consistent_t, offset_t<Arg>>
       {
-        return {static_cast<const derived_statement_t<Policies>&>(*this), offset_data_t<Arg>{arg}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
@@ -302,31 +305,24 @@ namespace sqlpp
   template <typename Context, typename Offset>
   Context& serialize(const offset_data_t<Offset>& t, Context& context)
   {
-    context << " OFFSET ";
-    serialize_operand(t._value, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Context, typename Database>
   Context& serialize(const dynamic_offset_data_t<Database>& t, Context& context)
   {
-    if (t._initialized)
-    {
-      context << " OFFSET ";
-      serialize(t._value, context);
-    }
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto offset(T&& t) -> decltype(statement_t<void, no_offset_t>().offset(std::forward<T>(t)))
   {
-    return statement_t<void, no_offset_t>().offset(std::forward<T>(t));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database>
   auto dynamic_offset(const Database & /*unused*/) -> decltype(statement_t<Database, no_offset_t>().dynamic_offset())
   {
-    return statement_t<Database, no_offset_t>().dynamic_offset();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

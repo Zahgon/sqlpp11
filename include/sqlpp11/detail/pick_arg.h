@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -35,20 +37,20 @@ namespace sqlpp
     template <typename Target, typename Statement, typename Term>
     typename Target::_data_t pick_arg_impl(Statement /* statement */, Term term, const std::true_type& /*unused*/)
     {
-      return term;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Target, typename Statement, typename Term>
     typename Target::_data_t pick_arg_impl(Statement statement, Term /* term */, const std::false_type& /*unused*/)
     {
-      return Target::_get_member(statement)._data;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // Returns a statement's term either by picking the term from the statement or using the new term
     template <typename Target, typename Statement, typename Term>
     typename Target::_data_t pick_arg(Statement statement, Term term)
     {
-      return pick_arg_impl<Target>(statement, term, std::is_same<typename Target::_data_t, Term>());
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   }  // namespace detail
 }  // namespace sqlpp

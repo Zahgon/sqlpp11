@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /**
@@ -68,7 +70,8 @@ namespace sqlpp
           Expression expression, on_conflict_do_update_data_t<Database, ConflictTarget, Assignments...> assignments)
           : _expression(expression), _assignments(assignments)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       on_conflict_do_update_where_data_t(const on_conflict_do_update_where_data_t&) = default;
       on_conflict_do_update_where_data_t(on_conflict_do_update_where_data_t&&) = default;
@@ -98,7 +101,8 @@ namespace sqlpp
         _impl_t() = default;
         _impl_t(const _data_t& data) : _data(data)
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _data_t _data;
       };
@@ -112,23 +116,24 @@ namespace sqlpp
         template <typename... Args>
         _base_t(Args&&... args) : where{std::forward<Args>(args)...}
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _impl_t<Policies> where;
         _impl_t<Policies>& operator()()
         {
-          return where;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const _impl_t<Policies>& operator()() const
         {
-          return where;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename T>
         static auto _get_member(T t) -> decltype(t.where)
         {
-          return t.where;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         using _consistency_check = consistent_t;
       };
@@ -153,7 +158,8 @@ namespace sqlpp
         _impl_t() = default;
         _impl_t(const _data_t& data) : _data(data)
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _data_t _data;
       };
@@ -168,23 +174,24 @@ namespace sqlpp
         template <typename... Args>
         _base_t(Args&&... args) : assignments{std::forward<Args>(args)...}
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _impl_t<Policies> assignments;
         _impl_t<Policies>& operator()()
         {
-          return assignments;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const _impl_t<Policies>& operator()() const
         {
-          return assignments;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename T>
         static auto _get_member(T t) -> decltype(t.assignments)
         {
-          return t.assignments;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         using _consistency_check = consistent_t;
 
@@ -209,21 +216,15 @@ namespace sqlpp
         const postgresql::on_conflict_do_update_data_t<Database, ConflictTarget, Assignments...>& o,
         postgresql::context_t& context)
     {
-      serialize(o._conflict_target, context);
-      context << "DO UPDATE SET ";
-      interpret_tuple(o._assignments, ",", context);
-      return context;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Database, typename ConflictTarget, typename Expression, typename... Assignments>
     postgresql::context_t& serialize(
         const postgresql::on_conflict_do_update_where_data_t<Database, ConflictTarget, Expression, Assignments...>& o,
         postgresql::context_t& context)
     {
-      serialize(o._assignments, context);
-      context << " WHERE ";
-      serialize(o._expression, context);
-      return context;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   }  // namespace postgresql
 }  // namespace sqlpp

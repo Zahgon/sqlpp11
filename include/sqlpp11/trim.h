@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -45,12 +47,12 @@ namespace sqlpp
         T trim;
         T& operator()()
         {
-          return trim;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const T& operator()() const
         {
-          return trim;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
   };
@@ -67,7 +69,8 @@ namespace sqlpp
 
     trim_t(const Expr expr) : _expr(expr)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     trim_t(const trim_t&) = default;
     trim_t(trim_t&&) = default;
@@ -81,11 +84,8 @@ namespace sqlpp
   template <typename Context, typename Flag, typename Expr>
   Context& serialize(const trim_t<Flag, Expr>& t, Context& context)
   {
-    context << "TRIM(";
-    serialize_operand(t._expr, context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto trim(T t) -> trim_t<noop, wrap_operand_t<T>>

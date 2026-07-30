@@ -1,0 +1,43 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/sqlpp11_core_tests.dir/BooleanExpression.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/BooleanExpression.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/CustomQuery.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/CustomQuery.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/DateTime.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/DateTime.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/DateTimeParser.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/DateTimeParser.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/Function.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/Function.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/Insert.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/Insert.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/Interpret.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/Interpret.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/Minimalistic.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/Minimalistic.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/Prepared.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/Prepared.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/Remove.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/Remove.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/Result.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/Result.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/Select.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/Select.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/SelectType.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/SelectType.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/Union.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/Union.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/Update.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/Update.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/With.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/With.cpp.o.d"
+  "CMakeFiles/sqlpp11_core_tests.dir/test_main.cpp.o"
+  "CMakeFiles/sqlpp11_core_tests.dir/test_main.cpp.o.d"
+  "sqlpp11_core_tests"
+  "sqlpp11_core_tests.pdb"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/sqlpp11_core_tests.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

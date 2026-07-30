@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -43,12 +45,12 @@ namespace sqlpp
         T exists;
         T& operator()()
         {
-          return exists;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const T& operator()() const
         {
-          return exists;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
   };
@@ -65,7 +67,8 @@ namespace sqlpp
 
     exists_t(Select select) : _select(select)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     exists_t(const exists_t&) = default;
     exists_t(exists_t&&) = default;
@@ -79,15 +82,12 @@ namespace sqlpp
   template <typename Context, typename Select>
   Context& serialize(const exists_t<Select>& t, Context& context)
   {
-    context << "EXISTS";
-    serialize_operand(t._select, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto exists(T t) -> exists_t<wrap_operand_t<T>>
   {
-    static_assert(is_select_t<wrap_operand_t<T>>::value, "exists() requires a select expression as argument");
-    return {t};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

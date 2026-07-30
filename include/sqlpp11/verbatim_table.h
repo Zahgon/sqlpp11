@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -63,7 +65,8 @@ namespace sqlpp
 
     verbatim_table_t(std::string representation) : _representation(std::move(representation))
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     verbatim_table_t(const verbatim_table_t& rhs) = default;
     verbatim_table_t(verbatim_table_t&& rhs) = default;
@@ -77,12 +80,11 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const verbatim_table_t& t, Context& context)
   {
-    context << t._representation;
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   inline verbatim_table_t verbatim_table(std::string name)
   {
-    return {std::move(name)};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -42,37 +44,25 @@ namespace sqlpp
     template <typename T>
     auto operator+=(T t) const -> assignment_t<Column, plus_t<Column, floating_point, wrap_operand_t<T>>>
     {
-      using rhs = wrap_operand_t<T>;
-      static_assert(_is_valid_operand<rhs>::value, "invalid rhs assignment operand");
-
-      return {*static_cast<const Column*>(this), {*static_cast<const Column*>(this), rhs{t}}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto operator-=(T t) const -> assignment_t<Column, minus_t<Column, floating_point, wrap_operand_t<T>>>
     {
-      using rhs = wrap_operand_t<T>;
-      static_assert(_is_valid_operand<rhs>::value, "invalid rhs assignment operand");
-
-      return {*static_cast<const Column*>(this), {*static_cast<const Column*>(this), rhs{t}}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto operator/=(T t) const -> assignment_t<Column, divides_t<Column, wrap_operand_t<T>>>
     {
-      using rhs = wrap_operand_t<T>;
-      static_assert(_is_valid_operand<rhs>::value, "invalid rhs assignment operand");
-
-      return {*static_cast<const Column*>(this), {*static_cast<const Column*>(this), rhs{t}}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto operator*=(T t) const -> assignment_t<Column, multiplies_t<Column, floating_point, wrap_operand_t<T>>>
     {
-      using rhs = wrap_operand_t<T>;
-      static_assert(_is_valid_operand<rhs>::value, "invalid rhs assignment operand");
-
-      return {*static_cast<const Column*>(this), {*static_cast<const Column*>(this), rhs{t}}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 }  // namespace sqlpp

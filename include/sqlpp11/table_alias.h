@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -58,43 +60,44 @@ namespace sqlpp
 
     table_alias_t(Table table) : _table(table)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto join(T t) const -> decltype(::sqlpp::join(*this, t))
     {
-      return ::sqlpp::join(*this, t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto inner_join(T t) const -> decltype(::sqlpp::inner_join(*this, t))
     {
-      return ::sqlpp::inner_join(*this, t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto left_outer_join(T t) const -> decltype(::sqlpp::left_outer_join(*this, t))
     {
-      return ::sqlpp::left_outer_join(*this, t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto right_outer_join(T t) const -> decltype(::sqlpp::right_outer_join(*this, t))
     {
-      return ::sqlpp::right_outer_join(*this, t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto outer_join(T t) const -> decltype(::sqlpp::outer_join(*this, t))
     {
-      return ::sqlpp::outer_join(*this, t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
     auto cross_join(T t) const -> decltype(::sqlpp::cross_join(*this, t))
     {
-      return ::sqlpp::cross_join(*this, t);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     Table _table;
   };
@@ -102,16 +105,6 @@ namespace sqlpp
   template <typename Context, typename AliasProvider, typename Table, typename... ColumnSpec>
   Context& serialize(const table_alias_t<AliasProvider, Table, ColumnSpec...>& t, Context& context)
   {
-    if (requires_parens_t<Table>::value)
-    {
-      context << "(";
-    }
-    serialize(t._table, context);
-    if (requires_parens_t<Table>::value)
-    {
-      context << ")";
-    }
-    context << " AS " << name_of<table_alias_t<AliasProvider, Table, ColumnSpec...>>::template char_ptr<Context>();
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

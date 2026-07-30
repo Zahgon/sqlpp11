@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -39,7 +41,8 @@ namespace sqlpp
 
     is_equal_to_or_null_t(Expr expr, value_or_null_t<ValueType> value) : _expr(expr), _value(value)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     is_equal_to_or_null_t(const is_equal_to_or_null_t&) = default;
     is_equal_to_or_null_t(is_equal_to_or_null_t&&) = default;
@@ -55,22 +58,13 @@ namespace sqlpp
   template <typename Context, typename Expr, typename ValueType>
   Context& serialize(const is_equal_to_or_null_t<Expr, ValueType>& t, Context& context)
   {
-    if (t._value._is_null)
-      serialize(t._expr.is_null(), context);
-    else
-      serialize(t._expr == t._value, context);
-
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Expr, typename ValueType>
   auto is_equal_to_or_null(Expr expr, value_or_null_t<ValueType> value) -> is_equal_to_or_null_t<Expr, ValueType>
   {
-    static_assert(is_expression_t<Expr>::value,
-                  "is_equal_to_or_null() is to be called an expression (e.g. a column) and a value_or_null expression");
-    static_assert(std::is_same<value_type_of<Expr>, ValueType>::value,
-                  "is_equal_to_or_null() arguments need to have the same value type");
-    return {expr, value};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 }  // namespace sqlpp

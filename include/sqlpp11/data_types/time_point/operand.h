@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -45,11 +47,13 @@ namespace sqlpp
 
     time_point_operand() : _t{}
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     time_point_operand(_value_t t) : _t(t)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     time_point_operand(const time_point_operand&) = default;
     time_point_operand(time_point_operand&&) = default;
@@ -63,10 +67,6 @@ namespace sqlpp
   template <typename Context, typename Period>
   Context& serialize(const time_point_operand<Period>& t, Context& context)
   {
-    const auto dp = ::sqlpp::chrono::floor<::date::days>(t._t);
-    const auto time = ::date::make_time(t._t - dp);
-    const auto ymd = ::date::year_month_day{dp};
-    context << "TIMESTAMP '" << ymd << ' ' << time << "'";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

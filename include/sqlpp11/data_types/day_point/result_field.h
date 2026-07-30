@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -42,29 +44,20 @@ namespace sqlpp
     template <typename Target>
     void _bind(Target& target, size_t index)
     {
-      target._bind_date_result(index, &this->_value, &this->_is_null);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Target>
     void _post_bind(Target& target, size_t index)
     {
-      target._post_bind_date_result(index, &this->_value, &this->_is_null);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <typename Db, typename NameType, bool CanBeNull>
   inline std::ostream& operator<<(
       std::ostream& os, const result_field_t<Db, field_spec_t<NameType, day_point, CanBeNull>>& e)
   {
-    if (e.is_null())
-    {
-      os << "NULL";
-    }
-    else
-    {
-      const auto ymd = ::date::year_month_day{e.value()};
-      os << ymd;
-    }
-    return os;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

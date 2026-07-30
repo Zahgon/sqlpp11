@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -40,60 +42,8 @@ namespace sqlpp
     {
       inline void connect(MYSQL* mysql, const connection_config& config)
       {
-        if (config.connect_timeout_seconds != 0 &&
-            mysql_options(mysql, MYSQL_OPT_CONNECT_TIMEOUT, &config.connect_timeout_seconds))
-        {
-          throw sqlpp::exception{"MySQL: could not set option MYSQL_OPT_CONNECT_TIMEOUT"};
-        }
-
-        if (config.read_timeout > 0 &&
-            mysql_options(mysql, MYSQL_OPT_READ_TIMEOUT, &config.read_timeout))
-        {
-          throw sqlpp::exception("MySQL: could not set option MYSQL_OPT_READ_TIMEOUT");
-        }
-
-        if (config.ssl)
-        {
-          if (!config.ssl_key.empty() && mysql_options(mysql, MYSQL_OPT_SSL_KEY, config.ssl_key.c_str()))
-          {
-            throw sqlpp::exception("MySQL: could not set option MYSQL_OPT_SSL_KEY");
-          }
-          if (!config.ssl_cert.empty() && mysql_options(mysql, MYSQL_OPT_SSL_CERT, config.ssl_cert.c_str()))
-          {
-            throw sqlpp::exception("MySQL: could not set option MYSQL_OPT_SSL_CERT");
-          }
-          if (!config.ssl_ca.empty() && mysql_options(mysql, MYSQL_OPT_SSL_CA, config.ssl_ca.c_str()))
-          {
-            throw sqlpp::exception("MySQL: could not set option MYSQL_OPT_SSL_CA");
-          }
-          if (!config.ssl_capath.empty() && mysql_options(mysql, MYSQL_OPT_SSL_CAPATH, config.ssl_capath.c_str()))
-          {
-            throw sqlpp::exception("MySQL: could not set option MYSQL_OPT_SSL_CAPATH");
-          }
-          if (!config.ssl_cipher.empty() && mysql_options(mysql, MYSQL_OPT_SSL_CIPHER, config.ssl_cipher.c_str()))
-          {
-            throw sqlpp::exception("MySQL: could not set option MYSQL_OPT_SSL_CIPHER");
-          }
-        }
-
-        if (!mysql_real_connect(mysql, config.host.empty() ? nullptr : config.host.c_str(),
-                                config.user.empty() ? nullptr : config.user.c_str(),
-                                config.password.empty() ? nullptr : config.password.c_str(), nullptr, config.port,
-                                config.unix_socket.empty() ? nullptr : config.unix_socket.c_str(), config.client_flag))
-        {
-          throw sqlpp::exception{"MySQL: could not connect to server: " + std::string{mysql_error(mysql)}};
-        }
-
-        if (mysql_set_character_set(mysql, config.charset.c_str()))
-        {
-          throw sqlpp::exception{"MySQL error: can't set character set " + config.charset};
-        }
-
-        if (not config.database.empty() and mysql_select_db(mysql, config.database.c_str()))
-        {
-          throw sqlpp::exception{"MySQL error: can't select database '" + config.database + "'"};
-        }
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       struct connection_handle
       {
@@ -104,13 +54,8 @@ namespace sqlpp
           config{conf},
           mysql{mysql_init(nullptr), mysql_close}
         {
-          if (not mysql)
-          {
-            throw sqlpp::exception{"MySQL: could not init mysql data structure"};
-          }
-
-          connect(native_handle(), *config);
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         connection_handle(const connection_handle&) = delete;
         connection_handle(connection_handle&&) = default;
@@ -119,21 +64,18 @@ namespace sqlpp
 
         MYSQL* native_handle() const
         {
-          return mysql.get();
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         bool is_connected() const
         {
-          // The connection is established in the constructor and the MySQL client
-          // library doesn't seem to have a way to check passively if the connection
-          // is still valid
-          return true;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         bool ping_server() const
         {
-          return mysql_ping(native_handle()) == 0;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       };
     }  // namespace detail

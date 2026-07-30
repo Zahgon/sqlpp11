@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -38,19 +40,19 @@ namespace sqlpp
 
     std::size_t size() const
     {
-      return _serializables.size();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool empty() const
     {
-      return _serializables.empty();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Expr>
     void emplace_back(Expr expr)
     {
-      _serializables.emplace_back(expr);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <>
@@ -71,23 +73,13 @@ namespace sqlpp
   auto interpret_list(const interpretable_list_t<Db>& t, const Separator& separator, Context& context)
       -> Context&
   {
-    bool first = true;
-    for (const auto& entry : t._serializables)
-    {
-      if (not first)
-      {
-        context << separator;
-      }
-      first = false;
-      serialize(entry, context);
-      }
-      return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Separator, typename Context>
   auto interpret_list(const interpretable_list_t<void>&, const Separator&, Context& context)
       -> Context&
   {
-      return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

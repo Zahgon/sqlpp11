@@ -1,3 +1,4 @@
+#include <cstdlib>
 #pragma once
 
 /*
@@ -59,14 +60,14 @@ namespace sqlpp
     transaction_t(Db& db, bool report_unfinished_transaction)
         : _db(db), _report_unfinished_transaction(report_unfinished_transaction)
     {
-      _db.start_transaction();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     transaction_t(Db& db, bool report_unfinished_transaction, isolation_level isolation)
         : _db(db), _report_unfinished_transaction(report_unfinished_transaction)
     {
-      _db.start_transaction(isolation);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     transaction_t(const transaction_t&) = delete;
     transaction_t(transaction_t&& other)
@@ -99,28 +100,26 @@ namespace sqlpp
 
     void commit()
     {
-      _finished = true;
-      _db.commit_transaction();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void rollback()
     {
-      _finished = true;
-      _db.rollback_transaction(false);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <typename Db>
   transaction_t<Db> start_transaction(Db& db, bool report_unfinished_transaction = report_auto_rollback)
   {
-    return {db, report_unfinished_transaction};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Db>
   transaction_t<Db> start_transaction(Db& db,
                                       isolation_level isolation,
                                       bool report_unfinished_transaction = report_auto_rollback)
   {
-    return {db, report_unfinished_transaction, isolation};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

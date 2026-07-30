@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -43,8 +45,8 @@ namespace sqlpp
       template <typename U>
       void operator()(std::ostringstream& os, U&& x) const
       {
-        os << std::forward<U>(x);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     template <typename T>
@@ -64,9 +66,8 @@ namespace sqlpp
       template <typename T>
       friend float_safe_ostringstream& operator<<(float_safe_ostringstream& os, T&& x)
       {
-        float_safe_ostringstream_implementation<typename std::decay<T>::type>{}(os, x);
-        return os;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   }  // namespace detail
 }  // namespace sqlpp

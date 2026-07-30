@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -58,10 +60,8 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const select_name_t&, Context& context)
   {
-    context << "SELECT ";
-
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database>
   using blank_select_t = statement_t<Database,
@@ -81,27 +81,25 @@ namespace sqlpp
 
   inline blank_select_t<void> select()  // FIXME: These should be constexpr
   {
-    return {};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename... Columns>
   auto select(Columns... columns) -> decltype(blank_select_t<void>().columns(columns...))
   {
-    return blank_select_t<void>().columns(columns...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database>
   blank_select_t<Database> dynamic_select(const Database& /*unused*/)
   {
-    static_assert(std::is_base_of<connection, Database>::value, "Invalid database parameter");
-    return {};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database, typename... Columns>
   auto dynamic_select(const Database& /*unused*/, Columns... columns)
       -> decltype(blank_select_t<Database>().columns(columns...))
   {
-    static_assert(std::is_base_of<connection, Database>::value, "Invalid database parameter");
-    return blank_select_t<Database>().columns(columns...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

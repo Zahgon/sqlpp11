@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /**
@@ -80,14 +82,13 @@ namespace sqlpp
       template <typename Expr>
       void emplace_back(Expr expr)
       {
-        _dynamic_expression_names.push_back(name_of<Expr>::char_ptr());
-        _dynamic_columns.emplace_back(expr);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       bool empty() const
       {
-        return _dynamic_columns.empty();
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     template <>
@@ -106,39 +107,26 @@ namespace sqlpp
     postgresql::context_t& serialize(const postgresql::dynamic_returning_column_list<Db>& t,
                                      postgresql::context_t& context)
     {
-      bool first{true};
-      for (const auto& column : t._dynamic_columns)
-      {
-        if (first)
-        {
-          first = false;
-        }
-        else
-        {
-          context << ',';
-        }
-
-        serialize(column, context);
-      }
-
-      return context;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     inline postgresql::context_t& serialize(const postgresql::dynamic_returning_column_list<void>&,
                                      postgresql::context_t& context)
     {
-      return context;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Database, typename... Columns>
     struct returning_column_list_data_t
     {
       returning_column_list_data_t(Columns... columns) : _columns(columns...)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       returning_column_list_data_t(std::tuple<Columns...> columns) : _columns(columns)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       returning_column_list_data_t(const returning_column_list_data_t&) = default;
       returning_column_list_data_t(returning_column_list_data_t&&) = default;
       returning_column_list_data_t& operator=(const returning_column_list_data_t&) = default;
@@ -177,37 +165,26 @@ namespace sqlpp
         _impl_t() = default;
         _impl_t(const _data_t& data) : _data(data)
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename NamedExpression>
         void add_ntc(NamedExpression namedExpression)
         {
-          add<NamedExpression, std::false_type>(namedExpression);
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename NamedExpression, typename TableCheckRequired = std::true_type>
         void add(NamedExpression namedExpression)
         {
-          using named_expression = auto_alias_t<NamedExpression>;
-          static_assert(_is_dynamic::value, "selected_columns::add() can only be called for dynamic_column");
-          static_assert(is_selectable_t<named_expression>::value,
-                        "invalid named expression argument in selected_columns::add()");
-          static_assert(TableCheckRequired::value or Policies::template _no_unknown_tables<named_expression>::value,
-                        "named expression uses tables unknown to this statement in selected_columns::add()");
-          using column_names = ::sqlpp::detail::make_type_set_t<typename Columns::_alias_t...>;
-          static_assert(not::sqlpp::detail::is_element_of<typename named_expression::_alias_t, column_names>::value,
-                        "a column of this name is present in the select already");
-
-          using ok = logic::all_t<_is_dynamic::value, is_selectable_t<named_expression>::value>;
-
-          _add_impl(namedExpression, ok());
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename NamedExpression>
         void _add_impl(NamedExpression namedExpression, const std::true_type&)
         {
-          return _data._dynamic_columns.emplace_back(auto_alias_t<NamedExpression>{namedExpression});
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename NamedExpression>
         void _add_impl(NamedExpression namedExpression, const std::false_type&);
@@ -225,32 +202,33 @@ namespace sqlpp
         template <typename... Args>
         _base_t(Args&&... args) : returning_columns{std::forward<Args>(args)...}
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _impl_t<Policies> returning_columns;
         _impl_t<Policies>& operator()()
         {
-          return returning_columns;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const _impl_t<Policies>& operator()() const
         {
-          return returning_columns;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _impl_t<Policies>& get_selected_columns()
         {
-          return returning_columns;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const _impl_t<Policies>& get_selected_columns() const
         {
-          return returning_columns;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename T>
         static auto _get_member(T t) -> decltype(t.returning_columns)
         {
-          return t.returning_columns;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         // Checks
         using _table_check =
@@ -269,8 +247,8 @@ namespace sqlpp
 
         const _statement_t& _get_statement() const
         {
-          return static_cast<const _statement_t&>(*this);
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename Db, typename Column>
         struct _deferred_field_t
@@ -304,48 +282,45 @@ namespace sqlpp
         template <typename AliasProvider>
         _alias_t<AliasProvider> as(const AliasProvider& aliasProvider) const
         {
-          consistency_check_t<_statement_t>::_();
-          static_assert(_statement_t::_can_be_used_as_table(),
-                        "statement cannot be used as table, e.g. due to missing tables");
-          return _table_t<AliasProvider>(_get_statement()).as(aliasProvider);
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         const _dynamic_names_t& get_dynamic_names() const
         {
-          return _get_statement().get_selected_columns()._data._dynamic_columns._dynamic_expression_names;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         size_t get_no_of_result_columns() const
         {
-          return sizeof...(Columns) + get_dynamic_names().size();
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         // auto ..
         template <typename Db, typename Composite>
         auto _run(Db& db, const Composite& composite) const
             -> result_t<decltype(db.select(composite)), _result_row_t<Db>>
         {
-          return {db.select(composite), get_dynamic_names()};
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename Db>
         auto _run(Db& db) const -> result_t<decltype(db.select(std::declval<_statement_t>())), _result_row_t<Db>>
         {
-          return {db.select(_get_statement()), get_dynamic_names()};
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         // Prepare
         template <typename Db, typename Composite>
         auto _prepare(Db& db, const Composite& composite) const -> prepared_select_t<Db, _statement_t, Composite>
         {
-          return {make_parameter_list_t<Composite>{}, get_dynamic_names(), db.prepare_select(composite)};
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename Db>
         auto _prepare(Db& db) const -> prepared_select_t<Db, _statement_t>
         {
-          return {make_parameter_list_t<_statement_t>{}, get_dynamic_names(), db.prepare_select(_get_statement())};
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
 
@@ -375,7 +350,8 @@ namespace sqlpp
         _impl_t() = default;
         _impl_t(const _data_t& data) : _data(data)
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _data_t _data;
       };
@@ -390,23 +366,24 @@ namespace sqlpp
         template <typename... Args>
         _base_t(Args&... args) : no_returned_columns{std::forward<Args>(args)...}
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         _impl_t<Policies> no_returned_columns;
         _impl_t<Policies>& operator()()
         {
-          return no_returned_columns;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const _impl_t<Policies>& operator()() const
         {
-          return no_returned_columns;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename T>
         static auto _get_member(T t) -> decltype(t.no_returned_columns)
         {
-          return t.no_returned_columns;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         using _database_t = typename Policies::_database_t;
 
@@ -438,26 +415,16 @@ namespace sqlpp
             decltype(_check_args(args...)),
             decltype(detail::make_returning_column_list<void>(::sqlpp::detail::column_tuple_merge(args...)))>
         {
-          static_assert(sizeof...(Args), "at least one selectable expression (e.g. a column) required in returning()");
-          static_assert(decltype(_check_args(args...))::value,
-                        "at least one argument is not a selectable expression in returning()");
-
-          return _returning_impl<void>(decltype(_check_args(args...)){}, ::sqlpp::detail::column_tuple_merge(args...));
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename... Args>
         auto dynamic_returning(Args... args) const
             -> _new_statement_t<decltype(_check_args(args...)),
             decltype(detail::make_returning_column_list<_database_t>(::sqlpp::detail::column_tuple_merge(args...)))>
         {
-          static_assert(not std::is_same<_database_t, void>::value,
-                        "dynamic_columns must not be called in a static statement");
-          static_assert(decltype(_check_args(args...))::value,
-                        "at least one argument is not a selectable expression in returning()");
-
-          return _returning_impl<_database_t>(decltype(_check_args(args...)){},
-                                              ::sqlpp::detail::column_tuple_merge(args...));
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       private:
         template <typename Database, typename Check, typename... Args>
@@ -467,13 +434,8 @@ namespace sqlpp
         auto _returning_impl(consistent_t, std::tuple<Args...> args) const
             -> _new_statement_t<consistent_t, returning_column_list_t<Database, Args...>>
         {
-          static_assert(not::sqlpp::detail::has_duplicates<Args...>::value, "at least one duplicate argument detected");
-          static_assert(not::sqlpp::detail::has_duplicates<typename Args::_alias_t...>::value,
-                        "at least one duplicate name detected");
-
-          return {static_cast<const derived_statement_t<Policies>&>(*this),
-                  typename returning_column_list_t<Database, Args...>::_data_t{args}};
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
 
@@ -482,12 +444,7 @@ namespace sqlpp
     postgresql::context_t& serialize(const postgresql::returning_column_list_data_t<Database, Columns...>& t,
                                      postgresql::context_t& context)
     {
-      context << " RETURNING ";
-      interpret_tuple(t._columns, ',', context);
-      if (sizeof...(Columns) and not t._dynamic_columns.empty())
-        context << ',';
-      serialize(t._dynamic_columns, context);
-      return context;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   }
 }  // namespace sqlpp

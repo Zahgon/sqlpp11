@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -40,7 +42,8 @@ namespace sqlpp
 
     any_t(Select select) : _select(select)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     any_t(const any_t&) = default;
     any_t(any_t&&) = default;
@@ -54,18 +57,12 @@ namespace sqlpp
   template <typename Context, typename Select>
   Context& serialize(const any_t<Select>& t, Context& context)
   {
-    context << "ANY";
-    serialize_operand(t._select, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto any(T t) -> any_t<wrap_operand_t<T>>
   {
-    static_assert(is_select_t<wrap_operand_t<T>>::value, "any() requires a select expression as argument");
-    static_assert(is_expression_t<wrap_operand_t<T>>::value,
-                  "any() requires a single column select expression as argument");
-    // FIXME: can we accept non-values like NULL here?
-    return {t};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

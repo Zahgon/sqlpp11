@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -82,7 +84,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -97,23 +100,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : default_values{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> default_values;
       _impl_t<Policies>& operator()()
       {
-        return default_values;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return default_values;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.default_values)
       {
-        return t.default_values;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = consistent_t;
     };
@@ -125,7 +129,8 @@ namespace sqlpp
     insert_list_data_t(std::tuple<Assignments...> assignments)
         : _assignments(assignments), _columns(columns_from_tuple(assignments)), _values(values_from_tuple(assignments))
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     insert_list_data_t(const insert_list_data_t&) = default;
     insert_list_data_t(insert_list_data_t&&) = default;
@@ -145,29 +150,25 @@ namespace sqlpp
     auto columns_from_tuple(detail::index_sequence<Indexes...>, std::tuple<Assignments...> assignments)
         -> decltype(_columns)
     {
-      (void)assignments;
-      return decltype(_columns)(std::get<Indexes>(assignments)._lhs...);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     auto columns_from_tuple(std::tuple<Assignments...> assignments) -> decltype(_columns)
     {
-      const auto seq = detail::make_index_sequence<sizeof...(Assignments)>{};
-      return columns_from_tuple(seq, assignments);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <size_t... Indexes>
     auto values_from_tuple(detail::index_sequence<Indexes...>, std::tuple<Assignments...> assignments)
         -> decltype(_values)
     {
-      (void)assignments;
-      return decltype(_values)(std::get<Indexes>(assignments)._rhs...);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     auto values_from_tuple(std::tuple<Assignments...> assignments) -> decltype(_values)
     {
-      const auto seq = detail::make_index_sequence<sizeof...(Assignments)>{};
-      return values_from_tuple(seq, assignments);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   SQLPP_PORTABLE_STATIC_ASSERT(assert_insert_set_assignments_t, "at least one argument is not an assignment in set()");
@@ -276,31 +277,21 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Assignment>
       void add(Assignment assignment)
       {
-        static_assert(_is_dynamic::value, "add must not be called for static from()");
-        static_assert(is_assignment_t<Assignment>::value, "add() arguments require to be assigments");
-        using _assigned_columns = detail::make_type_set_t<lhs_t<Assignments>...>;
-        static_assert(not _assigned_columns::template count<lhs_t<Assignment>>(),
-                      "Must not assign value to column twice");
-        static_assert(not must_not_insert_t<lhs_t<Assignment>>::value, "add() argument must not be used in insert");
-        static_assert(Policies::template _no_unknown_tables<Assignment>::value,
-                      "add() contains a column from a foreign table");
-        using ok = logic::all_t<_is_dynamic::value, is_assignment_t<Assignment>::value>;
-
-        _add_impl(assignment, ok());  // dispatch to prevent compile messages after the static_assert
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     private:
       template <typename Assignment>
       void _add_impl(Assignment assignment, const std::true_type& /*unused*/)
       {
-        _data._dynamic_columns.emplace_back(simple_column_t<lhs_t<Assignment>>{assignment._lhs});
-        _data._dynamic_values.emplace_back(assignment._rhs);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Assignment>
       void _add_impl(Assignment assignment, const std::false_type&);
@@ -319,23 +310,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : insert_list{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> insert_list;
       _impl_t<Policies>& operator()()
       {
-        return insert_list;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return insert_list;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.insert_list)
       {
-        return t.insert_list;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = typename std::conditional<Policies::template _no_unknown_tables<insert_list_t>::value,
                                                            consistent_t,
@@ -349,7 +341,8 @@ namespace sqlpp
     // workaround for msvc bug https://connect.microsoft.com/VisualStudio/Feedback/Details/2091069
     column_list_data_t(Columns... cols) : _columns(simple_column_t<Columns>(cols)...)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     column_list_data_t(const column_list_data_t&) = default;
     column_list_data_t(column_list_data_t&&) = default;
@@ -384,28 +377,21 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename... Assignments>
       void add(Assignments... assignments)
       {
-        static_assert(logic::all_t<is_assignment_t<Assignments>::value...>::value,
-                      "add_values() arguments have to be assignments");
-        using _arg_value_tuple = std::tuple<insert_value_t<lhs_t<Assignments>>...>;
-        using _args_correct = std::is_same<_arg_value_tuple, _value_tuple_t>;
-        static_assert(_args_correct::value, "add_values() arguments do not match columns() arguments");
-
-        using ok = logic::all_t<logic::all_t<is_assignment_t<Assignments>::value...>::value, _args_correct::value>;
-
-        _add_impl(ok(), assignments...);  // dispatch to prevent compile messages after the static_assert
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     private:
       template <typename... Assignments>
       void _add_impl(const std::true_type& /*unused*/, Assignments... assignments)
       {
-        _data._insert_values.emplace_back(insert_value_t<lhs_t<Assignments>>{assignments._rhs}...);
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename... Assignments>
       void _add_impl(const std::false_type&, Assignments... assignments);
@@ -424,23 +410,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : values{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> values;
       _impl_t<Policies>& operator()()
       {
-        return values;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return values;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.values)
       {
-        return t.values;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _consistency_check = typename std::conditional<Policies::template _no_unknown_tables<column_list_t>::value,
                                                            consistent_t,
@@ -477,7 +464,8 @@ namespace sqlpp
       _impl_t() = default;
       _impl_t(const _data_t& data) : _data(data)
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _data_t _data;
     };
@@ -492,23 +480,24 @@ namespace sqlpp
       template <typename... Args>
       _base_t(Args&&... args) : no_insert_values{std::forward<Args>(args)...}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       _impl_t<Policies> no_insert_values;
       _impl_t<Policies>& operator()()
       {
-        return no_insert_values;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       const _impl_t<Policies>& operator()() const
       {
-        return no_insert_values;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename T>
       static auto _get_member(T t) -> decltype(t.no_insert_values)
       {
-        return t.no_insert_values;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       using _database_t = typename Policies::_database_t;
 
@@ -519,8 +508,8 @@ namespace sqlpp
 
       auto default_values() const -> _new_statement_t<consistent_t, insert_default_values_t>
       {
-        return {static_cast<const derived_statement_t<Policies>&>(*this), insert_default_values_data_t{}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename... Columns>
       auto columns(Columns... cols) const
@@ -572,18 +561,8 @@ namespace sqlpp
       auto _columns_impl(consistent_t /*unused*/, Columns... cols) const
           -> _new_statement_t<consistent_t, column_list_t<Columns...>>
       {
-        static_assert(not detail::has_duplicates<Columns...>::value,
-                      "at least one duplicate argument detected in columns()");
-        static_assert(logic::none_t<must_not_insert_t<Columns>::value...>::value,
-                      "at least one column argument has a must_not_insert tag in its definition");
-        using _column_required_tables = detail::make_joined_set_t<required_tables_of<Columns>...>;
-        static_assert(_column_required_tables::size::value == 1, "columns() contains columns from several tables");
-
-        static_assert(detail::have_all_required_columns<Columns...>::value,
-                      "At least one required column is missing in columns()");
-
-        return {static_cast<const derived_statement_t<Policies>&>(*this), column_list_data_t<Columns...>{cols...}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       template <typename Database, typename Check, typename... Assignments>
       auto _set_impl(Check, Assignments... assignments) const -> inconsistent<Check>;
@@ -592,9 +571,8 @@ namespace sqlpp
       auto _set_impl(consistent_t /*unused*/, std::tuple<Assignments...> assignments) const
           -> _new_statement_t<consistent_t, insert_list_t<Database, Assignments...>>
       {
-        return {static_cast<const derived_statement_t<Policies>&>(*this),
-                insert_list_data_t<Database, Assignments...>{assignments}};
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   };
 
@@ -602,87 +580,40 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const insert_default_values_data_t&, Context& context)
   {
-    context << " DEFAULT VALUES";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 
   template <typename Context, typename... Columns>
   Context& serialize(const column_list_data_t<Columns...>& t, Context& context)
   {
-    context << " (";
-    interpret_tuple(t._columns, ",", context);
-    context << ")";
-    bool first = true;
-    for (const auto& row : t._insert_values)
-    {
-      if (first)
-      {
-        context << " VALUES ";
-        first = false;
-      }
-      else
-      {
-        context << ',';
-      }
-      context << '(';
-      interpret_tuple(row, ",", context);
-      context << ')';
-    }
-
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Context, typename Database, typename... Assignments>
   Context& serialize(const insert_list_data_t<Database, Assignments...>& t, Context& context)
   {
-    if (sizeof...(Assignments) + t._dynamic_columns.size() == 0)
-    {
-      serialize(insert_default_values_data_t(), context);
-    }
-    else
-    {
-      context << " (";
-      interpret_tuple(t._columns, ",", context);
-      if (sizeof...(Assignments) and not t._dynamic_columns.empty())
-      {
-        context << ',';
-      }
-      interpret_list(t._dynamic_columns, ',', context);
-      context << ")";
-      if (sizeof...(Assignments) or not t._dynamic_values.empty())
-      {
-        context << " VALUES(";
-        interpret_tuple(t._values, ",", context);
-        if (sizeof...(Assignments) and not t._dynamic_values.empty())
-        {
-          context << ',';
-        }
-        interpret_list(t._dynamic_values, ',', context);
-        context << ")";
-      }
-    }
-    return context;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename... Assignments>
   auto insert_set(Assignments... assignments)
       -> decltype(statement_t<void, no_insert_value_list_t>().set(assignments...))
   {
-    return statement_t<void, no_insert_value_list_t>().set(assignments...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Database, typename... Assignments>
   auto dynamic_insert_set(Assignments... assignments)
       -> decltype(statement_t<Database, no_insert_value_list_t>().dynamic_set(assignments...))
   {
-    return statement_t<Database, no_insert_value_list_t>().dynamic_set(assignments...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename... Columns>
   auto insert_columns(Columns... cols)
       -> decltype(statement_t<void, no_insert_value_list_t>().columns(cols...))
   {
-    return statement_t<void, no_insert_value_list_t>().columns(cols...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

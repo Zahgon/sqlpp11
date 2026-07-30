@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -39,9 +41,8 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const default_value_t&, Context& context)
   {
-    context << "DEFAULT";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   constexpr default_value_t default_value = {};
 }  // namespace sqlpp

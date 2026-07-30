@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -43,20 +45,12 @@ namespace sqlpp
   template <typename Context, typename Db, typename FieldSpec>
   Context& serialize(const result_field_t<Db, FieldSpec>& t, Context& context)
   {
-    if (t.is_null())
-    {
-      context << "NULL";
-    }
-    else
-    {
-      serialize(wrap_operand_t<cpp_value_type_of<FieldSpec>>(t.value()), context);
-    }
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Db, typename FieldSpec>
   inline std::ostream& operator<<(std::ostream& os, const result_field_t<Db, FieldSpec>& rf)
   {
-    return serialize(rf, os);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

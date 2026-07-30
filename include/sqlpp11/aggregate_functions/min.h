@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -43,12 +45,12 @@ namespace sqlpp
         T min;
         T& operator()()
         {
-          return min;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
         const T& operator()() const
         {
-          return min;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
   };
@@ -67,7 +69,8 @@ namespace sqlpp
 
     min_t(Expr expr) : _expr(expr)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     min_t(const min_t&) = default;
     min_t(min_t&&) = default;
@@ -81,16 +84,8 @@ namespace sqlpp
   template <typename Context, typename Flag, typename Expr>
   Context& serialize(const min_t<Flag, Expr>& t, Context& context)
   {
-    context << "MIN(";
-    if (std::is_same<distinct_t, Flag>::value)
-    {
-      serialize(Flag(), context);
-      context << ' ';
-    }
-    serialize_operand(t._expr, context);
-    context << ")";
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   auto min(T t) -> min_t<noop, wrap_operand_t<T>>

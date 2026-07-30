@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -39,7 +41,8 @@ namespace sqlpp
 
         result_handle(MYSQL_RES* res, bool debug_) : mysql_res{res}, debug{debug_}
         {
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         result_handle(const result_handle&) = delete;
         result_handle(result_handle&&) = default;
@@ -54,8 +57,8 @@ namespace sqlpp
 
         bool operator!() const
         {
-          return !mysql_res;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     }  // namespace detail
   }  // namespace mysql

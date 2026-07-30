@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -52,16 +54,19 @@ namespace sqlpp
 
     text_operand(_value_t t) : _t(std::move(t))
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 #if SQLPP_CXX_STD >= 201703L
     // allow construction from an std::string_view
     text_operand(std::string_view t) : _t(t)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     // additional const char* overload, required to disambiguate
     text_operand(const char* t) : _t(t)
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     text_operand(const text_operand&) = default;
@@ -76,7 +81,6 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const text_operand& t, Context& context)
   {
-    context << '\'' << context.escape(t._t) << '\'';
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -61,20 +63,20 @@ namespace sqlpp
 
         const _statement_t& _get_statement() const
         {
-          return static_cast<const _statement_t&>(*this);
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename Db>
         auto _run(Db& db) const -> decltype(db.insert(this->_get_statement()))
         {
-          return db.insert(_get_statement());
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         template <typename Db>
         auto _prepare(Db& db) const -> prepared_insert_t<Db, _statement_t>
         {
-          return {{}, db.prepare_insert(_get_statement())};
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
       };
     };
 
@@ -90,8 +92,8 @@ namespace sqlpp
 
     inline auto insert_or_replace() -> blank_insert_or_replace_t<void>
     {
-      return {blank_insert_or_replace_t<void>()};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Table>
     constexpr auto insert_or_replace_into(Table table) -> decltype(blank_insert_or_replace_t<void>().into(table))
@@ -114,8 +116,8 @@ namespace sqlpp
 
     inline auto insert_or_ignore() -> blank_insert_or_ignore_t<void>
     {
-      return {blank_insert_or_ignore_t<void>()};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Table>
     constexpr auto insert_or_ignore_into(Table table) -> decltype(blank_insert_or_ignore_t<void>().into(table))
@@ -138,14 +140,12 @@ namespace sqlpp
 
     inline sqlite3::context_t& serialize(const sqlite3::insert_or_replace_name_t&, sqlite3::context_t& context)
     {
-      context << "INSERT OR REPLACE ";
-      return context;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     inline sqlite3::context_t& serialize(const sqlite3::insert_or_ignore_name_t&, sqlite3::context_t& context)
     {
-      context << "INSERT OR IGNORE ";
-      return context;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   }
 }

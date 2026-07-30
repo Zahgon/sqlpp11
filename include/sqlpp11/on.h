@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -65,14 +67,12 @@ namespace sqlpp
   template <typename Context>
   Context& serialize(const on_t<unconditional_t>&, Context& context)
   {
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Context, typename Expression>
   Context& serialize(const on_t<Expression>& t, Context& context)
   {
-    context << " ON ";
-    serialize(t._expression, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp

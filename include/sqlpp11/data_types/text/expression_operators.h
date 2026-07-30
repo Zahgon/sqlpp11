@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -56,9 +58,8 @@ namespace sqlpp
     template <typename R>
     auto like(const R& r) const -> return_type_like_t<Expression, R>
     {
-      return_type_like<Expression, R>::check::verify();
-      return {*static_cast<const Expression*>(this), wrap_operand_t<R>{r}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   template <typename L, typename R>

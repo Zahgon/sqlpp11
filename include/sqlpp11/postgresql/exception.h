@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /**
@@ -60,13 +62,14 @@ namespace sqlpp
     {
       virtual const std::exception& base() const noexcept
       {
-        return *this;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     public:
       explicit failure(std::string whatarg) : sqlpp::exception{std::move(whatarg)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Exception class for lost or failed backend connection.
@@ -93,11 +96,13 @@ namespace sqlpp
     public:
       broken_connection() : failure{"Connection to database failed"}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       explicit broken_connection(std::string whatarg) : failure{std::move(whatarg)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Exception class for failed queries.
@@ -109,19 +114,22 @@ namespace sqlpp
     public:
       sql_error() : failure{"Failed query"}, m_Q{}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       explicit sql_error(std::string whatarg) : failure{std::move(whatarg)}, m_Q{}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       sql_error(std::string whatarg, std::string Q) : failure{std::move(whatarg)}, m_Q{std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       /// The query whose execution triggered the exception
       const std::string& query() const noexcept
       {
-        return m_Q;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /** Any error not covered by standard errors.
@@ -136,16 +144,18 @@ namespace sqlpp
     public:
       sql_user_error(std::string whatarg, std::string code) : sql_error{std::move(whatarg)}, m_Code{std::move(code)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       sql_user_error(std::string whatarg, std::string query, std::string code) : sql_error{std::move(whatarg),std::move(query)}, m_Code{std::move(code)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
       /// The code so the code raised
       const std::string& code() const noexcept
       {
-        return m_Code;
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     // TODO: should this be called statement_completion_unknown!?
@@ -161,7 +171,8 @@ namespace sqlpp
     public:
       explicit in_doubt_error(std::string whatarg) : failure{std::move(whatarg)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Database feature not supported in current setup
@@ -170,10 +181,12 @@ namespace sqlpp
     public:
       explicit feature_not_supported(std::string err) : sql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       feature_not_supported(std::string err, std::string Q) : sql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Error in data provided to SQL statement
@@ -182,10 +195,12 @@ namespace sqlpp
     public:
       explicit data_exception(std::string err) : sql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       data_exception(std::string err, std::string Q) : sql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC integrity_constraint_violation : public sql_error
@@ -193,10 +208,12 @@ namespace sqlpp
     public:
       explicit integrity_constraint_violation(std::string err) : sql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       integrity_constraint_violation(std::string err, std::string Q) : sql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC restrict_violation : public integrity_constraint_violation
@@ -204,10 +221,12 @@ namespace sqlpp
     public:
       explicit restrict_violation(std::string err) : integrity_constraint_violation(std::move(err))
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       restrict_violation(std::string err, std::string Q) : integrity_constraint_violation(std::move(err), std::move(Q))
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC not_null_violation : public integrity_constraint_violation
@@ -215,10 +234,12 @@ namespace sqlpp
     public:
       explicit not_null_violation(std::string err) : integrity_constraint_violation(std::move(err))
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       not_null_violation(std::string err, std::string Q) : integrity_constraint_violation(std::move(err), std::move(Q))
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC foreign_key_violation : public integrity_constraint_violation
@@ -226,11 +247,13 @@ namespace sqlpp
     public:
       explicit foreign_key_violation(std::string err) : integrity_constraint_violation(std::move(err))
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       foreign_key_violation(std::string err, std::string Q)
           : integrity_constraint_violation(std::move(err), std::move(Q))
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC unique_violation : public integrity_constraint_violation
@@ -238,10 +261,12 @@ namespace sqlpp
     public:
       explicit unique_violation(std::string err) : integrity_constraint_violation(std::move(err))
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       unique_violation(std::string err, std::string Q) : integrity_constraint_violation(std::move(err), std::move(Q))
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC check_violation : public integrity_constraint_violation
@@ -249,10 +274,12 @@ namespace sqlpp
     public:
       explicit check_violation(std::string err) : integrity_constraint_violation(std::move(err))
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       check_violation(std::string err, std::string Q) : integrity_constraint_violation(std::move(err), std::move(Q))
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC invalid_cursor_state : public sql_error
@@ -260,10 +287,12 @@ namespace sqlpp
     public:
       explicit invalid_cursor_state(std::string err) : sql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       invalid_cursor_state(std::string err, std::string Q) : sql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC invalid_sql_statement_name : public sql_error
@@ -271,10 +300,12 @@ namespace sqlpp
     public:
       explicit invalid_sql_statement_name(std::string err) : sql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       invalid_sql_statement_name(std::string err, std::string Q) : sql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC invalid_cursor_name : public sql_error
@@ -282,10 +313,12 @@ namespace sqlpp
     public:
       explicit invalid_cursor_name(std::string err) : sql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       invalid_cursor_name(std::string err, std::string Q) : sql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC serialization_failure : public sql_error
@@ -293,10 +326,12 @@ namespace sqlpp
     public:
       explicit serialization_failure(std::string err) : sql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       serialization_failure(std::string err, std::string Q) : sql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC deadlock_detected : public sql_error
@@ -304,10 +339,12 @@ namespace sqlpp
     public:
       explicit deadlock_detected(std::string err) : sql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       deadlock_detected(std::string err, std::string Q) : sql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC syntax_error : public sql_error
@@ -318,10 +355,12 @@ namespace sqlpp
 
       explicit syntax_error(std::string err, int pos = -1) : sql_error{std::move(err)}, error_position{pos}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       syntax_error(std::string err, std::string Q, int pos = -1) : sql_error{std::move(err), std::move(Q)}, error_position{pos}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC undefined_column : public syntax_error
@@ -329,10 +368,12 @@ namespace sqlpp
     public:
       explicit undefined_column(std::string err) : syntax_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       undefined_column(std::string err, std::string Q) : syntax_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC undefined_function : public syntax_error
@@ -340,10 +381,12 @@ namespace sqlpp
     public:
       explicit undefined_function(std::string err) : syntax_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       undefined_function(std::string err, std::string Q) : syntax_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC undefined_table : public syntax_error
@@ -351,10 +394,12 @@ namespace sqlpp
     public:
       explicit undefined_table(std::string err) : syntax_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       undefined_table(std::string err, std::string Q) : syntax_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC insufficient_privilege : public sql_error
@@ -362,10 +407,12 @@ namespace sqlpp
     public:
       explicit insufficient_privilege(std::string err) : sql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       insufficient_privilege(std::string err, std::string Q) : sql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Resource shortage on the server
@@ -374,10 +421,12 @@ namespace sqlpp
     public:
       explicit insufficient_resources(std::string err) : sql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       insufficient_resources(std::string err, std::string Q) : sql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC disk_full : public insufficient_resources
@@ -385,10 +434,12 @@ namespace sqlpp
     public:
       explicit disk_full(std::string err) : insufficient_resources{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       disk_full(std::string err, std::string Q) : insufficient_resources{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC out_of_memory : public insufficient_resources
@@ -396,10 +447,12 @@ namespace sqlpp
     public:
       explicit out_of_memory(std::string err) : insufficient_resources{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       out_of_memory(std::string err, std::string Q) : insufficient_resources{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC too_many_connections : public broken_connection
@@ -407,7 +460,8 @@ namespace sqlpp
     public:
       explicit too_many_connections(std::string err) : broken_connection{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// PL/pgSQL error
@@ -417,10 +471,12 @@ namespace sqlpp
     public:
       explicit plpgsql_error(std::string err) : sql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       plpgsql_error(std::string err, std::string Q) : sql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     /// Exception raised in PL/pgSQL procedure
@@ -429,10 +485,12 @@ namespace sqlpp
     public:
       explicit plpgsql_raise(std::string err) : plpgsql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       plpgsql_raise(std::string err, std::string Q) : plpgsql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC plpgsql_no_data_found : public plpgsql_error
@@ -440,10 +498,12 @@ namespace sqlpp
     public:
       explicit plpgsql_no_data_found(std::string err) : plpgsql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       plpgsql_no_data_found(std::string err, std::string Q) : plpgsql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
 
     class DLL_PUBLIC plpgsql_too_many_rows : public plpgsql_error
@@ -451,10 +511,12 @@ namespace sqlpp
     public:
       explicit plpgsql_too_many_rows(std::string err) : plpgsql_error{std::move(err)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
       plpgsql_too_many_rows(std::string err, std::string Q) : plpgsql_error{std::move(err), std::move(Q)}
       {
-      }
+    __builtin_trap() /* STUB: not implemented */;
+}
     };
   }
 }

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -89,8 +91,8 @@ namespace sqlpp
 
     auto unconditionally() const -> dynamic_join_t<dynamic_pre_join_t, on_t<unconditional_t>>
     {
-      return {*this, {}};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename Expr>
     auto on(Expr expr) const -> typename std::conditional<check_dynamic_join_on_t<dynamic_pre_join_t, Expr>::value,
@@ -106,11 +108,8 @@ namespace sqlpp
   template <typename Context, typename JoinType, typename Rhs>
   Context& serialize(const dynamic_pre_join_t<JoinType, Rhs>& t, Context& context)
   {
-    context << JoinType::_name;
-    context << " JOIN ";
-    serialize(t._rhs, context);
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename JoinType, typename Table>
   using make_dynamic_pre_join_t = typename std::conditional<check_dynamic_pre_join_t<Table>::value,
@@ -120,37 +119,32 @@ namespace sqlpp
   template <typename Table>
   auto dynamic_join(Table table) -> make_dynamic_pre_join_t<inner_join_t, Table>
   {
-    check_dynamic_pre_join_t<Table>::verify();  // FIXME: Failure return type?
-    return {table};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Table>
   auto dynamic_inner_join(Table table) -> make_dynamic_pre_join_t<inner_join_t, Table>
   {
-    check_dynamic_pre_join_t<Table>::verify();
-    return {table};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Table>
   auto dynamic_left_outer_join(Table table) -> make_dynamic_pre_join_t<left_outer_join_t, Table>
   {
-    check_dynamic_pre_join_t<Table>::verify();
-    return {table};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Table>
   auto dynamic_right_outer_join(Table table) -> make_dynamic_pre_join_t<right_outer_join_t, Table>
   {
-    check_dynamic_pre_join_t<Table>::verify();
-    return {table};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Table>
   auto dynamic_outer_join(Table table) -> make_dynamic_pre_join_t<outer_join_t, Table>
   {
-    check_dynamic_pre_join_t<Table>::verify();
-    return {table};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Table>
   auto dynamic_cross_join(Table table) ->

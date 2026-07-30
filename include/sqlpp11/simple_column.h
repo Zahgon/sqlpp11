@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #pragma once
 
 /*
@@ -40,7 +42,8 @@ namespace sqlpp
     simple_column_t() = default;
     simple_column_t(const _column_t& column) : _column{column}
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     using _traits = make_traits<no_value_t, tag::is_noop>;
     using _nodes = detail::type_vector<>;
@@ -49,13 +52,12 @@ namespace sqlpp
   template <typename Context, typename Column>
   Context& serialize(const simple_column_t<Column>&, Context& context)
   {
-    context << name_of<typename simple_column_t<Column>::_column_t>::template char_ptr<Context>();
-    return context;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename Column>
   simple_column_t<Column> simple_column(Column c)
   {
-    return {c};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 }  // namespace sqlpp
